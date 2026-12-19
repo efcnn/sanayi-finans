@@ -1,27 +1,13 @@
 // Yapay zekâ önerileri: eşleşme gerekçeleri ve harcama önerisi.
-// Aday listesi kural tabanlı puanlamadan gelir; Gemini yalnızca sıralar ve açıklar.
-// Gemini yanıt vermezse şablon cümleler kullanılır, demo yine çalışır.
+// Tamamen yerel çalışır: aday listesi kural tabanlı puanlamadan, gerekçeler şablon cümlelerden gelir.
 
 import { RULES } from './config'
 import { accountOf } from './credit'
-import { db } from './db'
 import { fmtDate, fmtRange, today } from './dates'
-import { kredi, n0, tl } from './format'
-import { geminiJSON } from './gemini'
+import { kredi } from './format'
 import { candidatePairs, type Pair } from './matching'
 import { wsName, type State } from './state'
 import type { Listing } from './types'
-
-const CACHE_MINUTES = 30
-
-async function cached<T>(key: string, fn: () => Promise<T>): Promise<T> {
-  const { data } = await db().from('ai_cache').select('value, created_at').eq('key', key).maybeSingle()
-  if (data && Date.now() - new Date(data.created_at).getTime() < CACHE_MINUTES * 60_000) return data.value as T
-  const value = await fn()
-  // Başarısız AI yanıtı saklanmaz; bir sonraki çağrı yeniden dener
-  if (value !== null) await db().from('ai_cache').upsert({ key, value, created_at: new Date().toISOString() })
-  return value
-}
 
 export type MatchSuggestion = {
   kind: Pair['kind']
@@ -57,30 +43,6 @@ export async function matchSuggestions(s: State, wsId: string): Promise<MatchSug
     source: 'kural',
   }))
 
-  const key = `match:${wsId}:${today()}:${pairs.map((p) => p.job.id.slice(0, 8) + p.listing.id.slice(0, 8) + p.job.status).join(',')}`
-  const reasons = await cached(key, async () => {
-    const lines = pairs.map((p, i) => {
-      const who = p.kind === 'talebime-ilan' ? `Senin talebin "${p.job.title}" (${n0(p.job.quantity)} adet, teslim ${p.job.deadline}) ↔ ${wsName(s, p.listing.workshop_id)} ilanı: ${p.listing.machine_type}, ${p.listing.start_date}..${p.listing.end_date}, günde ${p.listing.daily_capacity ?? '?'} adet, kredi kabul %${p.listing.credit_ratio}` : `Senin ${p.listing.machine_type} ilanın (${p.listing.start_date}..${p.listing.end_date}, günde ${p.listing.daily_capacity ?? '?'} adet) ↔ ${wsName(s, p.job.workshop_id)} talebi "${p.job.title}" (${n0(p.job.quantity)} adet, teslim ${p.job.deadline}, ${tl(p.job.total_amount)})`
-      return `${i + 1}. ${who}. Kural puanı ${p.fit.score}/100. Gerekçeler: ${p.fit.reasons.join('; ')}`
-    })
-    const out = await geminiJSON<{ oneriler: { no: number; gerekce: string }[] }>(
-      `Tekstil atölyeleri arasında boş makine kapasitesi eşleştiren bir platformun asistanısın. Bugün ${today()}.
-${wsName(s, wsId)} atölyesine aşağıdaki eşleşmeleri öneriyorsun. Her biri için atölye sahibine hitaben tek cümlelik, somut, Türkçe bir gerekçe yaz (tarih, adet, kapasite gibi rakamları kullan; 25 kelimeyi geçme).
-${lines.join('\n')}
-Yanıt: {"oneriler":[{"no":1,"gerekce":"..."}]}`,
-    )
-    return out?.oneriler ?? null
-  })
-
-  if (reasons) {
-    for (const r of reasons) {
-      const b = base[r.no - 1]
-      if (b && typeof r.gerekce === 'string' && r.gerekce.trim()) {
-        b.reason = r.gerekce.trim()
-        b.source = 'ai'
-      }
-    }
-  }
   return base
 }
 
@@ -116,22 +78,8 @@ export async function spendSuggestion(s: State, wsId: string): Promise<SpendSugg
     unit_price: l.unit_price,
   }))
   const first = listings[0]
-  let message = `Bakiyende ${kredi(acc.balance)} birikti. ${first.workshop}: ${first.machine_type.toLocaleLowerCase('tr-TR')} kapasitesi ${first.range} boş ve %${first.ratio} kredi kabul ediyor. Kazandığın krediyi orada harcayabilirsin.`
-  let source: 'ai' | 'kural' = 'kural'
+  const message = `Bakiyende ${kredi(acc.balance)} birikti. ${first.workshop}: ${first.machine_type.toLocaleLowerCase('tr-TR')} kapasitesi ${first.range} boş ve %${first.ratio} kredi kabul ediyor. Kazandığın krediyi orada harcayabilirsin.`
+  const source: 'ai' | 'kural' = 'kural'
 
-  const key = `spend:${wsId}:${Math.round(acc.balance)}:${options.map((o) => o.id.slice(0, 8)).join(',')}`
-  const ai = await cached(key, async () => {
-    const out = await geminiJSON<{ mesaj: string }>(
-      `Tekstil atölyeleri arasında kredi takası platformunun asistanısın. ${wsName(s, wsId)} atölyesinin bakiyesi ${Math.round(acc.balance)} kredi (artı bakiye tavanı ${RULES.positiveCap}). Kredi birikirse ölü kalır; harcaması gerekiyor.
-Boş kapasite seçenekleri:
-${listings.map((l, i) => `${i + 1}. ${l.workshop}: ${l.machine_type}, ${l.range}, günde ${l.capacity ?? '?'} adet, kredi kabul %${l.ratio}`).join('\n')}
-Atölye sahibine hitaben, en uygun seçeneği öne çıkaran tek-iki cümlelik samimi bir Türkçe harcama önerisi yaz (en fazla 35 kelime). Yanıt: {"mesaj":"..."}`,
-    )
-    return out?.mesaj ?? null
-  })
-  if (ai) {
-    message = ai
-    source = 'ai'
-  }
   return { balance: acc.balance, nearCap: acc.nearCap, message, source, listings }
 }

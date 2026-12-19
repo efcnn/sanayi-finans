@@ -15,15 +15,9 @@ npx next build && npx next start   # sunum için: hızlı production modu
 
 Vercel'de projenin kök klasörü (Root Directory) `apps/web` seçilmelidir.
 
-Ortam değişkenleri `apps/web/.env.local` dosyasında (git'e girmez):
+İnternet bağlantısı, veritabanı, API anahtarı ya da ortam değişkeni gerekmez. Veri sunucunun belleğinde tutulur: sunucu açılınca sahte veriyle kurulur, yeniden başlatılınca ya da **Demo verisini sıfırla** ile baştan kurulur. Asistan ve eşleştirme kural tabanlıdır, dış servise gitmez.
 
-| Değişken | Açıklama |
-|---|---|
-| `SUPABASE_URL`, `SUPABASE_KEY` | Supabase projesi `mekik-demo` (yalnızca sunucuda kullanılır) |
-| `MEKIK_GEMINI_API_KEY` | Gemini anahtarı. Yoksa `GEMINI_API_KEY` okunur. |
-| `GEMINI_MODEL` | Varsayılan `gemini-2.5-flash-lite`. Sunumda örn. `gemini-2.5-flash` yap. |
-
-Gemini yanıt vermezse (anahtar yok, kredi bitti, zaman aşımı) uygulama kural tabanlı ayrıştırıcı ve eşleştiriciyle çalışmaya devam eder; kartlarda "Kural tabanlı" rozeti görünür.
+> Vercel gibi sunucusuz ortamlarda istekler farklı sunuculara düşebildiği için yapılan değişiklikler kaybolabilir. Sunumda uygulamayı yerelde production modunda çalıştırın.
 
 ## Demo verisi
 
@@ -44,11 +38,12 @@ Demo atölyeleri: VKN 1111111111 (A · Yıldız Tekstil) … 9999999999 (Merkez 
 - `lib/config.ts`: tüm oranlar (KDV, tevkifat, komisyon, limit, tavan)
 - `lib/credit.ts`: hesaplaşma, bakiye, eksi limit
 - `lib/matching.ts`: kural tabanlı eşleştirme puanı (tip 40, tarih 30, kapasite 20, puan 10)
-- `lib/ai.ts`, `lib/gemini.ts`, `lib/parse.ts`: Gemini + kural tabanlı yedek
+- `lib/ai.ts`, `lib/parse.ts`: kural tabanlı asistan ve öneriler
+- `lib/db.ts`: bellek içi demo veritabanı
 - `lib/seed.ts`: sahte demo verisi
 - `app/actions.ts`: tüm sunucu eylemleri
 
-Demo kısıtları: şifre yok, gerçek ödeme ve e-fatura yok, 48 saat itiraz ve kısmi onay yok. Supabase tablolarında demo için herkese açık RLS politikası var; anahtar tarayıcıya gönderilmez ama gerçek veri konmamalı.
+Demo kısıtları: şifre yok, gerçek ödeme ve e-fatura yok, 48 saat itiraz ve kısmi onay yok.
 
 ## Sunum (`/sunum`)
 

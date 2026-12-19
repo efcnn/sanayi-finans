@@ -1,8 +1,8 @@
 // Doğal dil mesajını ilan / talep alanlarına çevirir.
-// Önce Gemini denenir; yanıt yoksa ya da eksikse bu kural tabanlı ayrıştırıcı devreye girer.
+// Kural tabanlı ayrıştırıcı: internet ya da dış servis gerektirmez.
 
 import { MACHINE_TYPES, type MachineType } from './config'
-import { addDays, fmtDate, fmtRange, nextWeekday, today, WEEKDAYS_TR } from './dates'
+import { addDays, fmtDate, fmtRange, nextWeekday, today } from './dates'
 import { n0, tl } from './format'
 
 export type Parsed = {
@@ -206,56 +206,4 @@ export function finalize(p: Parsed): Parsed {
   }
   if (missing.length && p.kind !== 'belirsiz') p.reply += ` Eksik: ${missing.join(', ')}; kartta düzeltebilirsin.`
   return p
-}
-
-type AiOut = Partial<{
-  tur: string
-  makine_tipi: string
-  baslangic: string
-  bitis: string
-  teslim: string
-  gunluk_kapasite: number
-  adet: number
-  birim_fiyat: number
-  toplam_tutar: number
-  kredi_orani: number
-  baslik: string
-}>
-
-export function buildParsePrompt(text: string, base: string): string {
-  const wd = WEEKDAYS_TR[new Date(base + 'T00:00:00Z').getUTCDay()]
-  return `Sen bir tekstil fason platformunun asistanısın. Bugün ${base} (${wd}).
-Atölyenin mesajını oku ve SADECE şu JSON'u döndür:
-{"tur":"ilan|talep|belirsiz","makine_tipi":"${MACHINE_TYPES.join('|')}|null","baslangic":"YYYY-MM-DD|null","bitis":"YYYY-MM-DD|null","teslim":"YYYY-MM-DD|null","gunluk_kapasite":number|null,"adet":number|null,"birim_fiyat":number|null,"toplam_tutar":number|null,"kredi_orani":number|null,"baslik":"string|null"}
-Kurallar:
-- "ilan": atölyenin makinesi/hattı boş, kapasite sunuyor. "talep": yaptırmak istediği bir iş var, kapasite arıyor.
-- Gün adları (cuma, perşembe...) bugünden sonraki ilk o güne çevrilir. "cumaya" teslim tarihidir.
-- İlan için baslangic/bitis doldur; talep için teslim doldur.
-- "dikim/dikiş" = "Düz dikiş". makine_tipi listede yoksa null.
-- baslik sadece talep için kısa bir iş adı, örn. "500 adet tişört dikimi".
-- Bilmediğin alanı null bırak, uydurma.
-Mesaj: """${text.replace(/"""/g, '"')}"""`
-}
-
-const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
-const isPos = (v: unknown): v is number => typeof v === 'number' && isFinite(v) && v > 0
-
-/** Gemini çıktısını kural tabanlı sonuçla birleştirir: geçerli AI alanı önceliklidir. */
-export function mergeAi(rule: Parsed, ai: AiOut | null): Parsed {
-  if (!ai) return rule
-  const p: Parsed = { ...rule, source: 'ai' }
-  if (ai.tur === 'ilan' || ai.tur === 'talep') p.kind = ai.tur
-  if (ai.makine_tipi && (MACHINE_TYPES as readonly string[]).includes(ai.makine_tipi)) p.machine_type = ai.makine_tipi as MachineType
-  if (isDate(ai.baslangic)) p.start_date = ai.baslangic
-  if (isDate(ai.bitis)) p.end_date = ai.bitis
-  if (isDate(ai.teslim)) p.deadline = ai.teslim
-  if (isPos(ai.gunluk_kapasite)) p.daily_capacity = ai.gunluk_kapasite
-  if (isPos(ai.adet)) p.quantity = ai.adet
-  if (isPos(ai.birim_fiyat)) p.unit_price = ai.birim_fiyat
-  if (isPos(ai.toplam_tutar)) p.total_amount = ai.toplam_tutar
-  if (isPos(ai.kredi_orani)) p.credit_ratio = Math.min(100, Math.max(30, ai.kredi_orani))
-  if (typeof ai.baslik === 'string' && ai.baslik.trim()) p.title = ai.baslik.trim()
-  if (p.kind === 'ilan' && p.start_date && !p.end_date) p.end_date = p.start_date
-  if (p.kind === 'ilan' && p.start_date && p.end_date && p.end_date < p.start_date) p.end_date = p.start_date
-  return finalize(p)
 }

@@ -5,13 +5,11 @@ import { redirect } from 'next/navigation'
 import { matchSuggestions, spendSuggestion } from '@/lib/ai'
 import { MACHINE_TYPES, RULES } from '@/lib/config'
 import { accountOf, settlement } from '@/lib/credit'
-import { db } from '@/lib/db'
+import { db, resetDemoData } from '@/lib/db'
 import { today } from '@/lib/dates'
 import { kredi } from '@/lib/format'
-import { geminiJSON } from '@/lib/gemini'
 import { approvalRows } from '@/lib/ledger'
-import { buildParsePrompt, mergeAi, ruleParse, type Parsed } from '@/lib/parse'
-import { seedDatabase } from '@/lib/seed'
+import { ruleParse, type Parsed } from '@/lib/parse'
 import { clearSession, currentWorkshop, setSession } from '@/lib/session'
 import { loadState } from '@/lib/state'
 import type { ActionResult, Job, Offer } from '@/lib/types'
@@ -99,7 +97,7 @@ export async function logoutAction() {
 
 export async function resetDemoAction(): Promise<ActionResult> {
   try {
-    await seedDatabase(db())
+    await resetDemoData()
   } catch (e) {
     return fail((e as Error).message)
   }
@@ -409,10 +407,7 @@ export async function requestFromListingAction(listingId: string, input: Record<
 export async function parseMessageAction(message: string): Promise<Parsed> {
   await me()
   const msg = message.slice(0, 1000)
-  const base = today()
-  const rule = ruleParse(msg, base)
-  const ai = await geminiJSON<Record<string, unknown>>(buildParsePrompt(msg, base))
-  return mergeAi(rule, ai as Parameters<typeof mergeAi>[1])
+  return ruleParse(msg, today())
 }
 
 export async function matchSuggestionsAction() {

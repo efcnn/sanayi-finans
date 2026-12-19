@@ -1,11 +1,10 @@
 import { revalidatePath } from 'next/cache'
-import { db } from '@/lib/db'
-import { seedDatabase } from '@/lib/seed'
+import { resetDemoData } from '@/lib/db'
 
 /** Demo verisini sıfırlar. Sunum öncesi: curl -X POST <site>/api/demo/reset */
 export async function POST() {
   try {
-    const result = await seedDatabase(db())
+    const result = await resetDemoData()
     revalidatePath('/', 'layout')
     return Response.json({ ok: true, ...result })
   } catch (e) {

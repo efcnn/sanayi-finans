@@ -2,7 +2,7 @@
 // Senaryo: A = Yıldız Tekstil (dikim hattı boş kalıyor), B = Deniz Konfeksiyon (kapasitesi yetmiyor),
 // C = Nakış Sanat (nakış makinesi perşembe boş).
 
-import type { SupabaseClient } from '@supabase/supabase-js'
+import type { DemoDb } from './db'
 import { addDays, nextWeekday, today } from './dates'
 import { approvalRows } from './ledger'
 
@@ -77,27 +77,28 @@ const HISTORY: [WsKey, WsKey, string, string, number, number, number, number][] 
   ['nakis', 'kaya', 'Nakış', '250 adet nakış', 250, 10, 100, 85],
 ]
 
-const TABLES = ['ledger_entries', 'offers', 'jobs', 'listings', 'machines', 'ai_cache', 'workshops']
+const TABLES = ['ledger_entries', 'offers', 'jobs', 'listings', 'machines', 'workshops']
 
 function ts(date: string, hour = 10): string {
   return `${date}T${String(hour).padStart(2, '0')}:00:00+03:00`
 }
 
-async function insert(dbc: SupabaseClient, table: string, rows: object[]) {
+async function insert(dbc: DemoDb, table: string, rows: object[]) {
   if (!rows.length) return
   const { error } = await dbc.from(table).insert(rows)
   if (error) throw new Error(`${table}: ${error.message}`)
 }
 
-export async function seedDatabase(dbc: SupabaseClient) {
+export async function seedDatabase(dbc: DemoDb) {
   for (const t of TABLES) {
-    const { error } = await dbc.from(t).delete().not(t === 'ai_cache' ? 'key' : 'id', 'is', null)
+    const { error } = await dbc.from(t).delete().not('id', 'is', null)
     if (error) throw new Error(`${t} silinemedi: ${error.message}`)
   }
 
   const T = today()
   const id: Record<WsKey, string> = {} as Record<WsKey, string>
-  WORKSHOPS.forEach((w) => (id[w.key] = crypto.randomUUID()))
+  // Sabit kimlikler: sunucu yeniden başlasa da tarayıcıdaki oturum geçerli kalır
+  WORKSHOPS.forEach((w) => (id[w.key] = `00000000-0000-4000-8000-${w.vkn.padStart(12, '0')}`))
 
   await insert(
     dbc,
