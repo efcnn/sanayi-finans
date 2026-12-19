@@ -2,22 +2,102 @@
 
 Tekstil atölyeleri boştaki makine kapasitesini birbirine nakit yerine krediyle satar; kazandığı krediyi ağdaki başka bir atölyede harcar.
 
-## Çalıştırma
+## İki sürüm
 
-Uygulama repodaki `apps/web/` klasöründedir; komutlar orada çalıştırılır.
+Uygulamanın iki sürümü var. Ekranlar, demo atölyeleri ve akış ikisinde de aynı; fark verinin nerede tutulduğu ve yapay zekâ çağrısı.
+
+| | İnternetsiz sürüm (varsayılan) | API'ye bağlı sürüm |
+|---|---|---|
+| Nerede | `mekik-mvp` dalının son hali | `5206f9e` commit'i |
+| Veri | Sunucunun belleğinde | Supabase veritabanında |
+| Asistan ve öneriler | Kural tabanlı | Gemini; yanıt gelmezse kural tabanlı |
+| İnternet | Gerekmez | Gerekir |
+| Anahtar / `.env.local` | Gerekmez | Gerekir |
+| Sunumda | **Bunu kullanın** | Yalnızca istenirse |
+
+## Gereksinimler
+
+- Node.js 20.9 veya üstü (`node -v` ile kontrol edin), npm, git
+- Uygulama repodaki `apps/web/` klasöründedir; bütün komutlar orada çalıştırılır.
+
+İlk kez indirmek için:
+
+```bash
+git clone https://github.com/efcnn/sanayi-finans.git
+cd sanayi-finans
+git switch mekik-mvp
+cd apps/web
+```
+
+## A) İnternetsiz sürümü açma
+
+Veritabanı, API anahtarı ya da ortam değişkeni gerekmez.
 
 ```bash
 cd apps/web
 npm install
-npm run dev          # http://localhost:3000, geliştirme (ilk açılışlar yavaş)
-npx next build && npx next start   # sunum için: hızlı production modu
+
+# Sunum için (hızlı): önce derle, sonra başlat
+npx next build
+npx next start
+
+# Ya da geliştirme modu (kod değişince kendini yeniler, ilk açılışlar yavaş)
+npm run dev
 ```
 
-Vercel'de projenin kök klasörü (Root Directory) `apps/web` seçilmelidir.
+Tarayıcıda açın:
 
-İnternet bağlantısı, veritabanı, API anahtarı ya da ortam değişkeni gerekmez. Veri sunucunun belleğinde tutulur: sunucu açılınca sahte veriyle kurulur, yeniden başlatılınca ya da **Demo verisini sıfırla** ile baştan kurulur. Asistan ve eşleştirme kural tabanlıdır, dış servise gitmez.
+- Uygulama: http://localhost:3000
+- Sunum: http://localhost:3000/sunum
 
-> Vercel gibi sunucusuz ortamlarda istekler farklı sunuculara düşebildiği için yapılan değişiklikler kaybolabilir. Sunumda uygulamayı yerelde production modunda çalıştırın.
+Veri sunucunun belleğinde durur: sunucu açılınca sahte veriyle kurulur. Sunucuyu kapatıp açmak ya da **Demo verisini sıfırla** veriyi baştan kurar. Durdurmak için terminalde `Ctrl + C`.
+
+> Vercel gibi sunucusuz ortamlarda istekler farklı sunuculara düşebildiği için bu sürümde yapılan değişiklikler kaybolabilir. Sunumda uygulamayı kendi bilgisayarınızda production modunda (`next build` + `next start`) çalıştırın. `/sunum` sayfası Vercel'de de sorunsuz çalışır.
+
+## B) API'ye bağlı sürümü açma (Supabase + Gemini)
+
+Bu sürüm `5206f9e` commit'inde duruyor. Ayrı bir yerel dala alın:
+
+```bash
+git switch -c mekik-api 5206f9e
+cd apps/web
+npm install
+```
+
+`apps/web/.env.local` dosyasını oluşturun (git'e girmez, anahtarlar kimseyle paylaşılmamalı):
+
+```bash
+SUPABASE_URL=https://<proje-kimliği>.supabase.co
+SUPABASE_KEY=<Supabase publishable key>
+MEKIK_GEMINI_API_KEY=<Gemini API anahtarı>
+GEMINI_MODEL=gemini-2.5-flash-lite
+```
+
+| Değişken | Nereden alınır |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_KEY` | Supabase'deki `mekik-demo` projesi: Project Settings → API. Tablolar yalnızca o projede var, şema repoda yok; değerleri proje sahibinden isteyin. |
+| `MEKIK_GEMINI_API_KEY` | Google AI Studio → API keys. Yoksa `GEMINI_API_KEY` okunur. |
+| `GEMINI_MODEL` | İsteğe bağlı. Varsayılan `gemini-2.5-flash-lite`; sunumda örneğin `gemini-2.5-flash`. |
+
+Sonra A'daki gibi başlatın (`npx next build` + `npx next start` ya da `npm run dev`) ve giriş sayfasında bir kez **Demo verisini sıfırla**'ya basın.
+
+Bilinmesi gerekenler:
+
+- Gemini yanıt vermezse (anahtar yok, kredi bitti, zaman aşımı) uygulama kural tabanlı çalışmaya devam eder; kartlarda "Kural tabanlı" rozeti görünür. 20 Aralık 2026 itibarıyla mevcut anahtarın kredisi bitmişti.
+- Windows'ta sistemde `GEMINI_API_KEY` adlı başka bir ortam değişkeni varsa `.env` değerini gölgeleyebilir; bu yüzden `MEKIK_GEMINI_API_KEY` adını kullanın.
+- Supabase verisi ortaktır: aynı anahtarı kullanan herkes aynı veriyi görür, sıfırlama herkesi etkiler.
+
+İnternetsiz sürüme dönmek için:
+
+```bash
+git switch mekik-mvp
+cd apps/web
+npm install
+```
+
+## Vercel
+
+Vercel'de projenin kök klasörü (Root Directory) `apps/web` seçilmelidir. API'ye bağlı sürüm yüklenecekse ortam değişkenleri Vercel'in Settings → Environment Variables bölümüne girilir.
 
 ## Demo verisi
 
