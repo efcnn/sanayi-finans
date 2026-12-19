@@ -1,0 +1,11 @@
+# Next.js uygulaması
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# Gizli anahtarlar
+.env
+.env*.local

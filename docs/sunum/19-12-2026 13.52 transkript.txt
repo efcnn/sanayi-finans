@@ -1,0 +1,396 @@
+Transkript — 19-12-2026 13.52.m4a (1 sa 21 dk)
+Otomatik transkript (Whisper large-v3-turbo). Özel isimler ve teknik terimlerde hatalar olabilir.
+
+[0:00:00] Arkadaşlar nasılsınız? İyiyim teşekkür ederim. Sizleri gördüm daha iyi oldu efendim. Hoşgeldiniz. Şimdi arkadaşım katılamadığı için, rahatsızlandığı için sizlere bir disiplen kanvası modeli de ben anlatacağım. Çünkü bu da ihtiyacımız olan bir konu arkadaşlar. O konuda es geçerek devam edemeyiz.
+
+[0:00:26] Sevgili pekhanlarımın destek rica edeceğim bu konuda. O sunuma geldiğinizde de oradan aktararak devam edeceğiz. Şimdi sunumuza başlayalım. Öncelikle sormak istediğiniz soru bir şeyler var mı? Kim bu kadın geldi, neden anlatacak bizi falan? Tabii ki. Seve seve.
+
+[0:00:50] Zaten ben de öyle başlayacaktım. Doğru cevap. Evet, ben de en istek başa arkadaşlar neler yapıyorum? Thumbs Ed'in kurucusuyum, TrueOptay'in kurucusuyum. Aynı zamanda da danışmanlık ve eğitimler veriyorum. Sizin gibi değerli start-up'lara aslında danışmanlık yaparak da bu otomarlı stratejileri, pazarlama, yapay zeka, reklamçılık anlatıyorum.
+
+[0:01:19] Şimdi de biraz da bakalım neler yapıyoruz yani. Tamzet ne yapıyor? Kısaca özetleyeyim sizlere çalışacağınızı sıkmadan. Tamzet'te biz kurumsal firmalara ileri gelen dijital teknolojilerin adaptasyonunu sağlayan ve projelerle kreatif tasarımlarla beraber büyüme getiren projeler dizayn ediyoruz. Ne demek bu? Biraz böyle söyleyince havalı ama altı boş kalabiliyor. Farkındayım.
+
+[0:01:45] VR gözlüklü, robotik koldamalı, yapay zekâlık koldamalı aslında projelerde zannediyoruz. Bili düzlere ürün müdürlerinin, pazarlama müdürlerinin, tağıtı müdürlerinin KPI'leri var. Hedefleri var arkadaşlar. Bu haline ulaşmaya çalışırken bazen tıkanmalar söz konusu olabiliyor. Biz de bu tıkanmalara...
+
+[0:02:07] Farklı yaklaşımlar belirseyi, pazarlama ve reklamcılıkta aslında çözüm üretiyoruz. Bu çözümleri de A'dan Z'ye, Enter and Encrypted şekilde gizliliklerine dikkat ederek, bütün hususlara dikkat ederek kreatif projeler dizayn ediyoruz. Örnek verebilirim, aslında sunum saatimiz uzadı.
+
+[0:02:28] Bu güzel haber. 45 dakika aslında dizayn edilmiştim ama önceki arkadaşım gelebileceği için biraz onlardan da bahsedebilirim sizlere. Mesela bir örnek olarak sunuma eklemedim ama VR yönlülük projemizden bir tane örnek verebilirim. İnanci sektörü öğrendim.
+
+[0:02:48] İlaç sektörü de farklı bir sektör. Bilgiye üzeri. İlaç sektöründe farklı bir proje uygulamıştık. Taylon'un kaç kişi biliyor arkadaşlar? Çok güzel. Edebilelim. Harikasınız. Tamam. Taylon'un çok eski bir ürünü arkadaşlar. Novel edileci bir ürünü.
+
+[0:03:09] Ve 35 senedir, 35 seneye başkındır piyasada olan bir ürün. Şimdi bizim bu ürünü biraz canlandırmamız gerekiyordu. Çünkü akıllarda var, telgok hepimizin evine bir yere girdi çıktı değil mi? Ama pazarda ona bazen bizi tekrarlamamız gerekir. Yeni bir algıyla sunmamız gerekir. Çünkü ürün aynı. Ürünün hizmet ettiği şey herhalde son kaldığında değil mi?
+
+[0:03:34] Biz de burada fark yaratabilmek için kongrelerde bir VR gözlük, giyilebilir gözlükle bir proje dizaynı ettik. Kongrede gözlüğü giyiyorsunuz. Gözlüğü giydikten sonra bu da bir su tabancası olsun. Elinizde bir su tabancası alıyorsunuz. Gözlüğü giydiğinizde portal açılıyor sevgili arkadaşlar. Portaldan mikronlar yağıyor.
+
+[0:03:58] Mikroplarının su tabancasıyla limon sıkıyorum. Kondura. Tayron su sılıklılığı nedir? Baya beklem yaptım ama sılıklılık yok değil mi? Sılıklılığı nedir? Gribe limon sıkıyorum. Ne yapıyorum? Gribe limon sıkıyorum. Bakın ürünün marka konumlandırılması, yeni bir teknoloji.
+
+[0:04:23] Akıl ve kalıcılık arttırdım ve bizim bunun sayesinde reçetelenme oranımız arttı. Hekimler reçeteledikçe ürün ne olur? Satılır. Yani biz hedefe ulaştık. Okey? Mesela ben size bir girişim anlatmış oldum aslında şu an. Bizim yaptığımız her proje, her kreatif proje bir girişimdir.
+
+[0:04:46] gibi ifade edebiliriz. Toronto'ya hemen biraz bahsedeceğim. Aslında bir şey nasıl yürür eğitiminde de bahsederken üstünden de geçmiş olacağım. Onun haricinde böyle alın sayılar koydu arkadaşlarım sağ olsunlar ekipten. 2300 saat fazla öğrenci eğitmişim. Benim için de ilgili iyi oldu. Bunun farkına varmak. Sekizden fazla üniversiteyle partnership benim mevcut. İşte destek buluyorum sizlere evimden geldiğince aktarmaya çalışıyorum.
+
+[0:05:13] 7 senedir sektördeyim, 30 milyonlulardan fazla reklam ölçüsünü yönettim. 13 farklı sektör deneyimleme fırsatım oldu bu 7 sene içerisinde. Bu şekilde yine sorularınız olursa en son da alabilirim arkadaşlar. Şimdi başlayalım. Tamam, beni tanıdık. Bakalım sizin neler yapacağız? Çok reklamlıyorum. Bu arada konuyu aldım ben de.
+
+[0:05:39] Heyecanlı olanlar var mı? Heyecan var mı yoksa böyle ben ne yapacağını biliyorum hazır mı? Heyecanlı olanlara göreyim. Ne yapacağını biliyorum sorun yok rahat mı diyenlere göreyim. Ooo cool cool tarzı var mı? Harika.
+
+[0:05:59] Çok güzel. Şimdi arkadaşlar burada bir oylam yapacağız. Biraz interaktif girmek istiyorum. Canınız sıkılmasın diye hem de uyguladığımız şeyler her zaman gentification ne yapar? Akıl akılıcılardır. Aklınızı zikretmesini tekrarlayabilmesini istiyorum aklınızda. Şimdi jüri olsanız hangisini hatırlarsınız? Şunu biraz şeklıyorsunuz mu?
+
+[0:06:27] Biz bunlardan çok taşıdık, taşıdık, taşıdık, taşıdık. Evet. Kurucu olarak da olmadık. Şimdi, görevli özellik arkadaşlar. Jüri olsanızlar bize seçersiniz. Bir tane cümle sunuyorum sizlere. Yapay Zeka Destekli Reklam İnsanları'nı delikleyen bir platformuz.
+
+[0:06:51] A seçeneğimiz bu. B seçeneğimiz, pazarlamacı hesafta önce bakması gereken sorunu ve tek tıkla onaylayabileceği öneriyi gösteriyoruz. Hangisi daha etkili sizce? A diyenleri göreyim. A. Konuştuğunuz mu önceden? Soruları gördünüz mü? A yok. B'yi göreyim.
+
+[0:07:19] Bay Bay Bay. Yıldızlı olmanın farkı da bu değil mi? Süpersiniz. Evet bence de bir daha etkileyici. Çünkü kullanıcının sorununu bahsediyorsunuz. Bizim satış kuralımızda ne vardı arkadaşlar? Aslında sunum yapmak da bir satıştır. Yüzde yetmiş, yetmiş beş oranında karşıyı konuşturacaksın. Doğru soruyu soracaksın.
+
+[0:07:48] Veya, ve veya, doğru ışığı yakacaksın. Alkısıyla yorulacaksın. Pazarlama, satış, hepsi aynı kontekste. Pazarlama, strateji olan kısmı, satış olan kısmı ise ikna ile kapatabilme, ikna ile güven ortaya geliyor. Tamam mı? Teşekkür ederim.
+
+[0:08:08] Ben mi attım? Tamam. Onun dolayı da kılıncının sürgüyle başlamak her zaman daha etkileyici oluyor. Bunu bir not alalım. Bunu aklımıza yerleştirelim. Tamam sevgili arkadaşlar. Devam ediyoruz.
+
+[0:08:29] Veriyoruz. Evet. Şimdi jüri 3 dakikada 5 şeyi anlayabilmeli. Jüri ne isteyecek biraz sonra bakalım. Sonra business kandas modelde devam edeceğiz. Onu da ben anlatacağım sizlere. Beklem destek alacağım. Ondan sonra da sunu teknik devreye devam edeceğiz.
+
+[0:08:53] Şimdi şöyle 3 dakikada 5 şey anlamında çünkü biz ne yapacağız bugün, yarın daha doğrusu? 3-2 sistemiyle birlikte... Ne yapıyoruz biz 3-2 sistemiyle çalışıyoruz arkadaşlar? 3 dakikada 5-2 geleceksiniz, 2 dakikada soru cevaplarınız olacak. Ondan dolayı 3 dakikada her şeyi aktarabilmeniz lazım.
+
+[0:09:17] Tamam mı? Hızlı konuşmak her şeye aktarabilmek demek değildir. Doğru kelimelerini doğru şekilde, doğru tonlamayla konuşabilmek, aktarabilmenin yegane başlıca temel kuruludur. Şimdi neyi anlatıyoruz peki? Sorun. Kim neyle zorlanıyor? Bir cümlede aktarabilmeniz lazım arkadaşlar sorunumuz var. Vaktiniz yok.
+
+[0:09:41] Ki bu gerçek piyasada daha da böyle. Şimdi siz jüriye çıkacaksınız, aslında sizin için daha rahat. Gerçek piyasaya çıktığınızda kimse sizi dinlemiyor. Hadi diyelim ki kulak verdi, o zaman hedef kitlemde olup olmadığını da seni 20 saniyede falan almaya bilmen lazım. Neden? Çok fazla müşteri var.
+
+[0:10:01] Herkes potansiyel güçlü ama sorununu sahiplenen yani bu sorunu sahip olan insanı tespit etmek daha kısa sürmeli. Çünkü sizin zamanınız daha kıymetli. Bunu sunum yaparken kafayı oturttuğunuzda çok ağlayacaksınız. Sizin sunumunuz daha kıymetli. O yüzden üç dakikada fikri atabilirsiniz ki doğru jüriyi, doğru müşteriyi, doğru yatırımcıyı bunları etkileyebilirsiniz.
+
+[0:10:30] Tamam. Okey bunu anlattık. Nasıl anlatacağımızı da gelecek slide'larda bahsedeceğim. Çözümü bahsedeceğiz. Ne yapıyorsun? Bunu böyle bir iki cümle raklar alınmanız lazım yine. Tamam. Farklarınızı bahsedeceksiniz. Nasıl çözdüğünüzü bahsedeceksiniz. Burada sizden özellikle dikkat etmenizi istediğim şey şu sevgili arkadaşlar. Yazılımın kökenine inmeyin.
+
+[0:10:55] Rica ediyorum. Yazılımın kökenine indiğiniz zaman, bir ürün yaptığınızda yazılımla ilgili bir ürün yaptığınızda mesela onun kökenine ilip teknik detaylara bulunmaya çalıştığınızda kalb oluyorsunuz. Ki normal. Çünkü teknik anlatmak yani bir düşünsünüz. Spektrosyasını incelediğini düşün. Bin tane sattığı kop var değil mi? O şimdi nasıl aktarayım ben 3 dakikada? Mümkün değil. Oraya geç. Oraya pas geçin. Teknik detayları tamam mı?
+
+[0:11:22] Fark nedensem? Yani senin uzmanlığınla örtüşen şey ne? Bunu da bahsedebiliriz. Bunu bahsetmelisiniz daha doğrusu. Yani sen bu ürünü yaptın, senin uzmanlığının niye dikeyini örtüşüyor? Ben senin niye dinliyim yani? Senin uzmanlık alanında bu. Mesela örnek veriyorum, kendimden bahsederken bunu söylemeyi unuttum. İngilizce işçilerde bitirdim arkadaşlarım. Üstüne yüksek lisans olarak pazarlama İngilizce tezli yaptım.
+
+[0:11:49] Şu anda da İngilizce işletme üzerine doktoramı yapıyorum. O yüzden beni dinliyorsunuz mesela. O yüzden beni dinlemek istediniz. Çünkü işin en uzmanı olarak ben size aktarmaya çalışıyorum. Konteks yine bu. Yani kalıba tutturmaya çalışıyorum. Formülü düzen ettiğinize daha kolay olacak her şey. Neden seni de anlattınız? İki elinizle niye örtüştüğünü anlattınız kâye vermek için tamam mı?
+
+[0:12:14] Kanıt, çalıştığını nasıl biliyoruz? Ürün var ama çalışıyor mu? Nasıl çalışıyor? Bunu da aktör edememiz gerekiyor ve ihtiyaç. Jüriden ne istiyoruz? Yatırımcı olsa, yatırımcıyla herhalde bir önceki sunum olmadıydı, ondan bahsedeyim. Yatırımcıdan da neye dikkat ediyoruz arkadaşlar? Yatırımcıdan ne istiyorsunuz?
+
+[0:12:37] Yatırım üstlümünde o çok önemli. Ay biz bunu yaptık da bunu yaptık da bu. Ne istiyorsunuz? Hangi stajdesiniz? Mesela öğretiyorum. SV-A'dasınız. SV-B'ye geçmek istiyorsunuz belki. SV-B'ye geçmek için sizin ne kadar müşteri ihtiyacınız var? Ne kadar yatırıma ihtiyacınız var? Ne kadar çarpanla bir büyümeyi atacaksınız? Ne kadar e-bararınız var?
+
+[0:13:05] Ne kadar da ARR'ye hedefliyorsunuz ki siz bu kadar parayı yatırımcıdan istiyorsunuz? Somut mu? Somut velilerle gideceksiniz. Somut veli yoksa oyunu bu eviyle. Bir de onu görüyoruz. Ailesi. Meydatlar çok görüyoruz. Buyurun. Neyle rahat bir MRR onları mı? Çok özür dilerim. Teşekkür ederim aynı zamanda.
+
+[0:13:30] MRR, monthly recurring revenue, arkadaşlar. Aylık tekrar eden geliş. MRR, monthly recurring revenue. ARR dediğimizde annually recurring revenue, yıllık getiren. Plan çarpı 12 yaptığınızda mesela, estimated ARR oluyor. Tahmini yıllık getiren.
+
+[0:13:55] Tekrar yana. Bunu görmesi yatırımcının ne için iyi oluyor? Neden iyi oluyor? Kesinlikle. Ve aynı zamanda neyi görüyor? Yatırımcının en büyük zorluk noktası ne? Neyi görüyor?
+
+[0:14:17] Kesinlikle öyle, doğru. Yani bunu riskle, aslında yayın yani bu zar fırlatıyor gibi düşünün. Hangi zarı seçmeliyi tespit etmeye çalışıyor? Burada da verilerle dediğiniz gibi, söylediğiniz gibi verilerle sonuçlaştırmaya çalışıyor aklında. Harika. Her cümleli bu beş sorudan birine bağla, hiçbirine hizmet etmeyen cümleyi at.
+
+[0:14:40] Fazla cümle söyleyeceğim her şeyi aktarın falan girmemize gerek yok. Bu kalıbı uyguladığınızda arkadaşlar jüriye de ikna ederse, müşteriye de ikna ederse, işte verilerin artar, birazcık ben bunu şey yapayım, en temel paket hale getirelim sizler için. Çünkü mesela müşteri sorumlarında ne yapıyoruz biz? Case study yapıyoruz. Neden? Çünkü zaten bir şey çıktığımız oluyor.
+
+[0:15:04] Çiftliğe senin aynı problemini yaşayan bir insanın bu ürünün, bu hizmetin nasıl çözdüğünü aktardığında, hikayeleştirme yaptığında, o zaman daha güzel oturabilir miyim? Abi benim arkadaşımla aynı problemi çekmiş, ben de o zaman aynısını yapayım. Aynı hırı alayım diyoruz. Bunları da ekliyoruz mesela müşter sunumlarında. Onlar biraz daha yeni seviyeler.
+
+[0:15:30] Tamam. Evet, ürün konumlandırmalı çekilmeye sığdırmasınız. Bunu çekelim lütfen, bu önemli.
+
+[0:15:52] Tamamladık mı? Çektiysek? Okey. Harikasız. Şimdi ürün konumlandırmanızı teklifin etsiz adım olasınız arkadaşlar ve maalesef girişimcilerin %60'ı falan buluşma alıyor. Açık konuşmak gerekirse.
+
+[0:16:16] Çünkü ürünün bütün featurelerini sığdırmaya çalışıyoruz. Bütün özelliklerini sığdırmaya çalışıyoruz. Tabii ki çünkü gönlümüzden bu geliyor. Hani burayı şöyle dünüyoruz yapıyoruz. Onu da ekledik, bunu da ekledik. Bakın ki historical data da var mı? Ama bunları sıkıştırmaya çalışmayın. Tamam mı sevgili arkadaşlar?
+
+[0:16:36] Ben size şapkalarınızı taktığım için de söylüyorum. Yani benim de ilgili işimim var. Turokcay isminin. O yüzden sizin koltuğunuzda da oturduğum için de bunları söylüyorum. Tamam mı? Neyi bahsediyormuşuz peki? Bunu ne diyoruz? Elevator Sentes. Asansör cümle. Biriyle tanıştım. Selamun reyip aleyküm selam. Ya ne yapıyorsun?
+
+[0:17:00] Bunu söylediğinde iş bitiyor. Senle ilgileniyorsa anlatmaya devam et. Çünkü ne demiştik? Sizin zamanınız kıymetli. Sizin elinizdeki tek olan şey zaman. Şu an. Zamanı efektif kullanmıyor. Öğrenme iyisin. Hemen kullanıcı kim? Kulaşaya çalışılmıyor.
+
+[0:17:20] Okey soruyorum. Hedef kullanıcı kim? Sorun. Ne yaşıyor? Hedef kullanıcı problemi çektiği, acı noktası ne? Çözüm, biz ne sunuyoruz? Sonuçta ne kazanıyor? Yani sen böyle bir problem tezgit ettin ama sonucunda ne kazanıyor müşteri grup kullandığından? Çünkü günün sonunda bir sana para verecek.
+
+[0:17:44] Değil mi? Ya da sen şunu anlatıyorsun, sana bir online geleceği seni Google'a çıkartacak, İsa'yı çıkartacak. Değil mi? Belki Google'a da çiğeceksin gelişimini. Bunun için zaten çabalıyorsunuz değil mi arkadaşlar? Olman dolayı da burada sonuçların en azından cevabında bilirmeniz çok kıymetli çok hassas önemli. Şimdi cümleyi nasıl olacak? Hemen cümleyi dön bakalım. Hedef kullanıcı için.
+
+[0:18:10] Ben evliyorum. Reklam verenler için sorun, sorunu belirtin. Hızlı ve verimlilik, verimlilik için hataları erken tespit edememe problemi. Hataları erken tespit edemediği için verimlilik problem oluyor yani. Tamam mı? Sorununu çözüp, True Ought Eyal ile çözerek
+
+[0:18:38] Verimli reklamlar elde etmesini sağlıyoruz. Cümleyi tekrarlıyorum, ürünü bilmediğiniz için biraz alttan alttan şey yaptım. Reklam verenler için reklam problemlerini doğru zamanda tespit edememe sorununu TrueLot AI ile çözerek reklamlardaki verimliliği arttırıyoruz.
+
+[0:19:03] Bu benim elektrisatçı. Turoldur. Buyurun. Evet. Ne yaptığını söyledim.
+
+[0:19:25] Ama öyle biraz söz veriyorsunuz. Farkında bir şey bastırıyor. Daha bahsetmedik ama sorunu söyledim. Eğer bu sorunun cevabını arıyorsa devam edeceğim. Çok güzel bir noktaya parmak bastınız. Yani şimdi sen mesela reklam veren misin? Reklam veren neyse benim seninle işim yok. Seninle benimle işim yok. Niye vakit artıcam ben sana? Sen niye bana vakit arayacağım? Oturacağım, dinleyeceğim ve dünyamada sonu anlatacağım sana. Ve iler göstereceğim, can çıkacağım, sınacağım.
+
+[0:19:53] Bir sürü daha ileriki seviyelerde, içteklerde göreceksiniz arkadaşlar. Tam Samsung dediğimiz, çok geriye hesaplamalar var. Total Addressable Market, bütün hesaplam marketi, pazarlama dünyasındaki konular bunlar. İşte Samsung bir hedef kitleye doğru gidiyorsunuz. Bunları da yine ileriki eğitimlerde desteklere işlemi anlatırım. Buradaki ana nokta aslında sizin de söylediğiniz gibi nedir?
+
+[0:20:22] Doğru kişiye gireme. Yani reklam veriyor musun? Reklam teknolojileriyle ilgileniyor musun? Şimdi sen jüriye çıkın adam reklam veriyor teknolojilerle ilgilenmiyor. Ben bu cümleyi söyledim gözüm içine bakıyorum böyle. Boş boş. Tamam teşekkür ederim hocam. Çıkın. Filipe Filipe'den çıkın. Niye bakı tacık?
+
+[0:20:42] Bicel değil. Onun için aslında hızlıca bunu çözmeye çalışıyoruz arkadaşlar. Onunla ilgili bu çubeleri belirleyin, yazın, not edin, ezberleyin. Çalışın, tamam mı? Çalışın, çalışın, çalışın. Evet hocam. Tamam, ne görüyorsun? Evet.
+
+[0:21:03] Şimdi, diğer önerisi. Özel bir değil, kullanıcının kazancını anlatacaksınız. Bu noktayı daha önce bahsetmiştim. Feature Step'leri değil arkadaşlar, kullanıcının kazancını anlatacaksınız. Kullanıcı ne kazanıyor? Bu ürünü kullandım, ne elde ediliyor? Özel bir söylemeklere herhangi bir katkı tabi değildir.
+
+[0:21:28] Örnek verelim. Zayıf bir ürün anlatım yapıyorum şimdi sizlere. Yapay zeka destekliği bunun tabanını gerçek zamanlı reklam analiz paneli satıyoruz. Sizin için bir şey ifade ettin mi? Kim kazanıyor belli değil. Ne kazanıyor belli değil. Peki bu bana ne kazandırıyor? Hiçbir şey. Boş. Sadece ürünü gösteriyorum. Bu şey gibi bir şey. Su var.
+
+[0:21:56] Susadın mı diye sormuyorum. İçecek misin diye soruyorum. E susamadım. Önce susadığını tespit etmeniz lazım. Bir de düşüğü kazanca anlatan noktaya bakalım. Bir de iyi bir noktaya gelelim. Pazarlamacı hesap sorununu genç fark etmeden görür. Önemi tek tıklı onaylar.
+
+[0:22:23] Bir şey ifade etti mi? Tekrar diyeyim mi? Tekrar diyorum. Pazarlamacı hesap sorumunu geç fark etmeden görür. Öneri tek tıklı olaylar. Canlı anladı. Burada değiliz. Herkes kendi önünü düşüyor şu an. Arkada. Bu kadın anlatıyor ama arkada ben kendi önünü nasıl geliştirsem de düşüyor.
+
+[0:22:52] Şimdi arkadaşlar buradaki iki farklı nokta aslında şu. Burada kime hizmet ettiğimi söylüyorum pazarlamacı. Eğer pazarlamacıysa dikkatini çekecek. Tamam. Ne kazanıyor? Daha erken fark. Hızlı karar alma yeteneği kazanıyor burada. Çünkü neden? Hesap soraklığı geç fark etmeden görüyorsun. Yani burada aslında birazcık reklamcı olmak da gerekiyor bizim ürünümüz için. Ondan dolayı da böyle biraz boş baktık. Bir saniye.
+
+[0:23:20] O yüzden de öyle şey oldu, biraz boşluk oldu. Buradaki nokta aslında siz mesela reklam öğrenen olsaydınız, ilk kelimeleren, pazarlama olsaydınız o zaman yakalama fırsatınız olurdu. Onun için zaten bu noktaları neyi tespit ederek biliyoruz? Buyurun. Google Ads'de ben reklam veriyorum. Evet. Sonunda diyorsunuz şu yüz akısı gidiyor. Evet. Öncesini de veriyorsunuz. Teknik, nav krediyle sertifatör.
+
+[0:23:48] Ben bir de bir sastırı yapıyorum. Reknanın da ekleyebilirim. Teşekkür ederim. Onur ettiğiniz efendim. Majorınız nedir? Efendim? Majorınız nedir? Bak gördünüz mü? Anlamak ne var?
+
+[0:24:08] Sorundan sonra konuşalım, onu detaylı yapayım. Bölmeyeyim şimdi. Ürün tanıtımına gireyim. Tamam, teşekkür ederim. Burada kendimize sorun. Bu cümlede kim ne kazanıyor? Sorunuzu unutmayın lütfen bu arada yanlış yanlış mısın? Bu cümlede kim ne kazanıyor? Bu noktanın üstüne basarak bir düşünün ve o şekilde cümlelerinizi kurun.
+
+[0:24:36] Çünkü üşek de çok kısımdı arkadaşlar. Şimdi bir de hikaye anlatmamız lazım. Biraz hikaye değiştirmeniz gerekiyor. Sorunu bahsettiniz. Kullanıcının anındaki o acıyı çözdünüz. Susadı. Kullanıcı susadı. Çözümü, ürün o anınız değiştiriyor.
+
+[0:25:04] Su var elimde. Su satıyorum. Çok basit bir videoya çalışıyorum özellikleriniz için bu arada. Su. Tamam. Kanıt. Bakıyorum üstümde hamidiyatı şu. Bakalım. Kış Büyümesi İstanbul Boğazı. Kendini farklılaştırmaya çalışmış arkadaşlar. Büyükşehir Belediyesi. Bak burada bir sürü damga var. Helal mi durmuş? Mesela kanıt.
+
+[0:25:29] Kanıt, helal ünlü. Benim bu su içine bir olduğunu gösteriyor helal ünlü alması değil mi? Bir hele bir takım standartizasyonlardan geçmiş ürün. Kanıtı var. Yani bunu devlet onaylamış, bu su içine bir demiş. PH seriyese uygun demiş. Bana bir zarar vermeyeceğini görüyorum. Değil mi? Kanıt noktası aslında bu. Demo, test, ölçüleri yapılmış. Helal bir sulu.
+
+[0:25:53] Sonra da gelecek adımdan sonra ne yapacaksın? Mesela ben bu suyunu satışla arttırmak istiyorsan neler yapabilirim? Pazarla olan farklılaşması koyabilirim. Kullanıcının algısıyla oynayabilirim. Farklı bir satış stratejisi geliştirebilirim. Mesela işte Taylan Oktar eski bir üründü değil mi? Eski bir ürünü ne yaptık canlandırmaya çalıştı? Biri bir teknoloji kullanabilirim geliştirmek için.
+
+[0:26:16] Suyu, örnek veriyorum, işte içerisine yeşillerimi atıp bunu daha sağlıklı bir vaziyete getirip o şekilde sunumunu yapabilir ABN'lerde. Yapılabilir bir sürü bir şey, yapılabilir. Buradaki jüri ne? Ne istediği noktasında da gelecek adım bizim noktamıza şey yapıyor, işaret ediyor. Her adım bir sonrakiyle bu yüzlerine bağlanmalı.
+
+[0:26:41] Hikaye anlatımda böyle oldu arkadaşlar. Sorunu bahsettim. Bu yüzden çözümü sunuyorum. Çözümü bahsetti. Bu yüzden çözümü sunuyorum. Kanıta geçtim. Kanıtlarımı bahsediyorum. Eğer kanıtlarınızla çünkü kısıtları zamanımız olduğu için kanıtlarımıza çok derin eğilemeyeceğiz. Hipotezlerle ilerleyebilirsiniz sevgili arkadaşlar.
+
+[0:27:07] Hipotezler olabilir. Verileri araştırıp akademik çalışmalardaki verileri alabilirsiniz. Size biraz böyle kışık yakayım. Akademik verilere bakın. Güvenilir kaynaklar mesela MIT'nin, Gardner Report'ların, bunların raporların içerisindeki verileri kullanarak siz de bir forecastleme, bir tahminleme yapabilirsiniz ürününüzle ilgili. Tamam. Sonra da geleceklerimi bahsediyorsunuz. Bu yüzden de bağlayalım.
+
+[0:27:35] Şimdi bunu piştiğimiz iskeletiniz, bunu da çekelim. Bunun için doldurduğunuzu arkadaşlar 3 dakikada anlatabileceksiniz. Mevzu bu. Bu uzayabiliyor, kısalabiliyor. En temelliyle tutmaya çalıştım dediğim gibi sizler için.
+
+[0:27:59] 3 dakikada bunu anlatabilirsiniz. Sunumların içeriklerine nasıl olması gerektiğine dair deneyen slide'larımı da örneklerde koyduk. Problemi bahsediyoruz konulunca, sorunla başlıyoruz. Fark ettiyseniz ilk slide'da ben size bir soru sordum. En kanun bacala istedim. Bizim problemimiz neydi? Jüriye etkilemekte değil mi? Başlangıçlarımızı etkiliyoruz diye. Fark ettiniz mi? O cümleyle başladık.
+
+[0:28:28] Bu tabi uzun bir sunum formatı. Eğitim olduğu için. Çözümü bahsedeceksiniz. Tek cümlede ürününüzü bahsedeceksiniz. Buna da ne diyoruz sevgili arkadaşlar? Alın georaktik. Yes. That's right. Teşekkür ederim. Asansör cümlenizi konumlandırıyorsunuz. Asansör cümlenizi konumlandırdıktan sonra nasıl çalışır demo? Demot izleniyor mu?
+
+[0:28:57] Ekran üretim veya videonu demo koyabilirsiniz. Çalışan hali hazırda işte Y-coding ile birlikte üretirseniz onun da demosunu koyun. Demoyu çok uzun tutmayın sevgili arkadaşlar. 3 dakikanız olduğu için bu sefer diğer sivandan çok karışabiliyor.
+
+[0:29:18] Demoyu göstermek o kadar kıymetli değil. Yani neden söylüyorum bunu? Çünkü bizim buradaki noktamıza asla bakarsanız ideation noktasının uygulanabilir olduğunu göstermek maksadı ile biz ürünü demo haline getiriyoruz, MVP haline getiriyoruz. Amacımız buradan pazara çıkıp oradan direkt kullanıcı toplamak değil. Neye benzediğini hayal ettirebilmek.
+
+[0:29:41] Tesavür etmek, betinleme yapmaya çalışıyorsunuz. O yüzden yeterince bir devam tasarlayın. Ürünün özellikle neye çözümünü bulduğunu, problemleri tespit etmeyi daha çok zaman ayırın. Akademik çalışmalarda altını doldurun. Rakipleriniz varsa, rakiplerinizin aldığınız featurelerden altını doldurun. Yani pazarda doğrulanmış olması size artı puan kazandıracak.
+
+[0:30:08] Ne yaptık? Çılık nasıl çalıştı? Demoyu gösterdik. Farkını bahset. Burası kritik. Yılhızlı. 400 sayı tabi yılhız alabilirsiniz. Kavramsal olarak da bahsedeyim. Point of Difference diyoruz. Pazarla bakalım. Duyan oldu mu? Point of Difference. Açılığı nedir hocam?
+
+[0:30:36] Doğru, Unic Selling Proposition soracağım hocam. O da satış tarafından satıştaki farklı konumlandırmayı UCB olarak söylüyoruz. Pazarlamadakini de Point of Difference olarak, POD olarak söylüyoruz. Çok doğru. Teşekkür ediyorum.
+
+[0:30:57] Burada da biz pazarlanımın yanındaki gibi yani bir farklı, ürünün neden farklı? Yani pazarda zaten böyle bir çözüm varsa, ürünün neden farklılaşıyor? Ondan sizler arkadaşlar, eğer veren ki çok zor ama diyelim ki bulduğumuz hiçbir çözüm yok pazarda, bilmiyorum var mı?
+
+[0:31:22] Öyle bir ürün varsa ben de deneyimlemek istiyorum. O zaman tabii ki farkınız zaten sizin ana konumlandırmanız olur. Yani nereye dönüyoruz? Buradaki problem kullanıcı noktasına dönüyoruz. Yani sizin dördüncü slidemiz birinci slidemizle aynı oluyor. Eğer pazarda yepey iseniz. Tamam. O da genelde Amerika'da çıkan var ya o Silicon Valley. Bizim o kadar bütçemiz yok.
+
+[0:31:50] B.Vurmayı kayıt alıyor musunuz? Tamam, güzel. Amerika'daki stratejiler arkadaşlar, yaptığınız stratejilerle mavi okyanus deniliyor. Ben size birazcık böyle ekstra bilgiler de vermek istiyorum. Şeyi çok severim çünkü, suyun içerisine taş atıp bulandırmayı çok severim. Orada da biraz düşünürsünüz, mavi okyanus orası, burası kırmızı okyanus.
+
+[0:32:14] Yani biz teknolojileri takip ediyoruz arkadaşlar. 2025 verisine göre yatırımların %90'ı %90'ı Amerika'da, geri kalanının %1'i İngiltere'de, geri kalan %2'i tüm dünya'ya dağılıyor. Çok korkmuşsun da. Üzülmeyin. Soruyu bulacağız, parayı bulacağız. Çalışıyoruz efendim.
+
+[0:32:39] 5 kalıt ölçüm. Eğer ölçüm yapabildiyseniz kısa sürede bunu da ekleyebilirsiniz. Yazı ileri seviye belki olabilir ama yapabilirseniz sertitik veriyle uğraşın arkadaşlar. Önceden veriniz varsa datanızı manipüle ederek arttırabilirsiniz, çoğaltabilirsiniz. Eğer ekibinizde yazılımcı arkadaşlar varsa
+
+[0:33:02] orada bir sentetik veri üretme aşamasına da gidebilirsiniz. Data manipülasyonu diyoruz biz bu konuya. Data manipülasyonunda da lütfen yapay zekalı malistasyon görme konusunda dikkat ediniz. Altıncı noktada da takım ve sonraki adımlar. Ha bu arada beğeniniz yoksa hipotezle neyle gidin? Hipotez olduğunu söyleyin, yalan söylemeyin. Anlıyoruz çünkü.
+
+[0:33:28] Yalan olduğunu anlıyoruz. Altıcı nokta takıp ve sonraki adım. Jüriyle ister kim yapar? Sıra da ne var? Noktaları. Bu arada ben diğer arkadaş geldi diye sunumu uzantıkça uzatıyorum. Tamam. Yorulunlar 45 dakika şey yapmıştım. Zamanım an önce böyle aldım elime mikrofonla konuşuyorum.
+
+[0:33:51] Sorkma sorumlu sorumlu taştı. Kim, ne sıklıkta, hangi maliyetle? Kim, hangi rol, hangi ortam, kime satıyorum? Buyurun, kime kazanıyorum?
+
+[0:34:13] Ne sıkıntıda günlük haftalık maddi bu problem ne kadar tekerrür ediyor? Bu da sizin aslında bu bahsedik ya MRR dedik. Yani ayda bir tekrar eden para akışınızı sustainable kılıyor arkadaşlar. Yani siz mesela bir gün yaptınız.
+
+[0:34:34] Tamam. Ürünü takip eden onarım ve bakım maliyeti eklerseniz her ay, örnekliyorum 200 dolar, o zaman her ay size müşteri banka atlarında kalır. Bu da aslında bakarsanız sizin upsell dediğimiz yukarı satış tekniğiniz olur. Tamam mı?
+
+[0:34:56] Bir cross-sell vardır. Cross-sell de çapraz satış teknikleri. Ürününüzün tamamlayıcı bir ürününü bulursanız bu da çapraz satış tekniği olur. Mesela örnek olarak ne verebiliriz? İşte iPhone önceden biliyorsunuz Apple'lar kabloları veriyordu. Artık yeni ürünleri satarken vermiyorlar. Neden?
+
+[0:35:17] Diğer evimi de satacak çünkü. O yüzden. Bunlar hep tasarlama teknikleri arkadaşlar. Bu sayede de aylık yeteviğinizi arttırıyorsunuz. Hani maliyet? Zaman maliyet olarak algılanmıyor. Fakat zaman en büyük maliyeti. Zamanınızı verin, kullanmayı aslında bu işlemleri yaptıkça öğreneceksiniz. Ve gerçek hayatta çığınızda kurumsal çalışmak istiyorsanız.
+
+[0:35:44] Kendi girişimimizi yapmak istiyorsanız, bir girişimcilik kurulu. Bu girişimciler vardır, bir ayarlar ediyorum. Bu girişimleri yaparken de zamanınızda efektif kullanmayı öğrenebilmek için aslında burada praktis yapıyorsunuz. Praktis, meyisif perfect. Para, hata, risk bunlar, heriyet.
+
+[0:36:05] Örnekler rakamlar varsayın. Bizim ürünler mesela örnek vereyim nasıl yaklaşabileceğimizi görelim. Birden fazla reklam hesabı yöneten pazarlanacı. Hocam orada bir hocam. Pazarlanacı. Birden fazla reklam hesabı yöneten pazarlanacı hesapları haftada yedi kez gözle kontrol ediyor.
+
+[0:36:28] Bu iş yaklaşık 28 saat sürüyor. Yani ben throughout elaline 28 saatin senin cebinde tutuyorum. Müthiş bir belirgin değil mi? Bunları gösterebilmekte etkileyici oluyorsunuz. O zaman diyor ki pozarlanımcadan, aa benim 28 saatime ben 69 dolar veriyorum. Çok antıklı.
+
+[0:36:54] Kafadan eşyan atıyor. Eğer yok kaynağı yoksa varsayın diye de etiketlemeyi unutmayın. Onu anlaştırmıştık. Çözümü anlatın, 30 saniyede anlatın arkadaşlar. Girdi, sistem öyle geliyor. İşlemler ne oluyor, arka planlar ne oluyor? Çıktı, kullanıcı ne görüyor? Bu da fotoğrafını çekin lütfen.
+
+[0:37:18] Çıktığı kullanıcı ne görüyor? Fayda aynı soru çözülüyor. Fonda bir fotoğrafını çekelim arkadaşlar. Demiştik ya ürünün teknolojisi rahatlıkken uzun uzun duyu anlatmayalım diye. Ama hiç rahatlatmamak olmaz. Bir cümleyle anlatmak şöyle bir en basit, indirilmiş şekliyle anlatın. Şunu unutmayın, karşındaki insan sizi bilmiyor. Teknoloji bilmiyor. Sıfır.
+
+[0:37:45] Siz ne yaptığınızı biliyorsunuz. O özgüvenle ilgili sunumlara tamam mı? Bütün sunumlara. En iyisi biliyorsunuz. Ama karşıdaki insanlık iyi olabilir. O yüzden yalan söylemeyeceğiz. Mesela örnek reklam verisi girer, yapay teker hesabı sürekli olarak evet der, pazarda acaba açıklamalı hızlı ve net öyle yeri yapabilir.
+
+[0:38:08] Önerileri, sorunlar daha erken fark edilir. Optimaz, optimizasyon, kararını hızlanır. Mesela ben şu an projesinin bakın çok basit bir şekilde aktarması da hiçbir teknik vermedi bu parmak için. Artık bir süreç yaptığı yöne flowları var. Ben saçma teknik versem, o zaman pazarlama yok dedi. Pazarlar olsa da teknik olduğunda kaybolma olasılığınıza artıyor.
+
+[0:38:35] Şunu unutmayın arkadaşlar sevgili arkadaşlar çok önemli bir şey söyleyeceğim. Karşındaki dinleyen insan senin söylediğin ağzından çıkan anlamıyorsa kaybolur. Mesela ben bir MRR dedik arkadaşım kayboldu orada bir tane arkadaşım vardı. O kayboldu mesela MRR'ı açıklamıştım oysa diye.
+
+[0:38:55] Her yalan var. Hocam, sunumla hayatta işe alıyoruz. Fotoğrafı çekebilirsiniz, sunumda faydalı olur. Bu çözümlü 30 saniyede anlatma noktası, teknik olarak bunu aktarabilmenizi bekleyecek şüpheli sizden aynı zamanda.
+
+[0:39:15] Müşteri tarafında da müşteri kim, ne kazanıyor, nasıl aşıyor? Bu bir slide mi?
+
+[0:39:39] Çok özür diliyorum zaten. Ekstra ekledik ya onlara bakıyoruz. Burada İpek ele alsın. Olur mu? Çünkü araya onu girmemiz lazım sonra müşteriye geçeceğiz. Önce biz modeli anlayacağız sonra müşteriye geçeceğiz.
+
+[0:40:07] Sevgili PİMİSANİ'ye davet ediyorum. Alkış alalım. Deniz Hanım'a teşekkürler. Ben zaten çok uzun bir şey bahsetmeyeceğim. Çünkü Deniz Hanım'ın söylediği şeyleri sadece size ulaştığımız kağıtlarda nasıl birleştireceğinizden biraz bahsetmek istiyorum. Bundan bir uzman olarak değil de akran mentorunu tersi daha önce sizin yerinizde bulunmuş biri olarak yapmak istiyorum.
+
+[0:40:33] Şimdi Deniz Hanım'ın bahsettiği şeyler zaten burada da çoğunu görebiliyorsunuz. En azından kağıtlarda da görebiliyorsunuz. İş panorik konusunun bence en önemli kısmı şu. Siz normalde belki bir iş planı yemeyecek olsanız 30-40 saat alık bir en az rapor çıkartmanız gerekiyor. Ama 36 saatte öyle bir şey yapmanız mümkün değil. Yani yapay zeta yapabilir de tamamına hakim olmanız mümkün değil.
+
+[0:40:55] Bu yüzden de bozuluk saatte kafanızda planladığınız şeyleri tek bir sayfada görebilmek ve bu tek bir sayfaya not aldığınızda da önebiyem yarın mentorluk seanslarında onu direkt mentorlarımıza hızlıca anlatabilmek için size böyle bir aslında kan masal hazırlamanızı önerdik ve aslında bekliyoruz.
+
+[0:41:15] Bu kan aslında en başta az önce anlatımlardan da yola çıkarak şey söyleyebilirim. Şimdi belli bir sıralaması tabii ki yok. Yani ilk önce şunu doldurum diye bir şey yok. Zaten aklınızda bir fikir olacak ve siz o fikri aslında sacan kıza göre yazıya bakıyor olacaksınız. Ama aslında sırayla gittiğimizde daha kolay oluyor bence.
+
+[0:41:35] Örnek veriyorum değer önerisi, ne kazanıyorsun? Burada aslında hem problemi hem çözümü anlattığımız bir tutucu. Deniz Hanım'ın birer cümle ile bunu anlattığımız takdirde müşteri sehmetine geçebiliyorsunuz. Çünkü artık problemi biliyorum, verdiğim çözümü biliyorum. Şimdi düşünmem gereken şey bu çözümü kimin kullanacağına karar vermek. Kimin kullanacağını da karar verdiğimde mesela bu sefer de kanallara geçilen. Tamam kimin kullanacağını biliyorum ama.
+
+[0:42:01] Ona nasıl ulaşacağımı bu sefer düşünmeye başlıyoruz. Bu noktada şeye ekleyelim, benim de bir gelişimim var. Ben de telefonlara katıldım. İlk başladığımız zaman bunu herkes kullanır. O kadar iyi bir şey yaptım ki, mesela 15-40 yaş arası herkes kullanır gibi geliyor. Sonra fark ediyoruz ki aslında öyle değil, aslında çok daha küçük gelenebilir.
+
+[0:42:28] Ve zaten olaması gerekendir bu. Hani hedef kitlesi hiçbir zaman herkes olamaz ya da hedef kitlesi hiçbir zaman mesela tüm kadınlar ya da tüm doktorlar gibi bir şey olamaz. O yüzden bu hedef kitlesi yani müşteri segmentini yazarken buna dikkat etmeniz bence önemli çünkü bu sizin realistiğinizi arttırır ve bunun artması da örnek olarak gelir akışında daha misafetli kararlar vermemize sürük olur.
+
+[0:42:52] Müşteri segmentini belirledikten sonra dediğim gibi kanallar, burada da diyelim ki 18-24 yaş arasında bir kitleye hitap edecekse, tabii sanayi veya finansla bu böyle olmayacak ama en kolay anlaşılması için bir örneği veriyorum. O zaman sosyal medya kanallarını kullanmak iyi bir pazarlama taktiği gibi aslında kanalları da böyle seçebilirsiniz. Arkadan müşteri ilişkilerine geçebilirsiniz.
+
+[0:43:14] Müşteri ilişkisi demek aslında retention dediğimiz anayıl geri dönüş kavramıyla ilgili bir şey. Müşteriyi buldum, müşteriye ulaştım, müşteri uygulamayı yükledi. Şimdi müşteri uygulamayı her gün geçtim istiyorum. Her gün girmesi için bir şeyler yapmam lazım. Burada da müşteriyi nasıl elimde tutabileceğimi ve her gün beni kullanmasını sağlayabileceğimi ile ilgili bir noktaya geçiyorum. Müşteri ilişkileri de aslında bu.
+
+[0:43:36] Sonra sana sebep ben de bakacağım. En azından diğer bir açışına geçerim. Çünkü müşteri artık her gün kullanmaya başladığında size para verme olasılığı ve sizin ürününüz satın alma olasılığı da artıyor. O yüzden eğer tamam müşteri diyelim ki iki günde bir uygulamanı yüklüyor, çok güzel. Bir noktada premium paketi alabilir. Şimdi premium paketi alacaksa...
+
+[0:43:58] Ne kadar alır ya da nasıl bir paket alır? İşte premium mu alır yoksa amalek mi alır, günlük kullanımı alır, nasıl bir şey alır? Biraz da bunları ilgilendiren kısımlar da sizin aslında gelir açıcınız oluyor. Bunun dışında diğer kısımlar, mesela temel kaynaklar, kesinlikle olması gereken, kesinlikle kullanmanız gereken, ona göre mobil app yaptığınızda bir kullanıcunuz olması gereken bir şeydir. Bunun gibi kısımlar da temel kaynakları geliyor.
+
+[0:44:25] Temel kaynaklar, temel faaliyetler, işte temel ortaklar gibi kısımların tamamı da bir noktada maliyet yapısını belirliyor. İşte temel faaliyetler de, ben düzenli olarak her gün ne yapalım? Yani mesela her gün uygulamama veri girmeliyim. Bir veri akışı olmalı ki uygulamam çalışmaya devam etsin ya da algoritmam düzgün çalışsın tarzı bir durumda. Aslında temel faaliyet. Temel ortaklar kime ihtiyacım var? Burada da
+
+[0:44:51] Genelde bir şirket her şeyi aynı anda yapamaz ve farklı ortaklıklara yeten duyar. Bu noktada da farklı yerlerden destek alınabilir. Bu da temel ortak oluyor. Ve son olarak aileye takısı da aslında tüm bu işlemlerin hepsinde harcamalar neler, sarkı harcamalar neler, bazı durumlarda yapılan harcamalar neler biraz daha bunları şey yapıyor, belirliyor diyebilirim.
+
+[0:45:15] Zaten aşağıda yazıyorum şöyle, şimdi görüyorum. Turkuat bloglar önce bunları doldu. Ben de zaten onlardan bahsetmiştim. Çünkü belli bir akışla gittiğinizde sizin kapanı salı daha hızlı yer ediyor diye düşünüyorum. Burada Deniz Hanım siz tekrar gelmiş ister misiniz?
+
+[0:45:36] İki kısım var. O zaman bir kısım var.
+
+[0:46:00] Ama dediğim gibi bu özellikle yarınki mentörlük sürecinde çünkü yeni dakika içerisinde mentörle tanışacaksınız, kendinizi tanıtacaksınız, yaptığınız işi tanıtacaksınız projenize ve tüm bu hepsini de anlatacaksınız ki onun fikrini alabilirsiniz. Bu çok uzun bir süreç ve çok vakit de yok. O yüzden bu kanvası kullanıp doldurmanız sizinle işinize çok gelecektir diye düşünüyorum.
+
+[0:46:27] Müşteri tarafından bilmiyorsanız, biliyordum ben. Yani çok iyi bilbilmem değil ama hengeler bahsedebilirim belki. Müşteri tarafından size anlatayım, bir tane asla açayım, sonra şöyle tarafından ben geliyorum. Tamamdır, bir bakayım anızmayla. Müşteri sektatından da, bir yerleştirmek kanallardan da zaten az önce bahsettim. Burada bunu iyi bilmek şu açıdan önemli.
+
+[0:46:53] Yarın 3 dakikalık sunumun ardından 2 dakikalıkta bir soru cevap kısmımız olacak. Soru cevap kısmında cüveriniz sunumda neyi tam anlamadıysa ya da ne anlatıldıysa 10 soru yok. Eğer bu kısımda bir aklına soru kalırsa örnek veriyorum bu çok büyük bir şey çünkü müşteriyi anlayamazsa kimin satın alacağını anlayamaz, uygununu satıp satınmayacağını anlayamaz.
+
+[0:47:18] Ne yaptığını anlayamadığı sınav ya da yine aynı şeyler geçerli ve sonrasında bu fikre ısınamaz. Bu fikri tutmayacağım düşünür. O yüzden tüm tüm tüm
+
+[0:47:43] Örneğin yazılımcının da bunlara hakim olması kendi projesini anlatırken çok önemli diye düşünüyorum. Onun için de güzel bir örneğimiz varmış.
+
+[0:48:03] Burası da az önceki müşterinin size ödeme yapmasıyla ilgili bir kısımlar var. Zaten sonra da bahsettik. Kim öder? Hedet kitlerinizi buldu. Bilal hedef kitlesinin hepsi ödeyecek kişiler de değil. Kim ödeyeceği daha çok şeyler belli oluyor. Şimdi bir notada bir tanıştığınızda baktığınızda örnek veriyorum. Kullanıcılarının %10'u her gün kullanıyor. %20'si iki günde bir kullanıyorsa siz aslında bu %10'm sizin en ödeyebilecek.
+
+[0:48:32] kitlemiz oluyor. O kitleye uygun pazarlama yapmak, o kitleye uygun paketler hazırlamak vesaire de bence gelir akışını arttırabilecek bir şey. Bu da işte ayrı teknolojik bir kullanım başına vesaireyi de siz özellikle belli bir ortada, belli elinizi toplamanızda hangisi daha uygun geliyorsa ona göre de seçebiliyorsunuz. Ama iç yok.
+
+[0:48:54] şey için söyleyeyim, böyle için söyleyeyim. En başta da az buçuk bence anlaşılıyor yani hangi türde ilerlerdiğinde daha kolay gelir edilebileceği. Onun için de maliyet yapısında şu bulut veriylemekle bir anlıyor. Ben kendi girişimden yine örnek vereyim. Şimdi start-up olduğu zaman ki belki siz de buradan çıktığınızda yüksek girişleriniz veya gelmeseniz bile girişinize devam etmek isteyebilirsiniz. Bu noktada
+
+[0:49:22] Para kazanmak adı süreçte sadece emek ve sadece zaman vererek devam ediyorsunuz ama özellikle böyle yıllımsal işlerden başkanızda bu utlara yapay zekaya vs. bir çok maliyet de oluyor. Ve bu maliyeti hani siz karşılanıyorsunuz ve sonrasında şirket büyürsün gerçekten.
+
+[0:49:42] Bu aslında şirketin sabit gider kaynı, sabit maliyet oluyor. O yüzden şirketin maliyet yapısından bahsettiğimizde de burada yasal örneklerdeki yerlerinden bahsetmeniz gerekli olur. Kaynak ve faaliyet kısmında da, biz bu arada bir demo, Deniz Hanım da zaten hazırlayacağını düşünüyorum. Bir demora da en bilgisizden bekliyoruz. Zaten Hekato'nun...
+
+[0:50:03] Bir radyat online bir testten en büyük farkı da bu. Önceden de bunun çok uzun bir videosunu göstermesiniz bile. En yeni bir ilaç çıkmamız sizin için de daha iyi olacaktır. Bunun dışında da burada da fiyat 1 mn son varsayım yaz konaklığı. Önce yine de sanırım dediği gibi sallamak ya da yalan söylemek değil ama varsayım yapmak ve hipnotes kurmak zaten gelişimciliği doğasında. O yüzden de yapmanız çok doğal ve buna bağlı olarak tahminler de yaklaştırırsınız.
+
+[0:50:32] Diyelim ve tekrardan sözü deyi sanırım. Doğru ekip o zaman teşekkürler.
+
+[0:50:52] Evet, bir önceki slide'da ben bir şey daha aktarabilir miyim? Gelemeye girebilirsek, orada bir gerçeklerden daha azıcık daha bahsederim. Peki yine gidelim. Bir tane gelin. Yapabiliriz. Aradaki slide nerede? Manyak yapısını, evet.
+
+[0:51:12] Devrimiz değil, bir tane daha. Burası, burası evet, burası. Şimdi maliyet yapısı noktasında arkadaşlar her girişin başladığında aşağı gidiyoruz. Ve yine aşağı gidiyoruz. Her girişin kayıpla başlar. Kaybederek başlarsınız. Para kaybedersiniz, zaman kaybedersiniz, efor kaybedersiniz.
+
+[0:51:41] Bunlar çok büyük konular ama gerçekler. Biz bunu terminolojide dead belly diyoruz. Araştırmak isteyeniniz varsa araştırabilir. Onun için de eklemek istedim. Çok taraftar bir pek sağ olsun. Ben de ucuna bir terminolojiye eklemek istedim. Dead belly teorisi.
+
+[0:52:01] Türkçe'de aslına bakarsanız bir yatırım yapıyorsun, yatırımdan sonra çiftler başlıyor kazanç elde ediyorsun. Tam o maliyeyi geçtikten sonra bir tabi buluyorsun. Türkçe'de tabi diyoruz o. Hani maliyetini karşıladık, bizi kurtardı. Beni bu kadar kurtarır. O kurtarma noktasına geldikten sonra siz growth görmeye başlıyorsunuz. Yani şeyini düşünün, bir top düşünün, top var elinizde.
+
+[0:52:29] Bir mali var, tamam? Bunu aşağıda fır attığında ne olur? Buradan yıva kazanıp fırlar, değil mi? Ama bir de şunu düşünün lütfen. Top düz bir sağa ver. Topu bıraktın. Belki yuvarlanır, belki yuvarlanmaz. Yani bir şeyi eksiğe çekmeden devam edemezsiniz. Girişimcilikte çok sevdiğim bir kavram var. Dolunan bahsetmek istiyorum.
+
+[0:52:54] Kıymetli olacağını düşünüyorum. Biraz ben de hem vaktim var diye de uzattım kusura bırakmıyorum ama keyifli geldi sizlerle sohbet etmek. Umarım cansıklı yorumdur. Bildiğiniz üzere en iyi sanatçılar acılardan çıkar. Hiç dikkatinizi çekti mi? Mesela kulağın kesikleri çok iyi piyona çalarsın. Değil mi? Allah bir yerden alırken bir yerden bilir. Onu böyle birçok çizdi ben.
+
+[0:53:21] O yüzden sizi bir yerden eksik görmeye başladığında, bir yerde zorlanıyorsan, tamam mı? Zorlandığın sıkışın ya. O nokta senin nokta. Haberiniz olsun yani. Bir yerde pes etmeye yakınsa, bitiyorsan, resip tükeniyorsan, o nokta senin nokta. O zaman bir ayında haber var mı bittin de işte o zaman yukarı çıkmaya başlıyorsun. Otomisal var mı? Sıkışın, sıkışın, sıkışın, sıkışın, tık.
+
+[0:53:49] Fırlanma gron tehlisi yaratıyor. Yani arkadaşlar en çok zorlandığınız noktada, bunu biliyorsunuz bir iki müthmanın fırlama noktasındayınız. Gerçek örneklerden, sektördeki örneklerden de, çalışan örneklerdeki çalışan ekiplerden de her zaman dediğin ki doğru yolu. Her yolda doğru yol değil tabii ki o sıkışmada, ona da dikkat edin lütfen. Bunu da eklemek isterim sevgili arkadaşlar.
+
+[0:54:15] Şimdi diğer konuya geçelim. Okey teşekkür ediyorum. Şimdi uzal saatlik özür dilerimiz var. Güzel. Biraz süre riskini yandan bahsettik. Bir de buraya gidelim. Sorunuzu doğrulayın. İlk 6 saatte kaçıcı saatesiniz şu an? 6. Sorun doğrulandı mı?
+
+[0:54:39] Sonunda onlara kaç kişi var eller? Kaç ekip vardı burada? 15 ekip var. Kaç kişi var? Kameralar şeylerde dedi mi? Artık ben samimi sohbetlere yaşatıyorum. Kaç ekip var dediniz? 15 ekip var. Kimler doğruladı? Kaç ekip doğruladı?
+
+[0:55:04] Ekip fazla söyleseniz. Aynı ekipten kişilerle yıkandırmasın. Bir, iki, üç, ekip başından bir insan istiyorum. Doğru da mıydın ben?
+
+[0:55:24] Ne yaptınız? Avanz verdik. Bu tarafa. Sağcılar, solcular yok mu? Silahsı bir fark edediniz şu an. Tamam. Şimdi sorunuzu doğrulayın. Bir konu rolü seçin. Nerede zorlandığını örnekle bulun. Acı noktaları tespit edin. Acı noktalarını tespit ettikten sonra sıralayın. Konunuzla ilgili çok özür dilerim. Ben de yeni öğrendim.
+
+[0:55:51] Benim gelik çok da zor konu gelmiş, nasıl konu gelmiş size. Hangi de çıkıyor? Sanayi ve finans. Uuuu. Eyvah. Sanayi, sanayi tecrübesi alınır mı? Sanayide hiç böyle babası falan, annesi çalışan.
+
+[0:56:15] geldi sanayi sanayici geldi hanım makinede oradan buluyor olabilir sanayi dinleydi finans finans var mı? finans uzan finans elinden avaya kurdun arkadaş kesteyi gördüm hadi kanka süpersiniz süper
+
+[0:56:41] Tamam ben internet yapmayı severim inşallah sıkmıyorum. Güzel. Verimlilik. Verimlilik ne demek? Bir arkadaşın verimliliğin ne olduğunu tek cümleyle bana açıklasın. Buyurun.
+
+[0:57:08] Tek cümleden sonuç istiyorum. Çalışın, biraz düşün. Buyurun. Minimum, maliyet, maksimum, fayda. Çok güzel. Bir anlaşabiliyor muyum Erdoğan? Tekrar verebilir misin hocam? Minimum, maliyet, maksimum, fayda. Evet. İşte bir hemelik bu. Sizden atalım. Bak çok güzel. Kopaya geldi.
+
+[0:57:34] Minimum maliyette maksimum fayda elde edebileceğiniz finans ve sanayi alanında giriş yapacaksınız. Kimleri araştırabilirsiniz? Madem sorunu doğrultu noktası neydi gibi biraz daha çok yapan arkadaşlarını denizleyeniyorum. Burada sorun kimlerden kaynak olabilir? Sanayici kimler var? Nereye bakacağız sanayi?
+
+[0:58:03] Sanayi örneği kim manufacturer kim olabilir üretici? Üretici firma kimler üretiyor? Yıldız Teknik Üniversitesi Girişimcilik Kulübü arkadaşlarım sevgili arkadaşlarım, geyik yapmıyordu burada.
+
+[0:58:25] Ürün üretiyoruz, dünyayı kurtarıyoruz burada şu an. Siz dünyayı kurtarıyorsunuz. Ürün üretiyorsunuz, sarkıldı mısınız? Biraz bir motivasyon, bir canlılık ya. Sanayi finans konumuzu bir dünya sarkıldı mı? Sözel grup kaç kişi, sözel bölüm okuyan?
+
+[0:58:48] Herkes bir güvenlis. Güvenlis mi? Gül müyden bir daha çekişir soruyorum ya. Yardımcı olmaya çalışıyorum sizlere. Ben buradan ceketimi alacağım, iyice mi çıkacağım, iyice mi ölüme. Akşam yemeğim var. Bu kadar. Benim derdim yok. Sizin derdiniz var. Ben sizin derdinse devam olmaya çalışıyorum şu an.
+
+[0:59:14] Arkadaşlar niye boşluk yapıyorsunuz? Sanayi Finans. Manufacturer kim? Kim üretici? Peki Allah aşkına bir şey söyle. Bir şey söylemekten sonra bir ciddi haberi mi yok gerçekten? Arkadaşlar hepiniz konulara hakim olarak geldiğiniz. O yüzden ben de bir şey yapmamı bekliyorum. Sanayi, bir de çiftliğiniz. Altı sardım geç şimdi.
+
+[0:59:42] Ben de yapıyorum, ben de yapıyorum. 30 saat var mı?
+
+[1:00:04] Fabrikalar mı?
+
+[1:00:32] Fabrikalar? Türkiye'de hangi fabrikalar var? Devam edelim. Biraz önce interaktif yapmak istiyorum ben. Otomotiv malzemeleri özellikle. Otomotiv, güzel, süper bir telefon geldi. Otomotiv, başka? Tekstil. Tekstil geldi. Tekstil geldi, otomotiv geldi.
+
+[1:00:57] Silah. Savunma sanayi. Tamam. Savunma sanayi. Süper. Ankara'da çok güzel yatırımlar var burada savunma sanayi. Harika. Buyurun. Mobilya. Çok güzel. Biraz da üstüne başladılar mı güzel? Doğru. Buyurun. Demir çivik. Demir çivik fabrikaları var. Çok güzel. Ana fabrikalarınızdır bu arada. Çok doğru cevap.
+
+[1:01:22] Bizim ihracatınızı en çok yaptığımız alanlardan bir tanesi de delirteyim. Teşekkür ediyorum. Çok güzel. Çiğ'e yaklaşıyoruz maalesef iş gücümüz. Bana etmiyor. Ettirmeye çalışıyoruz. Çok güzel hocam. Buyurun devam. Enerji. Enerji geldi. Enerji biraz eşit de kaçar mısın? İki dal aç. İki dal.
+
+[1:01:44] Güzel, çok güzel geldi. Burada da mesela ihtiyaç da olabilir mi? Bak bir problem tezgit edebilir misiniz buralardan? Azim arkadaşlar.
+
+[1:02:05] Soruyu. E az önceki şunu sektörleri düşünelim diye bir görüştüm. Bir katma değer katmak istiyorum sizlere. Ulan çıktığınızda aklınızda bir şeyler kalsın. Onların fotoğraflarını zaten çekeceksiniz, çalışacaksınız. Yapacak bir şey yok yani. Allah'a denir. Tamam güzel birkaç şey geldi ama şimdi buradaki sektörlerdeki insanları yerine koyun kendinize. O ceketleri giyin tamam mı? Hayal edin.
+
+[1:02:31] Ne hangi problemle karşılaşıyorum? Mesela bir, birkaç tane örnek vereyim size. Çalışmadım, şu an sizinle beraber düşünüyorum bu arada. Mesela bir otomotiv sektöründe bir hata olduğunda onun erken tespit edilmesi ve turucu kod verilmesi gerekir. Turucu kod verildikten sonra da onu çözme hızının çok hızlı olması gerekir.
+
+[1:02:52] Yaklaşık 6-8 saniye içerisinde o problemin o hatalı parçanın değişmesi gerekiyor arkadaşlar. Bunun üstüne özel mi çalışabilirsiniz? Akademik kaynaklara bakın, uygulamalara bakın. En çok mesela oradaki hata kodlarından dolayı o hızı arttırmak, oradaki belirli konusunu arttırmak mesela burada olabilir.
+
+[1:03:14] Tekstil tarafında biliyorsunuz tekstil küçücü Türkiye'de Mısır'a kaydı. Tekstil tarafından yine bir şeyler veraştırabilirsiniz. Mısır'da mesela verimliliğiyle sarttırıyorlar tekstilde. Düşünme, tamam mı diyorum. Tamam mı? Düşünün. Düşünün, düşünün, düşünün, düşünün. Çocuk, çocuk. Tekirk işi çalıştır. Devam ediyorum. Biraz böyle araya girdi ama bunun lazımdı yani.
+
+[1:03:42] Tek ilk ışı çalıştır. Örnek 1'e girdiği işlemleri sonucu aynı selerde göster. 6 ile 24 saat içerisinde yapmanız gerekiyor. Yani buraya başlamanız gerekiyor sizin arkadaşlar. Tamam mı? Saat 3 olmuş. Buradan sonra da testlerini, prova yapın. 24 ile 36 saat yani yarın yapmanız gereken şey aslında sizin testlerinizi, provalarınızı yapmanız.
+
+[1:04:07] sunumlarınızda çalışacaksınız, ürününüzün, deponunuzun çalıştığını tespit etmeniz gerekiyor. Birkaç, şunu ben yazdım belki akla gelmeyebilir mi diye düşünerek yazdım. Yan ekiplere 5 dakikalık deneme yaptırabilirsiniz arkadaşlar. Bu sayede sizin son çıktınız olacaktır. 15 ekipsiniz, çıkarttığınız demoyu yarın yan arkadaşa gösterin, yan ekime. Zaten ürün çıkmış olacak artık, ideation noktası çalınacak bir nokta değil.
+
+[1:04:35] Değil mi? Son bir info turpüsev adam kokyalamaz geldin değil mi? Gidin gösterin, 5 dakika yıkadın deneme yaptın sonra farkını kaydedin. Önce sonra farkını kaydedin. Mesela yatırım alacağınız zaman en çok, en yakınlaşabileceğiniz yer neresidir? Friends and Family. Arkadaşlar ve aile. Birisi de arkadaşlarınıza sorun bakalım. Bir test etkilerim. Yürüt çalışıyor mu? Hoşuna gitti mi? Gerimlilik alabilir mi? Kendisine deyin. Mesela...
+
+[1:05:03] Sanayi ile çalışan bir mavi yaka olduğunu hayal et. Bu ürünü kullandığında nasıl bir benimle kalırsın? Buyurun. Bizim ekiptekilere de, yani burada 20-30 kişi var, bizden de denetebilirsiniz yarın. O sayede de birazcık en azından denenmiş olur. Onu da denememiz gerekiyor. Çok güzel fark var. Teşekkür ederim.
+
+[1:05:30] Bunu test edip prova yapmayı unutmayın çünkü hipotezleriniz düşünecek. Buyrun. Önce sonra farkından kalktığınızda yani, hangi birileri bu yaptığınızda? Örne göre değişir bu. Veya hizmete göre değişir. Ama şöyle düşünebilirsiniz, mesela örnek veriyorum. Reklamlarla gidelim diye aslında biz böyle yaptığımız için örnek vermek zorunda kalıyor. Yanlış anlaştınız.
+
+[1:05:55] Ne oluyor mesela reklamlardaki kalite skoru dediğimiz bir şey var. Reklam kalite skoru ilk başta ürün kullanılmadan önce nedir mesela %30 saydıldı. Ürünü kullandım, iki ürünü test ettim. Reklam skoru kaç açıldı? %60'a. Benim verebiliğim kaç? %30'da 60'a geldi.
+
+[1:06:17] Çok uzak. Buradaki büyümeyi bakın ben gösterebiliyorum. Test yaptığındaki, önce ve sonra farkını kıyasladığındaki ara da kalan şeyden haberinlik adı. Ondan aslında konumuz güzel ortada yani. Endişelenmeyin. Sorunu bul, ürünü tespit et. Ürünü test ettikten sonra demoyu yap. Before, after, önce, sonrayı kıyasla. Burada bir haberinlik olarak koy. Altında ilginçlerle akademik vakare yapmıştır.
+
+[1:06:45] Az geç. Tamam. Bu. Neyi örneklenmiyor? Ölçemediğin ne kalıyor? Ölçemediğiniz alan. Ölçemediğin kısmı şu. Mesela gelişmedi. Tesdittiremedi.
+
+[1:07:10] Yani yan ekibe son dakikan sıkıştı falan. Hipotez varsayımlarla gidebilirsin. Mesela rakibin yaptığı örnek veriyorum rakibin bundan yüzde yüz otuz büyüme elde etti. Verimlilik elde etti. O zaman sen de şunu diyebilirsin. Biz de bu benzeri feçilere kulağın bir deki dos. Ama ısıt ederse yapabiliriz diye birbirine altını sorsunu ekleyerek koyabilirsiniz. Onlardan bahsettim.
+
+[1:07:35] Güzel soru teşekkür ederim. Demo tek senaryo yaşadık. Bir konucusu sorunu yaşıyor. İki ürün devreye giriyor. Üç sonuç ekranda görünüyor. Demo böyle çok basit bir şey olmalı. Bunları da fotoğraflarını çekeceksiniz. Alın. Güzel soru. Sonuç çıktılar diye yaratmaya çalıştım sizlere. Ama hekala 13. ekran çok kısa bir türe.
+
+[1:07:58] Ekran dürüstüleri, kısa kıyıları hazır tutun. Tam böyle bir 30 saniyede falan derdini anlatması lazım demeyi olalım. 20-30 saniye. Ki size konuşacağım zaman kalsın çünkü etik üyelerinizle konuşacağım. Az önce mesela İpek de bahsettin. Yazılım tarafındaki arkadaşım, pazarlama canlı, pazarlamaçı tarafındaki arkadaşım, işte bir muhasebe tarafında bakan biri varsa eğer böyle senaryo bazlı kendinizle bir persona geçerseniz o personandaki diğer arkadaşlar da bilsin derdinizi.
+
+[1:08:27] Oturun dönüşün. E giden kaç kişi? Tamam. Üçte beşerisi yap kişiden. Mesela hani böyle dört arkadaşım var. O konusunu alalım. Dört arkadaşım var. Dört arkadaşım da suzum yapsın. Aynı formatta yapsın. Tamam mı? Aynı formatta üç dakika üç, üç, üç, üç. On iki dakika böyle bir test yapın. Prova yapın. Hep üste olmuş olsun. Tamam bir uyur kalır, bayılır falan. Böyle pusuz kalıyorsun arkadaşlar.
+
+[1:08:55] Demo anlatımın üçüncü bahçesi varsa anlaştığınızda. Evet, biraz görsel tasarımdan bahsederim. Bütün eğitimi ben veririm. Gerçekten yani.
+
+[1:09:22] Evet. 3 saniyede okunmayan slide öğrenmek istedim. Bakın fark etmiyorsanız bütün slide'ları okuyabildiniz değil mi? Okuyamayan, anlayamayan ya da anlayamamak değil ama okuyamayan ne aktardığını anlayamayan olur mu? Olmadı. Sebebini söylüyorum.
+
+[1:09:48] Bakın sol püste görsel tazan yazıyor. Kabak gibi. Ne anlattığım belli. Açık. Obvious. Üç saniyede okumayan slide söylenmemiş sayılır. Slide içerisinde anlatacağımı söyledim. Açık. Apaçık. Böyle yapmamız lazım. Tamam mı? Yapma.
+
+[1:10:08] Yapılmaması gerekeni söylüyorum buna. Hatta örneği somutlaştırarak gösterdim. Ünümüz hakkında genel bilgiler, özel indireme, teknik hali yapıyorum. Bunun tabağında gerçek zamanlı mimari ve enteglasyonlar, pazar büyüklüğü röpüvenizi ve büyüme stratejisi. Arkadaşım in pek sanatıyor bak. Çabı vakti var çünkü. Sanki saatlerce sunum yapacak. Bu olmaz.
+
+[1:10:32] Bakın küçük tuxtular var, şeffaf saydam yazılar var, bu yok. Bak ne yapmışız? Plansızlık seni yavaşlatır. Sen bunu devam et, değil mi? Ağlına da bir görselin bir şey varsa görselini koy. Örneğin bir ilgilerin varsa bir ilgilerini koy, yapıştır geç.
+
+[1:10:55] O kim nakimdir, çok sevdiğim bir saniye. Evet, sahne performanslı işveridir. Şimdi buradaki bahsettiğim beceriler daha kısa sunum yetkilendikleri için, tamam mı arkadaşlar? Benim gibi bir satsom yapıyorsanız, mesela ben ne yaptım? Dalgalı çıkışlar, işler yaptım değil mi? Bazen çok yükseldik, hypelandık, bazen sıkıca eğitim, rintintine geldik.
+
+[1:11:19] Bunun sebepleri sizi burada eğitimde tutmaya çalışıyorum. Sizin yaklaşık aynı yerde iknatınızı tutabilme yeteneğiniz, insanoğlunun sizden kastı, üç saniye. Üç saniye de bir kaybedebilirsiniz, yok olabilirim ben bu saniyeden. O yüzden buna size bir akış yaratmaya çalışıyorum. Bu akışlarınızı yaratıyorum.
+
+[1:11:39] Açılışta ilk cümle sorunla başlasın. Sorunu koyun. Bahsettik ya bu altı slide. Onu koyun. Sesiniz net ve yeterince yüksek olsun. Arada yakınlaştın mı? Arada sessiz konuşun. Eğer uzunluk varsa. Uzunluk yoksa şimdi üç dakika olduğu için pat küt pat küt sizin her şeye net gelmeniz lazım ki soru işareti oluşmasın. Soru cevabı kalmasın. İki dakika sonra cevap yapacaklar çünkü.
+
+[1:12:07] İstenmeyen sorular sanılması istemedi değil mi? Cevap veremeyeceğimiz. O yüzden bekliyiz. Tempo önemli yerlerde yavaşla, dur. Durduğunuz zaman bir insanın gözünü içine bakıp, gözünü içine bakıp, hiçbir şey söylemezseniz o karşıdaki insan cevap vermek zorunda hisseder.
+
+[1:12:30] FBI'larda da biliyor musunuz? Böyle yapıyorlar. Ajanlar da böyle yapıyorlar. Tuturuyorlar. Söyle! Gözün içine bakıyorlar. Kimse bir şey anlatmadığı zaman gözün içine baktığında duygu ve enerji gözle bir inam geçer arkadaşlar. O yüzden karşı taraf konuşmak zorunda kalır. Sessizlik rahatsız edicidir.
+
+[1:12:52] O yüzden önemli yerlerde yavaşlayıp durun. Rek yapmayın, ezel değiliz ciltimiz. Gözler bansı ekran değil, jüriye bakın. Bu da yanlış böyle. Arkada dönme mesela, yanlış örnek göstereyim. Evet şimdi ekrana değil, jüriye bak. Yolanda kayboldun değil mi? Ama ben gelip böyle, size ne yapayım? Sonundan beri sizin gözlerinizin içine bakıyorum değil mi? Sevgili arkadaşlarım. Bu da çok önemli.
+
+[1:13:20] Görev dağılmamı kim hangi bölümü anlatacağını onu belirleyin. Bu da çok önemli. Bunu da anlatırken dağılmamak için çok önemli. 3 dakika çünkü kısa bir süre. Buyurun. Çok da ekleme yapmış gibi oldum ama sunumunu ekipçe de yapabilirsiniz. Ekipten birini seçip o da yapabilir. O sizin elinizde ama ekipte tanıdığı gibi eğer ekipçe yapmayı düşünüyorsanız o görev dağılmamı iyi belirlemeniz güzel olacak.
+
+[1:13:47] Teşekkür ederim. Bu arada eğer bir kişiye anlatıp yaptırırsanız büyük ihtimalle jüri diğer arkadaşlarınıza soruları soracak. Bilgin olsun. Bu da böyle bir protik. Evet devam edelim. Ben yine kendi önümden örnek verdim. Mecbur, reklamlamaya konum için değil yani bir ürün. Ben çalıştım bunu. Yok ödeki bir şey. Umarım sığmıyorum.
+
+[1:14:14] 60 saniyede size ürünü özetleyeceğim. Performance pazarlanıcıları 1 daha fazla elde ve sağlığı elle takip ediyor. Sorunlar genç fark ediliyor. TrueMotel'in yapay zeka arjını hesabı sürekli denetler, sağlık sorununu çıkartır ve açıklamada öneriler vazgeçer.
+
+[1:14:37] Kullanıcı öneriyi inceler, uygun olanı tek tıkla onaylar. İşlem geçmişinden yapılan işlemler geri alınabilir. Pazarlamacılar ürünü bugün kullanıyor. 110'dan fazla pazarlamacı kullanıyor ürünümüzü. Sonraki adımız ise pilot ekiplerle farklı farklı birlikte ölçüp, kes sitelerle birlikte pazarlamızı stratejimizi güçlendirmek.
+
+[1:15:04] Dediğiniz için teşekkür ederim. Bu alt saniye kısımının şey gibi. Alt saniye kısalıyor değil mi sanki? Tabii işte tekrarladıkça süre kısalıyor bu arada. Bunda bilginiz olsun.
+
+[1:15:24] Şimdi iki tane ekotop görevi vereceğim size. Buradan çıktığınızda anlatılan bir sürü taş attığı bulandırdık suyu farkındayım. Bunu çekelim.
+
+[1:15:45] Teşekkür ederim. Ödeyeyim. Hoca alışkanlığı. Ben kurumsallara da eğitim veriyorum arkadaşlar da. Böyle ev ödevleri veriyorum. Hocam siz yaşlanmadık mı diyor. 7 yaşında adam bakıyor gözümünün için. Ödeyeyim. Evet. Hedef jüri önünde tekrar tekrar tek nefes alatabilmek. Üstünden geçiyorum şu an. Konuştuklarımızın hepsini sonunda aşırıyorum. İki slide'da özetleyeceğim size.
+
+[1:16:12] Yazıp kullanıcı sorunu çözdük, kalıt ve sonraki adım. Emin olmadığınız hipotezi... hipotezi... gibi. Emin olmadığınız hipoteziyi işaretleyip uydurma ve link koy. Prove edip ekip arkadaşımızla bir saniye yandı. Az önceki yaptığım örnek. Telefonda kaydedip izleyin. Değişik politikler mi yorumlar babayısınız? Arkadaşınız arkadaşınızı kaydetsin.
+
+[1:16:37] Onu çekin, kaydedin, izleyin o üç dakika yasunu. Sonrasında biz mesela etantik yerlerinde yapıyoruz bunu arkadaşlar. İterasyon. İtelelim. Ne demek? Videoyu çektin. Çektikten sonra hataları tespit ettin. Yani burada böyle yapabilirdim, burada zana önerildim, burada yavaş yedirdim, burada dilimiz düşmüş. Burada bu üneneyi bahsetmeyeyim. Burada başka bir problemden mi tutsak?
+
+[1:17:06] gibi gibi bunları tespit ettikten sonra doğru sunumunu hazırlayın. Sunumu 3 dakikada tekrar çekin. Tekrar çekin. Yapabiliriz, sana çekin. Anlatın. Doğru anlatın her zaman etkiler. Bölüm sadece siz biliyorsunuz çünkü.
+
+[1:17:27] Telefonu kaybetti. Rejim. Geri bildirim alın. Başka bir ekipten birine alın. Bahsetmişim. Tek bir düşüm kanıtı veya eksik soruyu söylesin. Eksikliği fark ettiğinizde yine ne yapıyor hocam? Ayrıca tekrar bir de daha sonra yapıyorum.
+
+[1:17:51] Yine sorunu test et, doğrusunu öneren. Doğrusunu öneren sonra tekrar test edin. Yabak ediniz kadar bu sunum teknikleri test edin. Ürünün çok kötü olsa bile, açık konuşayım. Bu kadar konuş. Ürünün çok kötü olsa bile, doğrusunu etkileyemeyiceğiz kişi yok. Sonuç yok.
+
+[1:18:14] Anne ben o zaman da bir şey yapamıyorum sağ ol. Bu da çekerek. Niye akıda kalmayayım mı ben de? Bir üç saatte de bekliyorum. Galerinizde olmak istediğim için de geliştirmek için. Dekaton görevi iki.
+
+[1:18:37] Yine ilk de de kendi projenizin iskeletini yapın arkadaşlar. O da dünya anlattığımız sunumun özetidir. Burada asansör cümleli yazacaksın, altı slaytık iskeletini çıkartacaksın, ekipçe sesli provanı yapacaksın, sesli prova yaptığında hataları tespit edeceksin, hataları tespit ettikten sonra iterasyon yaparak tekrar prova alacaksın. Bu. Bu zaten. Çalışmanızın özeti bu. Özet bunlar ibaret.
+
+[1:19:06] Süreye dikkat edin, iddia atladıklara dikkat edin. Demoyu deyin, yedek hazırlayın. Bu da çok önemli. Mesela ben buraya gelebilecek arkadaşlar ne yaptım biliyor musunuz? Laptop getirmedim ama flash diskten sorumluluğun yedekini getirdim. Ne kadar bol su konumdan. Almanya açılmasaydı flash disk etecektim. Ne anlayacaktım hayatımda kurallayayım yoktu.
+
+[1:19:34] Çünkü hazırlıklı değil. Hazırlıklı olmak çok kıymetlidir. Bir satışın, bir sunumun, bir etkilemenin en önemli noktası hazırlıktır. %70'i hazırlık. Burada da bir kereme, tüyörü var. Benim bağlı kurmak isteyen varsa, sorularınızı şimdide alacağım arkadaşlar. Yemin adresinde mevcut şahsi dinli adresini koydum çünkü seviyorum yalnızı.
+
+[1:20:00] Sevgilim için koydum. Fazla info veriyorum. Herkese söylemeyin. 13 kişilik ekibimiz var. İnfoda da kim cevap verirse yani. Bu da ben cevap veriyorum. Özel hissedebilirsiniz. Biliylediğiniz için teşekkür ediyorum. Kulaklarınıza sağlık efendim. Sağ olun.
+
+[1:20:27] Soruları alabilirim. Ben aynı zamanda mentorluk yapıyorum, eğitim almak yapıyorum, yatırımcı ile görüşüyorum, jüri yapıyorum. Hepsini yapıyorum. Bana sorabileceğiniz soruları sorunuz. Zor soruları. Çok teşekkürler. Deniz Hanım'a değerli konuşması için çok teşekkür ediyoruz.
