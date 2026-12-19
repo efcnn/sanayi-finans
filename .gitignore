@@ -1,0 +1,8 @@
+# Kişisel iş takibi: her geliştirici kendi kopyasını tutar (bkz. docs/templates/)
+/backlog.md
+/backlog-log.md
+
+# Gizli anahtarlar
+.env
+.env.*
+!.env.example

@@ -21,16 +21,16 @@ Kapsam dışındaki her şey backlog'a yazılır, koda girmez.
 - Kişi kendi alanı dışında bir değişiklik isterse ajan **durur ve uyarır**:
   "Bu alan <sahibi>'na ait. Değişikliği ona danış ya da backlog'a not düş."
 - [?] Uyarıdan sonra ısrar edilirse ne olacağı henüz karara bağlanmadı.
-- Ortak dosyalar (backlog.md, backloglog.md, package.json) herkese açıktır. AGENTS.md için Efe'nin izni gerekir.
+- Ortak dosyalar (package.json vb.) herkese açıktır.
+- **AGENTS.md ve CLAUDE.md yalnızca Efe tarafından değiştirilir.** Başka biri isterse ajan durur, değişikliği yapmaz ve isteği Efe'ye iletmesini söyler. Efe ile çalışırken de yazmadan önce izin alınır.
 - Sahibi olmayan bir alan varsa ajan önce sahip atanmasını ister.
 
 ## Monorepo Düzeni
 ```
 AGENTS.md, CLAUDE.md      Anayasa (CLAUDE.md yalnızca @AGENTS.md içerir)
-backlog.md                Açık işler
-backloglog.md             Biten işler ve kararlar
+backlog.md, backlog-log.md  Kişisel, git'e girmez (bkz. Backlog ve İş Takibi)
 .env.example              Gerekli anahtarların listesi (değerleri yok)
-docs/                     fikir.md, is-modeli.md, mimari.md, sunum/
+docs/                     fikir.md, is-modeli.md, mimari.md, sunum/, templates/
 apps/web/                 Tek uygulama (Next.js: arayüz + sunucu)
   src/app/                Sayfalar. İnce tutulur, sadece özellikleri birleştirir.
   src/features/<ad>/      Her özellik bir klasör, her klasörün bir sahibi var
@@ -49,9 +49,15 @@ Yeni bir uygulama gerekirse (ör. `apps/ml/`) ekip onayıyla `apps/` altına ekl
 ## Git
 - `main` her zaman çalışır durumda olur.
 - Ajanlar commit yapabilir ama **her push'tan önce izin ister**. Bir onay yalnızca o push içindir.
-- AGENTS.md'ye bir şey yazılmadan önce Efe'den izin alınır.
+- AGENTS.md ve CLAUDE.md için bkz. Sahiplik Kuralı (yalnızca Efe).
 
-## Backlog Kuralları
-- Her iş backlog.md'de tek satırdır: `- [ ] Açıklama — sahibi — öncelik (P0/P1/P2)`
-- Biten iş backlog.md'den silinir ve backloglog.md'ye tarih-saatle eklenir.
-- Önemli kararlar da backloglog.md'ye yazılır: `KARAR: ...`
+## Backlog ve İş Takibi
+- Backlog kişiseldir: her geliştirici kendi kopyasını tutar. Dosyalar `.gitignore`'dadır, asla commit edilmez.
+- Kurmak isteyen kök dizinde: `cp docs/templates/backlog*.md .`
+- Dosyalar yoksa ajan backlog tutmaz. Kurulmasını kendisi önermez, sadece istenirse kurar.
+- Açık işler `backlog.md`, geçmiş `backlog-log.md` dosyasında tutulur.
+- Oturum başında `backlog.md`'nin tamamını oku. `backlog-log.md`'nin tamamını OKUMA; gerekirse yalnızca son ~5 kayda bak (dosyanın sonu).
+- Yarım kalan, ertelenen veya karar bekleyen her iş `backlog.md`'ye yazılır; hiçbir iş kayıtsız bırakılmaz.
+- İş bitince maddeyi `backlog.md`'den SİL ve `backlog-log.md`'nin SONUNA kapanış kaydı ekle.
+- `backlog-log.md` yalnızca sona eklenir; eski kayıtlar düzenlenmez veya silinmez.
+- Oturum sonunda "Devir Notu" bölümünü baştan yaz (ekleme yapma), en fazla 15 satır.
