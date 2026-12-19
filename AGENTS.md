@@ -4,10 +4,10 @@ Projenin anayasası ve tek kaynağı. Bütün ajanlar (Claude Code, Codex, Gemin
 Ayrıntılar `docs/` altında.
 
 ## Fikir
-[?] Henüz kesinleşmedi. Case: Sanayi ve finans dikeyinde verimlilik (HackVenture 2026). → `docs/fikir.md`
+[?] Henüz kesinleşmedi. Case: Sanayi ve finans dikeyinde, sanayide verimlilik (HackVenture 2026). → `docs/fikir.md`
 
 ## MVP Amacı
-[?] Jüriye 20 Aralık 21.00'de canlı gösterilebilecek, çalışan tek bir akış.
+[?] Jüriye 20 Aralık 17.00'de canlı gösterilebilecek, çalışan tek bir akış.
 Kapsam dışındaki her şey backlog'a yazılır, koda girmez.
 
 ## Ekip ve Görevler
