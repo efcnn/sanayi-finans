@@ -16,12 +16,13 @@ export const ELEVATOR = {
 }
 
 /** Takım + adım slaytı. Ad ve görevleri buraya yazın. */
-export const TEAM: { name: string; role: string }[] = [
-  { name: 'Efe Can Özgercik', role: 'Matematik Mühendisliği' },
-  { name: 'Hakkı Talha Özaslan', role: 'Matematik Mühendisliği' },
-  { name: 'Mustafa Emre Yavuz', role: 'Matematik Mühendisliği' },
-  { name: 'Akif Duran', role: 'İşletme' },
-  { name: 'Sami Kuş', role: 'Matematik Mühendisliği' },
+/** photoFocus: yüzün fotoğraftaki yeri (x% y%), photoZoom: yuvarlak içinde yakınlaştırma */
+export const TEAM: { name: string; role: string; photo?: string; photoFocus?: string; photoZoom?: number }[] = [
+  { name: 'Efe Can Özgercik', role: 'Matematik Mühendisliği', photo: '/team/efe-can-ozgercik.jpg', photoFocus: '50% 45%', photoZoom: 1.6 },
+  { name: 'Hakkı Talha Özaslan', role: 'Matematik Mühendisliği', photo: '/team/hakki-talha-ozaslan.jpg', photoFocus: '52% 38%', photoZoom: 2 },
+  { name: 'Mustafa Emre Yavuz', role: 'Matematik Mühendisliği', photo: '/team/mustafa-emre-yavuz.jpg', photoFocus: '61% 37%', photoZoom: 3.5 },
+  { name: 'Akif Duran', role: 'İşletme', photo: '/team/akif-duran.jpg', photoFocus: '48% 50%', photoZoom: 1.5 },
+  { name: 'Sami Kuş', role: 'Matematik Mühendisliği', photo: '/team/sami-kus.jpg', photoFocus: '50% 44%', photoZoom: 2.6 },
 ]
 
 /**

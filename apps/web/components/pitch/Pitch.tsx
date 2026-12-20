@@ -395,7 +395,19 @@ function SlideTeam({ step }: { step: number }) {
           const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toLocaleUpperCase('tr-TR')
           return (
             <div key={m.name} className="rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-400 text-[20px] font-bold text-ink">{initials}</div>
+              {m.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <div className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-amber-400">
+                  <img
+                    src={m.photo}
+                    alt={m.name}
+                    className="h-full w-full object-cover"
+                    style={{ transform: `scale(${m.photoZoom ?? 1})`, transformOrigin: m.photoFocus ?? '50% 50%' }}
+                  />
+                </div>
+              ) : (
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-[22px] font-bold text-ink">{initials}</div>
+              )}
               <div className="mt-3 text-[23px] font-semibold leading-tight text-white">{m.name}</div>
               <div className="mt-1 text-[17px] leading-snug text-brand-100">{m.role}</div>
             </div>
