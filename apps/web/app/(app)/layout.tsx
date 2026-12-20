@@ -1,5 +1,7 @@
+'use client'
+
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import { Suspense } from 'react'
 import { logoutAction } from '@/app/actions'
 import { Logo } from '@/components/Logo'
 import { NavLinks } from '@/components/NavLinks'
@@ -7,15 +9,12 @@ import { ResetDemoButton } from '@/components/ResetDemoButton'
 import { WorkshopSwitcher } from '@/components/WorkshopSwitcher'
 import { accountOf } from '@/lib/credit'
 import { kredi } from '@/lib/format'
-import { currentWorkshop } from '@/lib/session'
-import { loadState } from '@/lib/state'
+import { useApp } from '@/lib/useApp'
 
-export const dynamic = 'force-dynamic'
-
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const ws = await currentWorkshop()
-  if (!ws) redirect('/giris')
-  const s = await loadState()
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const app = useApp()
+  if (!app) return <div className="grid min-h-screen place-items-center text-sm text-slate-400">Yükleniyor…</div>
+  const { s, ws } = app
   const acc = accountOf(ws.id, s.ledger, s.jobs)
 
   // Yanıt bekleyen işlemler (rozet için)
@@ -60,7 +59,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <span className="tabular rounded-lg bg-slate-100 px-2.5 py-1 font-semibold text-slate-700">{kredi(acc.limit)}</span>
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-8 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-8 py-8">
+          <Suspense>{children}</Suspense>
+        </main>
       </div>
     </div>
   )

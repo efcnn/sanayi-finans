@@ -1,14 +1,18 @@
+'use client'
+
 import Link from 'next/link'
 import { Card, PageHeader, Stat } from '@/components/ui'
 import { fmtDateShort, tsToDate } from '@/lib/dates'
 import { kredi, pct, tl } from '@/lib/format'
 import { computeKpis } from '@/lib/kpi'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState, wsName } from '@/lib/state'
+import { wsName } from '@/lib/state'
+import { jobHref } from '@/lib/nav'
+import { useApp } from '@/lib/useApp'
 
-export default async function DashboardPage() {
-  await requireWorkshopId()
-  const s = await loadState()
+export default function DashboardPage() {
+  const app = useApp()
+  if (!app) return null
+  const { s } = app
   const k = computeKpis(s)
   const recent = s.jobs
     .filter((j) => j.status === 'onaylandi' && j.approved_at)
@@ -49,7 +53,7 @@ export default async function DashboardPage() {
               <tr key={j.id}>
                 <td className="py-2 text-slate-500">{fmtDateShort(tsToDate(j.approved_at!))}</td>
                 <td className="py-2">
-                  <Link href={`/isler/${j.id}`} className="hover:underline">
+                  <Link href={jobHref(j.id)} className="hover:underline">
                     {j.title}
                   </Link>
                 </td>

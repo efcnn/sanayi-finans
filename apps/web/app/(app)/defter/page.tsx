@@ -1,16 +1,20 @@
+'use client'
+
 import { Badge, Card, PageHeader, Stat } from '@/components/ui'
 import { RULES } from '@/lib/config'
 import { accountOf, poolBalance } from '@/lib/credit'
 import { fmtDateShort, tsToDate } from '@/lib/dates'
 import { kredi, tl } from '@/lib/format'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState, wsName } from '@/lib/state'
+import { wsName } from '@/lib/state'
+import { useApp } from '@/lib/useApp'
 
 const KIND_LABEL: Record<string, string> = { hizmet: 'Hizmet', komisyon: 'Komisyon', teminat: 'Teminat', temerrut: 'Temerrüt' }
 
-export default async function LedgerPage() {
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function LedgerPage() {
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const acc = accountOf(wid, s.ledger, s.jobs)
   const pool = poolBalance(s.ledger)
   const mine = s.ledger.filter((e) => e.from_workshop === wid || e.to_workshop === wid).sort((a, b) => b.created_at.localeCompare(a.created_at))

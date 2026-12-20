@@ -1,5 +1,5 @@
-// Bellek içi demo veritabanı. İnternet ya da dış servis yok: veri sunucu açılınca sahte veriyle
-// kurulur, sunucu çalıştığı sürece bellekte kalır. Yeniden başlatma ya da "Demoyu sıfırla" veriyi baştan kurar.
+// Tarayıcı içi demo veritabanı. İnternet, sunucu ya da dış servis yok: veri ilk açılışta sahte veriyle
+// kurulur ve tarayıcının localStorage'ında saklanır. "Demoyu sıfırla" veriyi baştan kurar.
 // Arayüz, daha önce kullanılan Supabase istemcisinin küçük bir alt kümesini taklit eder.
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -23,6 +23,33 @@ const g = globalThis as unknown as { __mekikStore?: Store }
 const store: Store = (g.__mekikStore ??= { tables: Object.fromEntries(TABLES.map((t) => [t, []])), ready: null })
 
 const clone = <T,>(v: T): T => structuredClone(v)
+
+const STORAGE_KEY = 'mekik_db_v1'
+/** Veri değişince sayfalar bu olayla yeniden çizilir. */
+export const CHANGE_EVENT = 'mekik:change'
+
+function save() {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store.tables))
+  } catch {
+    /* depolama doluysa ya da kapalıysa veri yalnızca bellekte kalır */
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT))
+}
+
+function loadSaved(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return false
+    const tables = JSON.parse(raw) as Record<string, Row[]>
+    for (const t of TABLES) store.tables[t] = tables[t] ?? []
+    return store.tables.workshops.length > 0
+  } catch {
+    return false
+  }
+}
 
 function compare(a: any, b: any, key: string): number {
   if (a === b) return 0
@@ -142,6 +169,8 @@ class Query implements PromiseLike<Result> {
       if (this.max !== null) out = out.slice(0, this.max)
     }
 
+    if (this.op !== 'select' && !this.internal) save()
+
     const wantsData = this.op === 'select' || this.returning
     if (!wantsData) return { data: null, error: null }
     const data = clone(out)
@@ -173,12 +202,17 @@ export function db(): DemoDb {
 /** Sahte veriyi baştan kurar (Demoyu sıfırla). */
 export async function resetDemoData() {
   const { seedDatabase } = await import('./seed')
-  const run = seedDatabase(client(true))
+  for (const t of TABLES) store.tables[t] = []
+  const run = seedDatabase(client(true)).then((r) => {
+    save()
+    return r
+  })
   store.ready = run
   return run
 }
 
 function ensureSeeded(): Promise<unknown> {
+  if (!store.ready && loadSaved()) store.ready = Promise.resolve()
   return (store.ready ??= resetDemoData())
 }
 

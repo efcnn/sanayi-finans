@@ -1,11 +1,14 @@
+'use client'
+
 import { Chat } from '@/components/Chat'
 import { PageHeader } from '@/components/ui'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState } from '@/lib/state'
+import { useApp } from '@/lib/useApp'
 
-export default async function AssistantPage() {
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function AssistantPage() {
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const ws = s.byId.get(wid)!
   return (
     <>

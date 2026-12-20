@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import { loginAsAction } from '@/app/actions'
 import { Logo } from '@/components/Logo'
 import { APP_TAGLINE } from '@/lib/config'
@@ -6,11 +9,16 @@ import type { Workshop } from '@/lib/types'
 import { LoginForm } from './LoginForm'
 import { ResetDemoButton } from '@/components/ResetDemoButton'
 
-export const dynamic = 'force-dynamic'
-
-export default async function LoginPage() {
-  const { data } = await db().from('workshops').select('*').eq('is_demo', true).order('demo_order')
-  const demos = (data ?? []) as Workshop[]
+export default function LoginPage() {
+  const [demos, setDemos] = useState<Workshop[]>([])
+  useEffect(() => {
+    db()
+      .from('workshops')
+      .select('*')
+      .eq('is_demo', true)
+      .order('demo_order')
+      .then(({ data }) => setDemos((data ?? []) as Workshop[]))
+  }, [])
 
   return (
     <main className="grid min-h-screen lg:grid-cols-[1fr_1.1fr]">

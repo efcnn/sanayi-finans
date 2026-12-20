@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { closeListingAction } from '@/app/actions'
 import { ActionButton } from '@/components/ActionButton'
@@ -7,13 +9,16 @@ import { MACHINE_TYPES } from '@/lib/config'
 import { fmtDate, fmtRange, today } from '@/lib/dates'
 import { n0, tl } from '@/lib/format'
 import { scoreListingForJob } from '@/lib/matching'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState, wsName } from '@/lib/state'
+import { wsName } from '@/lib/state'
+import { jobHref } from '@/lib/nav'
+import { useApp, useQuery } from '@/lib/useApp'
 
-export default async function ListingsPage({ searchParams }: { searchParams: Promise<{ tip?: string; yeni?: string; ilan?: string; filtre?: string }> }) {
-  const sp = await searchParams
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function ListingsPage() {
+  const sp = useQuery()
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const now = today()
 
   let listings = s.listings.filter((l) => l.status === 'aktif' && l.end_date >= now)
@@ -70,7 +75,7 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
                     </div>
                     <div className="flex items-center gap-2">
                       <FitBadge score={fit.score} label={fit.label} />
-                      <Link href={`/isler/${j.id}`} className="btn-secondary !py-1 text-xs">
+                      <Link href={jobHref(j.id)} className="btn-secondary !py-1 text-xs">
                         Bu işi yapabilirim →
                       </Link>
                     </div>

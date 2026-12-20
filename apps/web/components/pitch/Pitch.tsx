@@ -1,6 +1,7 @@
 'use client'
 
 import { Fragment, useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { asset } from '@/lib/nav'
 import { DEMO_JOB, DEMO_SPEND, ELEVATOR, GROWTH, NOTES, PROOF, QAS, TEAM } from './content'
 
 // 1600×900 sahne; pencereye göre ölçeklenir. Yazılar 3 saniyede okunacak büyüklükte.
@@ -399,7 +400,7 @@ function SlideTeam({ step }: { step: number }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <div className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-amber-400">
                   <img
-                    src={m.photo}
+                    src={asset(m.photo)}
                     alt={m.name}
                     className="h-full w-full object-cover"
                     style={{ transform: `scale(${m.photoZoom ?? 1})`, transformOrigin: m.photoFocus ?? '50% 50%' }}
@@ -449,7 +450,7 @@ function SlideTeam({ step }: { step: number }) {
       <div className="mt-7 flex items-center justify-between gap-8">
         <div className="text-[36px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
         <a
-          href="/"
+          href={asset("/")}
           target="_blank"
           rel="noopener"
           className="flex items-center gap-3 rounded-2xl bg-amber-400 px-8 py-4 text-[26px] font-bold text-ink shadow-[0_10px_30px_rgba(251,191,36,.35)] transition hover:bg-amber-300"
@@ -636,7 +637,7 @@ export function Pitch() {
           </div>
         )}
         {slide === DEMO_INDEX && qa === null && (
-          <a href="/" target="_blank" className="absolute bottom-5 right-8 text-[16px] text-brand-200 hover:text-white">
+          <a href={asset("/")} target="_blank" className="absolute bottom-5 right-8 text-[16px] text-brand-200 hover:text-white">
             Canlı uygulamayı aç ↗
           </a>
         )}
