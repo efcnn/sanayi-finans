@@ -411,26 +411,66 @@ function SlideProof({ step }: { step: number }) {
   )
 }
 
-// 6 · Takım + adım: takım (adım 0), büyüme yol haritası (adım 1)
-function SlideTeam({ step }: { step: number }) {
+// 6 · Büyüme: başlık (adım 0), aşamalar (adım 1)
+function SlideGrowth({ step }: { step: number }) {
+  return (
+    <div className="flex h-full flex-col justify-center px-[120px]">
+      <Kicker>6 · Büyüme</Kicker>
+      <h2 className="mt-6 text-[54px] font-semibold leading-tight text-white">
+        Görüştüğümüz atölyelerle başlıyoruz, <span className="text-amber-300">ağı zincir zincir büyütüyoruz.</span>
+      </h2>
+      <Reveal show={step >= 1}>
+        <div className="mt-12 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-4">
+          {GROWTH.map((g, i) => (
+            <Fragment key={g.phase}>
+              {i > 0 && <div className="flex items-center text-[44px] text-amber-300">→</div>}
+              <div className={`flex flex-col rounded-3xl p-8 ${i === 0 ? 'bg-emerald-400/15 ring-2 ring-emerald-400' : 'bg-white/[0.07] ring-1 ring-white/10'}`}>
+                <div className="text-[20px] font-semibold uppercase tracking-wider text-amber-300">
+                  {i + 1} · {g.phase}
+                  {i === 0 && <span className="ml-2 text-emerald-300">sonraki adım</span>}
+                </div>
+                <div className="tabular mt-2 text-[54px] font-bold leading-tight text-white">{g.size}</div>
+                <div className="mt-2 text-[21px] leading-snug text-brand-100">{g.where}</div>
+                <div className="mt-3 text-[21px] leading-snug text-white">Hedef: {g.goal}</div>
+                <div className="mt-auto flex justify-between gap-3 border-t border-white/10 pt-4 text-[21px]">
+                  <span className="text-brand-200">{g.volume}</span>
+                  <span className="tabular font-semibold text-emerald-300">{g.revenue}</span>
+                </div>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+        <p className="mt-6 text-[17px] text-brand-200/80">
+          Büyüme motoru: her atölye kendi tedarik zincirini ağa getirir; kredi yalnızca ağ içinde harcanır. Varsayım: atölye başına ayda 2 iş × 15.000 TL, net gelir %4 (%5 komisyon − 1 puan teminat).
+        </p>
+      </Reveal>
+    </div>
+  )
+}
+
+// 7 · Takım: ekip, teşekkür ve canlı demo
+function SlideTeam() {
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
       <div className="flex items-center gap-5">
-        <Kicker>6 · Takım + adım</Kicker>
+        <Kicker>7 · Takım</Kicker>
         <span className="flex items-center gap-3">
           <Mark size={40} />
           <span className="text-[32px] font-semibold text-white">Mekik</span>
         </span>
       </div>
-      <div className="mt-7 grid gap-5" style={{ gridTemplateColumns: `repeat(${Math.min(TEAM.length, 5)}, minmax(0, 1fr))` }}>
+      <h2 className="mt-6 text-[50px] font-semibold leading-tight text-white">
+        Beş kişilik bir ekibiz: <span className="text-amber-300">dördümüz matematik mühendisliğinden, biri işletmeden.</span>
+      </h2>
+      <div className="mt-12 grid gap-6" style={{ gridTemplateColumns: `repeat(${Math.min(TEAM.length, 5)}, minmax(0, 1fr))` }}>
         {TEAM.map((m) => {
           const words = m.name.trim().split(/\s+/)
           const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toLocaleUpperCase('tr-TR')
           return (
-            <div key={m.name} className="rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+            <div key={m.name} className="flex flex-col items-center rounded-3xl bg-white/[0.07] px-5 py-8 text-center ring-1 ring-white/10">
               {m.photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <div className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-amber-400">
+                <div className="h-36 w-36 overflow-hidden rounded-full ring-4 ring-amber-400">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={m.photo}
                     alt={m.name}
@@ -439,48 +479,16 @@ function SlideTeam({ step }: { step: number }) {
                   />
                 </div>
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-[22px] font-bold text-ink">{initials}</div>
+                <div className="flex h-36 w-36 items-center justify-center rounded-full bg-amber-400 text-[44px] font-bold text-ink">{initials}</div>
               )}
-              <div className="mt-3 text-[23px] font-semibold leading-tight text-white">{m.name}</div>
-              <div className="mt-1 text-[17px] leading-snug text-brand-100">{m.role}</div>
+              <div className="mt-5 text-[26px] font-semibold leading-tight text-white">{m.name}</div>
+              <div className="mt-2 text-[19px] leading-snug text-brand-100">{m.role}</div>
             </div>
           )
         })}
       </div>
-
-      <Reveal show={step >= 1}>
-        <div className="mt-9 flex items-baseline gap-4">
-          <div className="text-[22px] font-semibold uppercase tracking-[0.16em] text-brand-200">Büyüme</div>
-          <div className="text-[24px] text-white">Görüştüğümüz 8–10 atölyeyle başlıyoruz, ağı zincir zincir büyütüyoruz.</div>
-        </div>
-        <div className="mt-4 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-3">
-          {GROWTH.map((g, i) => (
-            <Fragment key={g.phase}>
-              {i > 0 && <div className="flex items-center text-[34px] text-amber-300">→</div>}
-              <div className={`flex flex-col rounded-3xl p-6 ${i === 0 ? 'bg-emerald-400/15 ring-2 ring-emerald-400' : 'bg-white/[0.07] ring-1 ring-white/10'}`}>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-[18px] font-semibold uppercase tracking-wider text-amber-300">
-                    {i + 1} · {g.phase}
-                    {i === 0 && <span className="ml-2 text-emerald-300">sonraki adım</span>}
-                  </span>
-                </div>
-                <div className="tabular mt-1 text-[40px] font-bold leading-tight text-white">{g.size}</div>
-                <div className="mt-1 text-[18px] leading-snug text-brand-100">{g.where}</div>
-                <div className="mt-2 text-[18px] leading-snug text-white">Hedef: {g.goal}</div>
-                <div className="mt-auto flex justify-between gap-3 border-t border-white/10 pt-3 text-[18px]">
-                  <span className="text-brand-200">{g.volume}</span>
-                  <span className="tabular font-semibold text-emerald-300">{g.revenue}</span>
-                </div>
-              </div>
-            </Fragment>
-          ))}
-        </div>
-        <p className="mt-4 text-[16px] text-brand-200/80">
-          Büyüme motoru: her atölye kendi tedarik zincirini ağa getirir; kredi yalnızca ağ içinde harcanır. Varsayım: atölye başına ayda 2 iş × 15.000 TL, net gelir %4 (%5 komisyon − 1 puan teminat).
-        </p>
-      </Reveal>
-      <div className="mt-7 flex items-center justify-between gap-8">
-        <div className="text-[36px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
+      <div className="mt-12 flex items-center justify-between gap-8">
+        <div className="text-[40px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
         <a
           href="/"
           target="_blank"
@@ -494,7 +502,7 @@ function SlideTeam({ step }: { step: number }) {
   )
 }
 
-// Açılış + hackathon iskeleti: Problem · Çözüm · Demo · Fark · Kanıt · Takım + adım
+// Açılış · Problem · Çözüm · Demo · Fark · Kanıt · Büyüme · Takım
 const SLIDES: { steps: number; render: (step: number) => ReactNode }[] = [
   { steps: 1, render: () => <SlideCover /> },
   { steps: 3, render: (s) => <SlideProblem step={s} /> },
@@ -502,7 +510,8 @@ const SLIDES: { steps: number; render: (step: number) => ReactNode }[] = [
   { steps: DEMO_STEPS.length, render: (s) => <SlideDemo step={s} /> },
   { steps: 3, render: (s) => <SlideDiff step={s} /> },
   { steps: 2, render: (s) => <SlideProof step={s} /> },
-  { steps: 2, render: (s) => <SlideTeam step={s} /> },
+  { steps: 2, render: (s) => <SlideGrowth step={s} /> },
+  { steps: 1, render: () => <SlideTeam /> },
 ]
 const DEMO_INDEX = 3
 
@@ -627,6 +636,26 @@ export function Pitch() {
     return () => window.removeEventListener('keydown', onKey)
   }, [next, prev, qa])
 
+  // Fareyle geçiş: sol tık ileri, sağ tık geri. Buton ve bağlantılara tıklamak slaytı değiştirmez.
+  useEffect(() => {
+    const onControl = (t: EventTarget | null) => t instanceof Element && t.closest('a, button') !== null
+    function onClick(e: MouseEvent) {
+      if (qa !== null || e.button !== 0 || onControl(e.target)) return
+      next()
+    }
+    function onContext(e: MouseEvent) {
+      if (qa !== null || onControl(e.target)) return
+      e.preventDefault()
+      prev()
+    }
+    window.addEventListener('click', onClick)
+    window.addEventListener('contextmenu', onContext)
+    return () => {
+      window.removeEventListener('click', onClick)
+      window.removeEventListener('contextmenu', onContext)
+    }
+  }, [next, prev, qa])
+
   const elapsed = startedAt ? Math.max(0, Math.floor((now - startedAt) / 1000)) : 0
   const mm = Math.floor(elapsed / 60)
   const ss = String(elapsed % 60).padStart(2, '0')
@@ -690,7 +719,7 @@ export function Pitch() {
 
         {help && (
           <div className="absolute left-8 top-6 rounded-xl bg-black/50 px-5 py-3 text-[17px] leading-relaxed text-white">
-            → / boşluk: ileri · ←: geri · F: tam ekran · S: soru-cevap · N: konuşmacı notu · T: süre · R: süreyi sıfırla · D: canlı uygulama · H: bu yardım
+            → / boşluk / sol tık: ileri · ← / sağ tık: geri · F: tam ekran · S: soru-cevap · N: konuşmacı notu · T: süre · R: süreyi sıfırla · D: canlı uygulama · H: bu yardım
           </div>
         )}
       </div>

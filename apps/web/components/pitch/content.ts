@@ -15,7 +15,7 @@ export const ELEVATOR = {
   result: 'nakit kullanmadan iki tarafa da iş',
 }
 
-/** Takım + adım slaytı. Ad ve görevleri buraya yazın. */
+/** Takım slaytı. Ad ve görevleri buraya yazın. */
 /** photoFocus: yüzün fotoğraftaki yeri (x% y%), photoZoom: yuvarlak içinde yakınlaştırma */
 export const TEAM: { name: string; role: string; photo?: string; photoFocus?: string; photoZoom?: number }[] = [
   { name: 'Efe Can Özgercik', role: 'Matematik Mühendisliği', photo: '/team/efe-can-ozgercik.jpg', photoFocus: '50% 45%', photoZoom: 1.6 },
@@ -52,7 +52,7 @@ export const PROOF: { tag: string; name: string; what: string; detail: string; h
 ]
 
 /**
- * Büyüme yol haritası (Takım + adım slaytı).
+ * Büyüme slaytı.
  * Varsayım: atölye başına ayda 2 iş × 15.000 TL; net gelir = %5 komisyon − 1 puan teminat = %4.
  */
 export const GROWTH: { phase: string; size: string; where: string; goal: string; volume: string; revenue: string }[] = [
@@ -82,7 +82,7 @@ export const GROWTH: { phase: string; size: string; where: string; goal: string;
   },
 ]
 
-/** Konuşmacı notları: açılış + 6 slaytın her biri için süre ve söylenecekler. N tuşuyla açılır. */
+/** Konuşmacı notları: açılış + 7 slaytın her biri için süre ve söylenecekler. N tuşuyla açılır. */
 export const NOTES: { time: string; text: string }[] = [
   {
     time: '0:00–0:10',
@@ -109,8 +109,12 @@ export const NOTES: { time: string; text: string }[] = [
     text: '"İki kanıtlanmış modeli birleştiriyoruz." → "Sardex, İtalya’da 2009’dan beri nakitsiz kredi defteri işletiyor: 1 Sardex = 1 Euro, bugün 12 bölgede. Xometry, ABD’de boş kapasiteyi yapay zekâyla eşleştiren, halka açık milyar dolarlık bir şirket. Biz ikisini birleştiriyoruz: para çıkmadan iş dönüyor, biz aradan küçük bir komisyon alıyoruz."',
   },
   {
-    time: '2:30–3:00',
-    text: 'Takımı tek cümleyle tanıt: "Dördümüz matematik mühendisliğinden, biri işletmeden; beş kişilik bir ekibiz." → ile büyüme haritasını aç: "Görüştüğümüz 8–10 atölyeyle başlayıp 30 atölyelik pilot yapıyoruz; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir." Sonra sus ve asansör cümlesinin sonuyla bitir: "Mekik: nakit kullanmadan iki tarafa da iş. Teşekkürler." Jüriye bak, soruyu bekle.',
+    time: '2:30–2:45',
+    text: '"Görüştüğümüz atölyelerle başlıyoruz, ağı zincir zincir büyütüyoruz." → ile aşamaları aç: "İlk adım 30 atölyelik pilot; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir."',
+  },
+  {
+    time: '2:45–3:00',
+    text: 'Takımı tek cümleyle tanıt: "Beş kişilik bir ekibiz: dördümüz matematik mühendisliğinden, biri işletmeden." Sonra sus ve asansör cümlesinin sonuyla bitir: "Mekik: nakit kullanmadan iki tarafa da iş. Teşekkürler." Jüriye bak, soruyu bekle. Soru gelirse S ile hazır cevaplara geç; demoyu göstermek için sağ alttaki butona bas.',
   },
 ]
 

@@ -131,8 +131,8 @@ Demo kısıtları: şifre yok, gerçek ödeme ve e-fatura yok, 48 saat itiraz ve
 
 | Tuş | İşlev |
 |---|---|
-| → / boşluk / Enter | İleri. Sunum, demo ekranı dahil, yalnızca tuşla ilerler. |
-| ← | Geri |
+| → / boşluk / Enter / sol tık | İleri. Sunum, demo ekranı dahil, yalnızca siz basınca ilerler. |
+| ← / sağ tık | Geri |
 | F | Tam ekran |
 | N | Konuşmacı notu: süre aralığı ve ne söyleneceği |
 | T / R | Süre sayacını aç-kapat / sıfırla. 2:30'da sarı, 3:00'te kırmızı olur. |
