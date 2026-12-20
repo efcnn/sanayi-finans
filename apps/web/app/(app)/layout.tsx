@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { logoutAction } from '@/app/actions'
 import { Logo } from '@/components/Logo'
@@ -36,6 +37,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </div>
         <NavLinks todo={todo} />
         <div className="mt-auto space-y-2 border-t border-slate-100 p-3">
+          <Link
+            href="/sunum"
+            className="flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
+          >
+            ▶ Slayta geç
+          </Link>
           <ResetDemoButton />
           <form action={logoutAction}>
             <button className="w-full rounded-md px-2 py-1 text-left text-xs font-medium text-slate-500 hover:bg-slate-100">⎋ Çıkış</button>

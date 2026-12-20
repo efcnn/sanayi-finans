@@ -7,35 +7,105 @@ export const DEMO_JOB = settlement(15_000, 100)
 /** A’nın C’de harcadığı nakış işi: 600 adet × 14 TL */
 export const DEMO_SPEND = settlement(8_400, 100)
 
-/** Konuşmacı notları: her ana ekran için süre ve söylenecekler. N tuşuyla açılır. */
+/** Asansör cümlesi: [hedef kullanıcı] için, [sorun] sorununu [çözüm] ile çözerek [sonuç] sağlıyoruz. */
+export const ELEVATOR = {
+  user: 'Tekstil atölyeleri',
+  problem: 'bir yanda boş makine, öbür yanda yetişmeyen sipariş',
+  solution: 'yapay zekâ eşleştirmeli kredi takası',
+  result: 'nakit kullanmadan iki tarafa da iş',
+}
+
+/** Takım + adım slaytı. Ad ve görevleri buraya yazın. */
+export const TEAM: { name: string; role: string }[] = [
+  { name: 'Efe Can Özgercik', role: 'Matematik Mühendisliği' },
+  { name: 'Hakkı Talha Özaslan', role: 'Matematik Mühendisliği' },
+  { name: 'Mustafa Emre Yavuz', role: 'Matematik Mühendisliği' },
+  { name: 'Akif Duran', role: 'İşletme' },
+  { name: 'Sami Kuş', role: 'Matematik Mühendisliği' },
+]
+
+/**
+ * Kanıt slaytı: Sardex (kredi defteri) + Xometry (yapay zekâ eşleştirme) = Mekik.
+ * Sardex rakamları 2020 yatırım turu haberlerinden (~6.000 kullanıcı, 12 bölge); Xometry Nasdaq: XMTR.
+ */
+export const PROOF: { tag: string; name: string; what: string; detail: string; highlight?: boolean }[] = [
+  {
+    tag: 'İtalya · 2009',
+    name: 'Sardex',
+    what: 'Nakitsiz kredi defteri: 1\u00a0Sardex\u00a0=\u00a01\u00a0€',
+    detail: '2008 krizinden sonra Sardinya’da kuruldu. Nakit bulamayan işletmeler eksi limitle birbirine iş ve kapasite satıyor. ~6.000 işletme; İtalya’da 12 bölgeye yayıldı (Venetex, Piemex, Liberex).',
+  },
+  {
+    tag: 'ABD · Nasdaq',
+    name: 'Xometry',
+    what: 'Boş kapasiteyi yapay zekâyla eşleştirme',
+    detail: 'CNC, 3D baskı ve sac işleme atölyelerini sipariş sahipleriyle yapay zekâ destekli anlık fiyatlama ve eşleştirmeyle buluşturuyor. Halka açık, milyar dolarlık şirket.',
+  },
+  {
+    tag: 'Türkiye · tekstil',
+    name: 'Mekik',
+    what: 'İkisini birleştiriyoruz',
+    detail: 'Yapay zekâ boş makineyi buluyor, kredi defteri ödemeyi yapıyor. Para çıkmadan iş dönüyor; biz aradan küçük bir komisyon alıyoruz.',
+    highlight: true,
+  },
+]
+
+/**
+ * Büyüme yol haritası (Takım + adım slaytı).
+ * Varsayım: atölye başına ayda 2 iş × 15.000 TL; net gelir = %5 komisyon − 1 puan teminat = %4.
+ */
+export const GROWTH: { phase: string; size: string; where: string; goal: string; volume: string; revenue: string }[] = [
+  {
+    phase: 'Pilot',
+    size: '30 atölye',
+    where: 'Görüştüğümüz atölyeler ve tedarik zincirleri, tek bölge',
+    goal: 'Kredi dolaşıyor mu, temerrüt düşük mü?',
+    volume: '0,9 mn TL/ay iş',
+    revenue: '~432 bin TL/yıl',
+  },
+  {
+    phase: 'Bölge',
+    size: '300 atölye',
+    where: 'Aynı tekstil kümesinde yoğun ağ: kesim, dikim, nakış, baskı, ütü-paket',
+    goal: 'Her iş, ağ içinde harcanacak yer buluyor',
+    volume: '9 mn TL/ay iş',
+    revenue: '~4,3 mn TL/yıl',
+  },
+  {
+    phase: 'Türkiye',
+    size: '1.000 atölye',
+    where: 'Yeni tekstil merkezleri; üyelik paketi ve işlem verisinden finans skoru',
+    goal: 'Komisyona ek gelir kalemleri',
+    volume: '30 mn TL/ay iş',
+    revenue: '~14,4 mn TL/yıl',
+  },
+]
+
+/** Konuşmacı notları: 6 slaytın her biri için süre ve söylenecekler. N tuşuyla açılır. */
 export const NOTES: { time: string; text: string }[] = [
   {
-    time: '0:00–0:15',
-    text: 'Jüriye bak, soruyla aç. "Babamın atölyesinde makineler boş. Komşusu siparişi kapasite yok diye geri çeviriyor." Kısa dur. → "Aradaki tek eksik: nakit."',
+    time: '0:00–0:40',
+    text: 'Jüriye bak, hikâyeyle aç: "Görüştüğümüz atölyelerde makineler boş duruyor. Aynı gün yan atölye, gelen siparişleri yetiştiremiyor. Nakit yoksa iş devredilmez: makine boş kalır, müşteri kaçar." Sonra → ile iki rakamı tek tek aç, her birinden sonra yarım saniye dur: "Tekstilde makinelerin üçte biri boş. Geçen yıl sektörde 466 konkordato ve iflas yaşandı." Kaynakları okuma.',
   },
   {
-    time: '0:15–0:45',
-    text: 'Üç rakamı tek tek söyle, her birinden sonra yarım saniye dur. "Makinelerin üçte biri boş. 100 lira kâra 130 lira finansman gideri. Faiz yüzde 36." Kaynakları okuma.',
+    time: '0:40–1:00',
+    text: 'Asansör cümlesini ezberden, yavaş söyle: "Tekstil atölyeleri için, bir yanda boş makine, öbür yanda yetişmeyen sipariş sorununu yapay zekâ eşleştirmeli kredi takasıyla çözerek nakit kullanmadan iki tarafa da iş sağlıyoruz." Sonra üç adımı tek nefeste: "Boş makineni yaz, yapay zekâ eşleştirsin, teslimde kredi el değiştirsin." Abartma: "Batma riskini bitirmiyoruz, azaltıyoruz."',
   },
   {
-    time: '0:45–1:05',
-    text: 'Asansör cümlesini ezberden, yavaş söyle. Sonra üç adımı tek nefeste: "Boş makineni yaz, yapay zekâ eşleştirsin, teslimde kredi el değiştirsin."',
+    time: '1:00–1:50',
+    text: 'Her adımı → ile sen ilerlet (6 adım). Sadece sonucu anlat: "B’nin nakdi yok ama eksi limitle ödüyor; A’nın boş hattı 15 bin liralık işe döndü; A kazandığını C’nin boş nakışında harcıyor. Hiç nakit dönmedi."',
   },
   {
-    time: '1:05–2:00',
-    text: 'Demo kendiliğinden ilerler (→ ile hızlandır). Sadece sonucu anlat: "B’nin nakdi yok ama eksi limitle ödüyor; A’nın boş hattı 15 bin liralık işe döndü; A kazandığını C’nin boş nakışında harcıyor. Hiç nakit dönmedi."',
+    time: '1:50–2:15',
+    text: 'Jüri cümlesi: "Diğerleri atölyeleri buluşturuyor ama ödeme yine nakit. Mekik’te iş, nakit olmadan el değiştiriyor." → Alternatifler: "Klasik fasonda işi devretmek nakit ister; barter her sektöre dağılır; ilan uygulamalarında ödeme yine nakit." → "Gelirimiz her işten yüzde 5 komisyon; eşleştirme ücretsiz."',
   },
   {
-    time: '2:00–2:30',
-    text: 'Jüri cümlesi: "Eşleştirmeyi bedava veriyoruz çünkü telefona kaçabilir; krediyi satıyoruz çünkü kredi telefona kaçamaz." Sonra: "B bankadan 1.332 lira faiz öderdi, bizde 375 lira komisyon."',
+    time: '2:15–2:30',
+    text: '"İki kanıtlanmış modeli birleştiriyoruz." → "Sardex, İtalya’da 2009’dan beri nakitsiz kredi defteri işletiyor: 1 Sardex = 1 Euro, bugün 12 bölgede. Xometry, ABD’de boş kapasiteyi yapay zekâyla eşleştiren, halka açık milyar dolarlık bir şirket. Biz ikisini birleştiriyoruz: para çıkmadan iş dönüyor, biz aradan küçük bir komisyon alıyoruz."',
   },
   {
-    time: '2:30–2:50',
-    text: '"Bu model yeni değil: İsviçre’de WIR 1934’ten, Sardinya’da Sardex 2009’dan beri çalışıyor ve krizde büyüyor. Türkiye tekstili şu an o krizde."',
-  },
-  {
-    time: '2:50–3:00',
-    text: 'Sonraki adımı söyle ve sus: "Babamın çevresindeki atölyelerle 30 atölyelik pilot. Teşekkürler." Jüriye bak, soruyu bekle.',
+    time: '2:30–3:00',
+    text: 'Takımı tek cümleyle tanıt: "Dördümüz matematik mühendisliğinden, biri işletmeden; beş kişilik bir ekibiz." → ile büyüme haritasını aç: "Görüştüğümüz 8–10 atölyeyle başlayıp 30 atölyelik pilot yapıyoruz; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir." Sonra sus: "Teşekkürler." Jüriye bak, soruyu bekle.',
   },
 ]
 

@@ -1,7 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { DEMO_JOB, DEMO_SPEND, NOTES, QAS } from './content'
+import { Fragment, useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { DEMO_JOB, DEMO_SPEND, ELEVATOR, GROWTH, NOTES, PROOF, QAS, TEAM } from './content'
 
 // 1600×900 sahne; pencereye göre ölçeklenir. Yazılar 3 saniyede okunacak büyüklükte.
 const W = 1600
@@ -35,41 +35,26 @@ function Reveal({ show, children, delay = 0 }: { show: boolean; children: ReactN
 
 // ---------------------------------------------------------------- ana ekranlar
 
-function SlideQuestion({ step }: { step: number }) {
-  return (
-    <div className="flex h-full flex-col justify-center px-[140px]">
-      <Kicker>Bir soru</Kicker>
-      <h1 className="mt-8 text-[76px] font-semibold leading-[1.12] tracking-tight text-white">
-        Babamın atölyesinde makineler boş.
-        <br />
-        <span className="text-brand-100">Komşu atölye siparişi “kapasite yok” diye geri çeviriyor.</span>
-      </h1>
-      <Reveal show={step >= 1}>
-        <p className="mt-14 text-[64px] font-semibold text-white">
-          Aradaki tek eksik: <span className="rounded-2xl bg-amber-400 px-5 text-ink">nakit.</span>
-        </p>
-      </Reveal>
-    </div>
-  )
-}
-
+// 1 · Problem: açılış hikâyesi (adım 0), sonra rakamlar tek tek (adım 1–2)
 function SlideProblem({ step }: { step: number }) {
   const stats = [
     { big: '%70,4', label: 'Tekstilde kapasite kullanımı', sub: 'Makinelerin yaklaşık üçte biri boş · Ağustos 2026' },
-    { big: '130 TL', label: '100 TL faaliyet kârına düşen finansman gideri', sub: '2022’de 44 TL’ydi · 2025' },
-    { big: '%36', label: 'Politika faizi', sub: 'Banka kredisi pahalı, vadeler 90–120 gün · 10 Aralık 2026' },
+    { big: '466', label: 'Tekstilde konkordato ve iflas', sub: 'Nakit sıkışıklığı atölyeleri kapatıyor · 2025' },
   ]
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
-      <Kicker>Sorun</Kicker>
-      <h2 className="mt-6 text-[58px] font-semibold leading-tight text-white">
-        Boş makine ile kaçan sipariş arasında
+      <Kicker>1 · Problem</Kicker>
+      <h2 className="mt-6 text-[56px] font-semibold leading-[1.15] text-white">
+        Görüştüğümüz atölyelerde makineler boş duruyor.
         <br />
-        bir tek nakit eksik.
+        <span className="text-brand-100">Aynı gün yan atölye, gelen siparişleri yetiştiremiyor.</span>
       </h2>
-      <div className="mt-16 grid grid-cols-3 gap-8">
+      <p className="mt-6 text-[44px] font-semibold text-white">
+        <span className="rounded-2xl bg-amber-400 px-4 text-ink">Nakit</span> yoksa iş devredilmez: makine boş kalır, müşteri kaçar.
+      </p>
+      <div className="mt-12 grid grid-cols-2 gap-8">
         {stats.map((s, i) => (
-          <Reveal key={s.big} show={step >= i} delay={0}>
+          <Reveal key={s.big} show={step >= i + 1} delay={0}>
             <div className="rounded-3xl bg-white/[0.07] p-9 ring-1 ring-white/10">
               <div className="tabular text-[96px] font-bold leading-none text-amber-300">{s.big}</div>
               <div className="mt-5 text-[28px] font-medium leading-snug text-white">{s.label}</div>
@@ -78,26 +63,30 @@ function SlideProblem({ step }: { step: number }) {
           </Reveal>
         ))}
       </div>
-      <p className="mt-10 text-[17px] text-brand-200/80">Kaynak: TCMB / Dünya (kapasite), Ekonomi Gazetesi (finansman gideri), QNB Invest (faiz). Sektörde 2025’te 466 konkordato ve iflas (TGSD).</p>
+      <p className="mt-10 text-[17px] text-brand-200/80">Kaynak: TCMB / Dünya (kapasite, Ağustos 2026), TGSD (2025 konkordato ve iflas).</p>
     </div>
   )
 }
 
 function SlideSolution({ step }: { step: number }) {
   const steps = [
-    { n: '1', t: 'Boş makineni yaz', d: 'WhatsApp’a yazar gibi; uygulama indirmek yok' },
+    { n: '1', t: 'Boş makineni yaz', d: 'Hangi makine, hangi gün boş: tek mesaj yeter' },
     { n: '2', t: 'Yapay zekâ eşleştirir', d: 'Makine tipi, tarih, adet ve teslim puanına göre' },
     { n: '3', t: 'Teslimde kredi geçer', d: '1 kredi = 1 TL; nakdi olmayan eksi limitle öder' },
   ]
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
-      <div className="flex items-center gap-4">
-        <Mark size={52} />
-        <span className="text-[40px] font-semibold text-white">Mekik</span>
+      <div className="flex items-center gap-5">
+        <Kicker>2 · Çözüm</Kicker>
+        <span className="flex items-center gap-3">
+          <Mark size={40} />
+          <span className="text-[32px] font-semibold text-white">Mekik</span>
+        </span>
       </div>
-      <p className="mt-10 max-w-[1300px] text-[50px] font-semibold leading-[1.22] text-white">
-        Kapasitesi yetmeyen tekstil atölyeleri, <span className="text-amber-300">nakit ödemeden</span> başka atölyenin boş makinesinde iş yaptırır;
-        <span className="text-brand-100"> boş makine gelire döner.</span>
+      {/* Asansör cümlesi: [hedef kullanıcı] için, [sorun] sorununu [çözüm] ile çözerek [sonuç] sağlıyoruz. */}
+      <p className="mt-10 max-w-[1360px] text-[48px] font-semibold leading-[1.25] text-white">
+        <span className="text-brand-100">{ELEVATOR.user}</span> için, <span className="text-red-300">{ELEVATOR.problem}</span> sorununu{' '}
+        <span className="text-amber-300">{ELEVATOR.solution}</span> ile çözerek <span className="text-emerald-300">{ELEVATOR.result}</span> sağlıyoruz.
       </p>
       <div className="mt-16 grid grid-cols-3 gap-8">
         {steps.map((s, i) => (
@@ -112,6 +101,11 @@ function SlideSolution({ step }: { step: number }) {
           </Reveal>
         ))}
       </div>
+      <Reveal show={step >= 1} delay={800}>
+        <p className="mt-10 text-[28px] leading-snug text-brand-100">
+          Batma riskini bitirmiyoruz, <span className="font-semibold text-white">azaltıyoruz</span>: nakit beklemeden boş makine işe, iş gelire döner.
+        </p>
+      </Reveal>
     </div>
   )
 }
@@ -123,7 +117,6 @@ const DEMO_STEPS = [
   'B kapasitesi yetmeyen işi yazar',
   'Yapay zekâ eşleştirir',
   'B teslimi onaylar, kredi geçer',
-  'Nakit etkisi: faiz yerine komisyon',
   'A kazandığı krediyi C’de harcar',
   'Sonuç',
 ]
@@ -232,33 +225,18 @@ function EventCard({ step }: { step: number }) {
       <div className="mt-3 text-[44px] font-semibold text-white">B → A: {fmt(DEMO_JOB.credit)} kredi</div>
       <div className="mt-3 text-[24px] text-brand-100">B’nin nakdi yok: geçmiş işleriyle kazandığı eksi limitle ödedi (limit 21.600).</div>
     </div>,
-    <div key="4" className={box}>
-      <div className="text-[20px] font-semibold uppercase tracking-wider text-amber-300">B için aynı işin maliyeti</div>
-      <div className="mt-5 grid grid-cols-2 gap-6">
-        <div className="rounded-2xl bg-white/5 p-5">
-          <div className="text-[20px] text-brand-200">Bankadan 90 gün</div>
-          <div className="tabular text-[52px] font-bold text-red-300 line-through decoration-2">{fmt(DEMO_JOB.bankFinanceCost)} TL</div>
-          <div className="text-[17px] text-brand-200">politika faiziyle bile</div>
-        </div>
-        <div className="rounded-2xl bg-emerald-400/15 p-5 ring-2 ring-emerald-400">
-          <div className="text-[20px] text-brand-100">Mekik komisyonu</div>
-          <div className="tabular text-[52px] font-bold text-emerald-300">{fmt(DEMO_JOB.buyerCommission)} TL</div>
-          <div className="text-[17px] text-brand-100">tevkifatlı e-fatura otomatik</div>
-        </div>
-      </div>
-    </div>,
-    <div key="5" className={`${box} ring-2 ring-amber-400/70`}>
+    <div key="4" className={`${box} ring-2 ring-amber-400/70`}>
       <div className="text-[20px] font-semibold uppercase tracking-wider text-amber-300">✦ Yapay zekâ harcama önerisi</div>
       <div className="mt-3 text-[40px] font-semibold leading-tight text-white">“Bakiyen 23.500 kredi. Nakış Sanat’ın nakış makinesi perşembe boş.”</div>
       <div className="mt-3 text-[24px] text-brand-100">A, 600 adet logo nakışını C’de yaptırır: {fmt(DEMO_SPEND.credit)} kredi.</div>
     </div>,
-    <div key="6" className={box}>
+    <div key="5" className={box}>
       <div className="text-[20px] font-semibold uppercase tracking-wider text-amber-300">Sonuç</div>
       <div className="mt-4 grid grid-cols-3 gap-6">
         {[
           ['23.400 TL', 'iş döndü'],
           ['2', 'boş makine doldu'],
-          ['0 TL', 'faiz, 0 TL nakit kredi'],
+          ['0 TL', 'nakit el değiştirdi'],
         ].map(([a, b]) => (
           <div key={b}>
             <div className="tabular text-[56px] font-bold text-amber-300">{a}</div>
@@ -277,14 +255,14 @@ function EventCard({ step }: { step: number }) {
 
 function SlideDemo({ step }: { step: number }) {
   const bal = {
-    A: step >= 5 ? 23_500 - DEMO_SPEND.credit : step >= 3 ? 8_500 + DEMO_JOB.credit : 8_500,
+    A: step >= 4 ? 23_500 - DEMO_SPEND.credit : step >= 3 ? 8_500 + DEMO_JOB.credit : 8_500,
     B: step >= 3 ? 4_000 - DEMO_JOB.credit : 4_000,
-    C: step >= 5 ? 9_200 + DEMO_SPEND.credit : 9_200,
+    C: step >= 4 ? 9_200 + DEMO_SPEND.credit : 9_200,
   }
   return (
     <div className="relative h-full">
       <div className="absolute left-[70px] top-[44px] flex items-center gap-5">
-        <Kicker>Canlı demo · simülasyon</Kicker>
+        <Kicker>3 · Demo · simülasyon</Kicker>
         <span className="text-[22px] text-brand-100">
           {step + 1}/{DEMO_STEPS.length} · {DEMO_STEPS[step]}
         </span>
@@ -298,14 +276,14 @@ function SlideDemo({ step }: { step: number }) {
       <div className="absolute text-[16px] text-brand-200" style={{ left: 710, top: CARD.y - 34, width: 40, textAlign: 'center' }}>⇄</div>
 
       <WsCard k="B" name="Deniz Konfeksiyon" role="Kapasitesi yetmiyor" balance={bal.B} flash={step === 3} glow={step === 1} note={step >= 3 ? 'eksi limit içinde' : undefined} />
-      <WsCard k="A" name="Yıldız Tekstil" role="Dikim hattı boş" balance={bal.A} flash={step === 3 || step === 5} glow={step === 0 || step === 2} />
-      <WsCard k="C" name="Nakış Sanat" role="Nakış makinesi boş" balance={bal.C} flash={step === 5} glow={step === 5} />
+      <WsCard k="A" name="Yıldız Tekstil" role="Dikim hattı boş" balance={bal.A} flash={step === 3 || step === 4} glow={step === 0 || step === 2} />
+      <WsCard k="C" name="Nakış Sanat" role="Nakış makinesi boş" balance={bal.C} flash={step === 4} glow={step === 4} />
       <div className="absolute rounded-2xl bg-white/[0.06] px-5 py-3 text-[18px] text-brand-100 ring-1 ring-white/10" style={{ left: 70, top: CARD.y + CARD.h + 22, width: 980 }}>
         Tek kredi defteri: teslim onayıyla aktarım · eksi limit · teminat havuzu · 1 kredi = 1 TL, nakde çevrilmez
       </div>
 
       {step === 3 && <Coin k="ba" from="B" to="A" amount={DEMO_JOB.credit} />}
-      {step === 5 && <Coin k="ac" from="A" to="C" amount={DEMO_SPEND.credit} />}
+      {step === 4 && <Coin k="ac" from="A" to="C" amount={DEMO_SPEND.credit} />}
 
       {/* WhatsApp benzeri akış */}
       <div className="absolute flex flex-col overflow-hidden rounded-[28px] ring-1 ring-white/20" style={{ left: 1110, top: 110, width: 430, height: 740 }}>
@@ -321,98 +299,166 @@ function SlideDemo({ step }: { step: number }) {
           <Bubble show={step >= 1} who="Deniz Konfeksiyon" mine text="500 adet tişört dikimi lazım, cumaya." />
           <Bubble show={step >= 2} who="Mekik" text="Yıldız Tekstil cuma boş, günde 800 adet. Teklif gönderildi ✓" />
           <Bubble show={step >= 3} who="Mekik" text="Teslim onaylandı. 15.000 kredi Yıldız Tekstil’e geçti." />
-          <Bubble show={step >= 5} who="Mekik → Yıldız Tekstil" text="Bakiyen 23.500 kredi. Nakış Sanat perşembe boş, kullanalım mı?" />
-          <Bubble show={step >= 5} who="Yıldız Tekstil" mine text="Evet, 600 adet logo nakışı." />
+          <Bubble show={step >= 4} who="Mekik → Yıldız Tekstil" text="Bakiyen 23.500 kredi. Nakış Sanat perşembe boş, kullanalım mı?" />
+          <Bubble show={step >= 4} who="Yıldız Tekstil" mine text="Evet, 600 adet logo nakışı." />
         </div>
       </div>
     </div>
   )
 }
 
-function SlideModel({ step }: { step: number }) {
+// 4 · Fark: alternatiflerle karşılaştırma (adım 1), sonra gelir modeli (adım 2)
+function SlideDiff({ step }: { step: number }) {
+  const others = [
+    { n: 'Klasik fason', d: 'İşi devretmek nakit ister; nakdi olmayan işi kimseye veremez' },
+    { n: 'Klasik barter', d: 'Her sektörden stok takası, dolar cinsinden borç, iki taraftan %4' },
+    { n: 'İlan uygulamaları', d: 'Atölyeyi müşteriyle buluşturur, ödeme yine nakit' },
+  ]
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
-      <Kicker>Farkımız ve iş modeli</Kicker>
-      <p className="mt-8 text-[56px] font-semibold leading-[1.18] text-white">
-        Eşleştirmeyi bedava veriyoruz, çünkü telefona kaçabilir.
+      <Kicker>4 · Fark</Kicker>
+      <p className="mt-6 text-[50px] font-semibold leading-[1.18] text-white">
+        Diğerleri atölyeleri buluşturuyor, ödeme yine nakit.
         <br />
-        <span className="text-amber-300">Krediyi satıyoruz, çünkü kredi telefona kaçamaz.</span>
+        <span className="text-amber-300">Mekik’te iş, nakit olmadan el değiştiriyor.</span>
       </p>
       <Reveal show={step >= 1}>
-        <div className="mt-14 grid grid-cols-[1fr_1fr_1.1fr] gap-8">
-          <div className="rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10">
-            <div className="text-[22px] text-brand-200">Gelir</div>
-            <div className="tabular mt-2 text-[64px] font-bold text-white">%5</div>
-            <div className="text-[22px] leading-snug text-brand-100">iş tutarından · alıcı %2,5 + satıcı %2,5</div>
+        <div className="mt-12 grid grid-cols-[1fr_1fr_1fr_1.25fr] gap-6">
+          {others.map((o) => (
+            <div key={o.n} className="rounded-3xl bg-white/[0.07] p-7 ring-1 ring-white/10">
+              <div className="text-[28px] font-semibold text-white">{o.n}</div>
+              <div className="mt-3 text-[21px] leading-snug text-brand-200">{o.d}</div>
+            </div>
+          ))}
+          <div className="rounded-3xl bg-emerald-400/15 p-7 ring-2 ring-emerald-400">
+            <div className="text-[28px] font-semibold text-white">Mekik</div>
+            <div className="mt-3 text-[21px] leading-snug text-brand-50">Tek sektör, TL · yapay zekâ boş kapasiteyi bulur · teslimde kredi geçer, nakit gerekmez</div>
           </div>
-          <div className="rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10">
-            <div className="text-[22px] text-brand-200">15.000 TL’lik iş, bankayla</div>
-            <div className="tabular mt-2 text-[64px] font-bold text-red-300">{fmt(DEMO_JOB.bankFinanceCost)} TL</div>
-            <div className="text-[22px] leading-snug text-brand-100">90 gün faiz, politika faiziyle bile</div>
-          </div>
-          <div className="rounded-3xl bg-emerald-400/15 p-8 ring-2 ring-emerald-400">
-            <div className="text-[22px] text-brand-100">Mekik ile</div>
-            <div className="tabular mt-2 text-[64px] font-bold text-emerald-300">{fmt(DEMO_JOB.buyerCommission)} TL</div>
-            <div className="text-[22px] leading-snug text-white">en az 3,5 kat ucuz · faiz yok</div>
-          </div>
+        </div>
+      </Reveal>
+      <Reveal show={step >= 2}>
+        <div className="mt-8 flex items-center gap-10 rounded-3xl bg-white/[0.06] px-9 py-6 ring-1 ring-white/10">
+          <div className="text-[24px] text-brand-200">Gelir modeli</div>
+          <div className="tabular text-[52px] font-bold text-emerald-300">%5</div>
+          <div className="text-[24px] leading-snug text-white">her işten komisyon · alıcı %2,5 + satıcı %2,5</div>
+          <div className="ml-auto text-[22px] text-brand-100">Eşleştirme ücretsiz</div>
         </div>
       </Reveal>
     </div>
   )
 }
 
+// 5 · Kanıt: başlık (adım 0), Sardex + Xometry = Mekik (adım 1)
 function SlideProof({ step }: { step: number }) {
-  const items = [
-    { y: '1934', n: 'WIR · İsviçre', d: 'Büyük Buhran’da nakit bulamayan KOBİ’ler için. 2013’te ~50.000 KOBİ, 1,43 milyar CHF ciro.' },
-    { y: '2009', n: 'Sardex · İtalya', d: 'Sardinya’da faizsiz B2B karşılıklı kredi. ~4.000 KOBİ.' },
-    { y: 'Kriz', n: 'Nakit sıkışınca büyür', d: 'Stodder (2009): WIR kullanımı resesyonda artıyor. Türkiye tekstili şu an o dönemde.' },
-  ]
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
-      <Kicker>Neden çalışır</Kicker>
-      <h2 className="mt-6 text-[60px] font-semibold leading-tight text-white">Kanıtlanmış bir modeli Türkiye tekstiline yapay zekâ eşleştirmesiyle getiriyoruz.</h2>
-      <div className="mt-14 grid grid-cols-3 gap-8">
-        {items.map((it, i) => (
-          <Reveal key={it.y} show={step >= 1} delay={i * 220}>
-            <div className="h-full rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10">
-              <div className="tabular text-[72px] font-bold leading-none text-amber-300">{it.y}</div>
-              <div className="mt-4 text-[30px] font-semibold text-white">{it.n}</div>
-              <div className="mt-2 text-[21px] leading-snug text-brand-100">{it.d}</div>
-            </div>
-          </Reveal>
-        ))}
-      </div>
+      <Kicker>5 · Kanıt</Kicker>
+      <h2 className="mt-6 text-[56px] font-semibold leading-tight text-white">
+        İki kanıtlanmış modeli <span className="text-amber-300">birleştiriyoruz.</span>
+      </h2>
+      <Reveal show={step >= 1}>
+        <div className="mt-12 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-4">
+          {PROOF.map((p, i) => (
+            <Fragment key={p.name}>
+              {i > 0 && <div className="flex items-center text-[56px] font-bold text-amber-300">{i === 1 ? '+' : '='}</div>}
+              <div className={`flex flex-col rounded-3xl p-7 ${p.highlight ? 'bg-emerald-400/15 ring-2 ring-emerald-400' : 'bg-white/[0.07] ring-1 ring-white/10'}`}>
+                <div className="text-[18px] font-semibold uppercase tracking-wider text-amber-300">{p.tag}</div>
+                <div className="mt-2 text-[36px] font-bold leading-tight text-white">{p.name}</div>
+                <div className="mt-2 text-[23px] font-semibold leading-snug text-brand-50">{p.what}</div>
+                <div className="mt-3 text-[18px] leading-snug text-brand-100">{p.detail}</div>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+        <p className="mt-6 text-[16px] text-brand-200/80">
+          İlham: İsviçre’de WIR 1934’ten beri KOBİ’ler arası kredi defteri işletiyor. Kaynak: Sardex yatırım turu duyurusu (2020), Xometry yatırımcı ilişkileri.
+        </p>
+      </Reveal>
     </div>
   )
 }
 
-function SlideClose() {
+// 6 · Takım + adım: takım (adım 0), büyüme yol haritası (adım 1)
+function SlideTeam({ step }: { step: number }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center px-[120px] text-center">
-      <Mark size={96} />
-      <div className="mt-6 text-[64px] font-semibold text-white">Mekik</div>
-      <p className="mt-6 max-w-[1150px] text-[38px] leading-snug text-brand-100">Boş makineyi gelire, nakit sıkışıklığını faizsiz işe çeviren tekstil kredi ağı.</p>
-      <div className="mt-14 rounded-3xl bg-white/[0.07] px-10 py-7 ring-1 ring-white/10">
-        <div className="text-[22px] uppercase tracking-[0.16em] text-brand-200">Sonraki adım</div>
-        <div className="mt-2 text-[36px] font-semibold text-white">Babamın çevresindeki 8–10 atölyeyle başlayıp 30 atölyelik pilot</div>
-        <div className="mt-2 text-[22px] text-brand-100">Hedef: kredinin dolaştığını ve temerrüdün düşük kaldığını kanıtlamak</div>
+    <div className="flex h-full flex-col justify-center px-[120px]">
+      <div className="flex items-center gap-5">
+        <Kicker>6 · Takım + adım</Kicker>
+        <span className="flex items-center gap-3">
+          <Mark size={40} />
+          <span className="text-[32px] font-semibold text-white">Mekik</span>
+        </span>
       </div>
-      <div className="mt-14 text-[44px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
+      <div className="mt-7 grid gap-5" style={{ gridTemplateColumns: `repeat(${Math.min(TEAM.length, 5)}, minmax(0, 1fr))` }}>
+        {TEAM.map((m) => {
+          const words = m.name.trim().split(/\s+/)
+          const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toLocaleUpperCase('tr-TR')
+          return (
+            <div key={m.name} className="rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-400 text-[20px] font-bold text-ink">{initials}</div>
+              <div className="mt-3 text-[23px] font-semibold leading-tight text-white">{m.name}</div>
+              <div className="mt-1 text-[17px] leading-snug text-brand-100">{m.role}</div>
+            </div>
+          )
+        })}
+      </div>
+
+      <Reveal show={step >= 1}>
+        <div className="mt-9 flex items-baseline gap-4">
+          <div className="text-[22px] font-semibold uppercase tracking-[0.16em] text-brand-200">Büyüme</div>
+          <div className="text-[24px] text-white">Görüştüğümüz 8–10 atölyeyle başlıyoruz, ağı zincir zincir büyütüyoruz.</div>
+        </div>
+        <div className="mt-4 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-3">
+          {GROWTH.map((g, i) => (
+            <Fragment key={g.phase}>
+              {i > 0 && <div className="flex items-center text-[34px] text-amber-300">→</div>}
+              <div className={`flex flex-col rounded-3xl p-6 ${i === 0 ? 'bg-emerald-400/15 ring-2 ring-emerald-400' : 'bg-white/[0.07] ring-1 ring-white/10'}`}>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-[18px] font-semibold uppercase tracking-wider text-amber-300">
+                    {i + 1} · {g.phase}
+                    {i === 0 && <span className="ml-2 text-emerald-300">sonraki adım</span>}
+                  </span>
+                </div>
+                <div className="tabular mt-1 text-[40px] font-bold leading-tight text-white">{g.size}</div>
+                <div className="mt-1 text-[18px] leading-snug text-brand-100">{g.where}</div>
+                <div className="mt-2 text-[18px] leading-snug text-white">Hedef: {g.goal}</div>
+                <div className="mt-auto flex justify-between gap-3 border-t border-white/10 pt-3 text-[18px]">
+                  <span className="text-brand-200">{g.volume}</span>
+                  <span className="tabular font-semibold text-emerald-300">{g.revenue}</span>
+                </div>
+              </div>
+            </Fragment>
+          ))}
+        </div>
+        <p className="mt-4 text-[16px] text-brand-200/80">
+          Büyüme motoru: her atölye kendi tedarik zincirini ağa getirir; kredi yalnızca ağ içinde harcanır. Varsayım: atölye başına ayda 2 iş × 15.000 TL, net gelir %4 (%5 komisyon − 1 puan teminat).
+        </p>
+      </Reveal>
+      <div className="mt-7 flex items-center justify-between gap-8">
+        <div className="text-[36px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener"
+          className="flex items-center gap-3 rounded-2xl bg-amber-400 px-8 py-4 text-[26px] font-bold text-ink shadow-[0_10px_30px_rgba(251,191,36,.35)] transition hover:bg-amber-300"
+        >
+          Canlı demoyu gör <span aria-hidden>↗</span>
+        </a>
+      </div>
     </div>
   )
 }
 
+// Hackathon iskeleti: Problem · Çözüm · Demo · Fark · Kanıt · Takım + adım
 const SLIDES: { steps: number; render: (step: number) => ReactNode }[] = [
-  { steps: 2, render: (s) => <SlideQuestion step={s} /> },
   { steps: 3, render: (s) => <SlideProblem step={s} /> },
   { steps: 2, render: (s) => <SlideSolution step={s} /> },
   { steps: DEMO_STEPS.length, render: (s) => <SlideDemo step={s} /> },
-  { steps: 2, render: (s) => <SlideModel step={s} /> },
+  { steps: 3, render: (s) => <SlideDiff step={s} /> },
   { steps: 2, render: (s) => <SlideProof step={s} /> },
-  { steps: 1, render: () => <SlideClose /> },
+  { steps: 2, render: (s) => <SlideTeam step={s} /> },
 ]
-const DEMO_INDEX = 3
-const DEMO_AUTO_MS = 8000
+const DEMO_INDEX = 2
 
 // ---------------------------------------------------------------- soru-cevap (gizli)
 
@@ -465,7 +511,6 @@ export function Pitch() {
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [now, setNow] = useState(0)
   const [help, setHelp] = useState(true)
-  const autoRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const fit = () => setScale(Math.min(window.innerWidth / W, window.innerHeight / H))
@@ -499,17 +544,6 @@ export function Pitch() {
       setStep(SLIDES[slide - 1].steps - 1)
     }
   }, [slide, step])
-
-  // Demo ekranında adımlar kendiliğinden ilerler; → ile hızlandırılır
-  useEffect(() => {
-    if (autoRef.current) clearTimeout(autoRef.current)
-    if (qa === null && slide === DEMO_INDEX && step < SLIDES[DEMO_INDEX].steps - 1) {
-      autoRef.current = setTimeout(() => setStep((s) => s + 1), DEMO_AUTO_MS)
-    }
-    return () => {
-      if (autoRef.current) clearTimeout(autoRef.current)
-    }
-  }, [slide, step, qa])
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
