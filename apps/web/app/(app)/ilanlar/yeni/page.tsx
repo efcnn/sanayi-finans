@@ -1,12 +1,15 @@
+'use client'
+
 import { ListingForm } from '@/components/ListingForm'
 import { Card, PageHeader } from '@/components/ui'
 import { today } from '@/lib/dates'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState } from '@/lib/state'
+import { useApp } from '@/lib/useApp'
 
-export default async function NewListingPage() {
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function NewListingPage() {
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const machines = s.machines.filter((m) => m.workshop_id === wid)
   return (
     <>

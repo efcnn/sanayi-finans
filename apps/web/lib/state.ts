@@ -1,4 +1,3 @@
-import { cache } from 'react'
 import { db, num, numOrNull } from './db'
 import type { Job, LedgerEntry, Listing, Machine, Offer, Workshop } from './types'
 
@@ -19,7 +18,7 @@ async function all<T>(table: string, order = 'created_at'): Promise<T[]> {
 }
 
 /** Demo verisi küçük olduğu için her sayfa tüm durumu tek seferde okur ve hesaplar. */
-export const loadState = cache(async function loadState(): Promise<State> {
+export async function loadState(): Promise<State> {
   const [workshops, machines, listings, jobs, offers, ledger] = await Promise.all([
     all<Workshop>('workshops'),
     all<Machine>('machines'),
@@ -50,7 +49,7 @@ export const loadState = cache(async function loadState(): Promise<State> {
     e.cash_amount = num(e.cash_amount)
   }
   return { workshops, machines, listings, jobs, offers, ledger, byId: new Map(workshops.map((w) => [w.id, w])) }
-})
+}
 
 export function wsName(s: State, id: string | null | undefined): string {
   if (!id) return 'Platform'

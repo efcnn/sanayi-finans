@@ -1,13 +1,12 @@
-'use server'
+// Uygulamanın bütün işlemleri. Tamamen tarayıcıda çalışır; veri lib/db.ts'deki yerel veritabanında.
 
-import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
 import { matchSuggestions, spendSuggestion } from '@/lib/ai'
 import { MACHINE_TYPES, RULES } from '@/lib/config'
 import { accountOf, settlement } from '@/lib/credit'
 import { db, resetDemoData } from '@/lib/db'
 import { today } from '@/lib/dates'
 import { kredi } from '@/lib/format'
+import { go, jobHref } from '@/lib/nav'
 import { approvalRows } from '@/lib/ledger'
 import { ruleParse, type Parsed } from '@/lib/parse'
 import { clearSession, currentWorkshop, setSession } from '@/lib/session'
@@ -27,7 +26,6 @@ function fail(error: string): ActionResult {
 }
 
 function done(message?: string, redirectTo?: string): ActionResult {
-  revalidatePath('/', 'layout')
   return { ok: true, message, redirectTo }
 }
 
@@ -70,24 +68,24 @@ export async function loginAction(_prev: ActionResult | null, form: FormData): P
     id = data.id as string
   }
   await setSession(id)
-  redirect('/')
+  go('/')
+  return { ok: true }
 }
 
 export async function loginAsAction(workshopId: string) {
   await setSession(workshopId)
-  redirect('/')
+  go('/')
 }
 
 export async function switchWorkshopAction(form: FormData) {
   const id = String(form.get('workshop_id') ?? '')
   if (id) await setSession(id)
-  revalidatePath('/', 'layout')
-  redirect(String(form.get('back') ?? '/') || '/')
+  go(String(form.get('back') ?? '/') || '/')
 }
 
 export async function logoutAction() {
   await clearSession()
-  redirect('/giris')
+  go('/giris')
 }
 
 export async function resetDemoAction(): Promise<ActionResult> {
@@ -97,7 +95,6 @@ export async function resetDemoAction(): Promise<ActionResult> {
     return fail((e as Error).message)
   }
   await clearSession()
-  revalidatePath('/', 'layout')
   return { ok: true, message: 'Demo verisi sıfırlandı.', redirectTo: '/giris' }
 }
 
@@ -200,7 +197,7 @@ export async function createJobAction(input: Record<string, unknown>): Promise<A
     .select('id')
     .single()
   if (error) return fail(error.message)
-  return done('İş yayında. Uygun atölyeler aşağıda.', `/isler/${data.id}`)
+  return done('İş yayında. Uygun atölyeler aşağıda.', jobHref(data.id))
 }
 
 export async function cancelJobAction(jobId: string): Promise<ActionResult> {
@@ -394,7 +391,7 @@ export async function requestFromListingAction(listingId: string, input: Record<
     credit_ratio: l.credit_ratio,
   })
   if (oe) return fail(oe.message)
-  return done('Talep oluşturuldu ve ilan sahibine teklif gitti.', `/isler/${job.id}`)
+  return done('Talep oluşturuldu ve ilan sahibine teklif gitti.', jobHref(job.id))
 }
 
 // ---------- yapay zekâ ----------

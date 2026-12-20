@@ -1,11 +1,14 @@
+'use client'
+
 import Link from 'next/link'
 import { Card, Empty, FitBadge, PageHeader, StatusBadge } from '@/components/ui'
 import { MACHINE_TYPES } from '@/lib/config'
 import { fmtDate } from '@/lib/dates'
 import { n0, tl } from '@/lib/format'
 import { workshopFitForJob } from '@/lib/matching'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState, wsName } from '@/lib/state'
+import { wsName } from '@/lib/state'
+import { jobHref } from '@/lib/nav'
+import { useApp, useQuery } from '@/lib/useApp'
 
 const TABS = [
   { key: 'acik', label: 'Açık işler' },
@@ -14,11 +17,13 @@ const TABS = [
   { key: 'tumu', label: 'Tüm işler' },
 ]
 
-export default async function JobsPage({ searchParams }: { searchParams: Promise<{ filtre?: string; tip?: string }> }) {
-  const sp = await searchParams
+export default function JobsPage() {
+  const sp = useQuery()
   const tab = sp.filtre ?? 'acik'
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
 
   let jobs = s.jobs.filter((j) => j.status !== 'iptal' || tab !== 'acik')
   if (tab === 'acik') jobs = jobs.filter((j) => j.status === 'acik' || j.status === 'teklif')
@@ -85,7 +90,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
               {rows.map(({ j, fit, offered }) => (
                 <tr key={j.id} className="hover:bg-slate-50">
                   <td className="py-2.5">
-                    <Link href={`/isler/${j.id}`} className="font-medium hover:underline">
+                    <Link href={jobHref(j.id)} className="font-medium hover:underline">
                       {j.title}
                     </Link>
                     <div className="text-xs text-slate-500">{j.job_type}</div>

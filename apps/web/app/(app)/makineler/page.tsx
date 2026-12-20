@@ -1,14 +1,17 @@
+'use client'
+
 import { deleteMachineAction } from '@/app/actions'
 import { ActionButton } from '@/components/ActionButton'
 import { MachineForm } from '@/components/MachineForm'
 import { Card, Empty, PageHeader } from '@/components/ui'
 import { n0 } from '@/lib/format'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState } from '@/lib/state'
+import { useApp } from '@/lib/useApp'
 
-export default async function MachinesPage() {
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function MachinesPage() {
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const machines = s.machines.filter((m) => m.workshop_id === wid)
   const busyTypes = new Set(s.listings.filter((l) => l.workshop_id === wid && l.status === 'aktif').map((l) => l.machine_id))
 

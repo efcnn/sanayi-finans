@@ -9,3 +9,5 @@ next-env.d.ts
 # Gizli anahtarlar
 .env
 .env*.local
+
+.vercel

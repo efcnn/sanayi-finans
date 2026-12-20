@@ -1,5 +1,6 @@
+'use client'
+
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 import {
   approveDeliveryAction,
   cancelJobAction,
@@ -16,15 +17,17 @@ import { accountOf, settlement } from '@/lib/credit'
 import { fmtDate, fmtRange, relativeDay, tsToDate } from '@/lib/dates'
 import { kredi, n0, tl } from '@/lib/format'
 import { matchesForJob, workshopFitForJob } from '@/lib/matching'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState, wsName } from '@/lib/state'
+import { wsName } from '@/lib/state'
+import { useApp, useQuery } from '@/lib/useApp'
 
-export default async function JobPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function JobPage() {
+  const id = useQuery().id
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const job = s.jobs.find((j) => j.id === id)
-  if (!job) notFound()
+  if (!job) return <p className="text-sm text-slate-500">İş bulunamadı.</p>
 
   const isOwner = job.workshop_id === wid
   const isProvider = job.provider_id === wid

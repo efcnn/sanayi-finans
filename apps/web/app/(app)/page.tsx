@@ -1,3 +1,5 @@
+'use client'
+
 import Link from 'next/link'
 import { respondOfferAction } from '@/app/actions'
 import { ActionButton } from '@/components/ActionButton'
@@ -7,12 +9,15 @@ import { Badge, Card, Empty, PageHeader, Stat, StatusBadge } from '@/components/
 import { accountOf } from '@/lib/credit'
 import { fmtDate } from '@/lib/dates'
 import { kredi, n0, tl } from '@/lib/format'
-import { requireWorkshopId } from '@/lib/session'
-import { loadState, wsName } from '@/lib/state'
+import { wsName } from '@/lib/state'
+import { jobHref } from '@/lib/nav'
+import { useApp } from '@/lib/useApp'
 
-export default async function PanelPage() {
-  const wid = await requireWorkshopId()
-  const s = await loadState()
+export default function PanelPage() {
+  const app = useApp()
+  if (!app) return null
+  const { wid } = app
+  const { s } = app
   const ws = s.byId.get(wid)!
   const acc = accountOf(wid, s.ledger, s.jobs)
 
@@ -71,7 +76,7 @@ export default async function PanelPage() {
               {offersToMe.map(({ o, job }) => (
                 <li key={o.id} className="rounded-lg border border-amber-200 bg-amber-50/50 p-3">
                   <div className="text-xs font-medium text-amber-700">{o.initiated_by === 'talep' ? 'Size iş teklifi geldi' : 'İşinize teklif geldi'}</div>
-                  <Link href={`/isler/${job.id}`} className="mt-0.5 block text-sm font-semibold hover:underline">
+                  <Link href={jobHref(job.id)} className="mt-0.5 block text-sm font-semibold hover:underline">
                     {job.title}
                   </Link>
                   <div className="mt-0.5 text-xs text-slate-600">
@@ -91,7 +96,7 @@ export default async function PanelPage() {
               {toDeliver.map((j) => (
                 <li key={j.id} className="rounded-lg border border-violet-200 bg-violet-50/50 p-3">
                   <div className="text-xs font-medium text-violet-700">Üretimde · teslim edince bildir</div>
-                  <Link href={`/isler/${j.id}`} className="mt-0.5 block text-sm font-semibold hover:underline">
+                  <Link href={jobHref(j.id)} className="mt-0.5 block text-sm font-semibold hover:underline">
                     {j.title}
                   </Link>
                   <div className="mt-0.5 text-xs text-slate-600">
@@ -102,7 +107,7 @@ export default async function PanelPage() {
               {toApprove.map((j) => (
                 <li key={j.id} className="rounded-lg border border-brand-200 bg-brand-50/50 p-3">
                   <div className="text-xs font-medium text-brand-700">Teslim edildi · onayınızı bekliyor</div>
-                  <Link href={`/isler/${j.id}`} className="mt-0.5 block text-sm font-semibold hover:underline">
+                  <Link href={jobHref(j.id)} className="mt-0.5 block text-sm font-semibold hover:underline">
                     {j.title}
                   </Link>
                   <div className="mt-0.5 text-xs text-slate-600">
@@ -119,7 +124,7 @@ export default async function PanelPage() {
               <ul className="divide-y divide-slate-100">
                 {myOpenJobs.map((j) => (
                   <li key={j.id} className="flex items-center justify-between gap-2 py-2 text-sm">
-                    <Link href={`/isler/${j.id}`} className="truncate hover:underline">
+                    <Link href={jobHref(j.id)} className="truncate hover:underline">
                       {j.title}
                     </Link>
                     <StatusBadge status={j.status} />

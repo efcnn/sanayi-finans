@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { matchSuggestionsAction } from '@/app/actions'
 import type { MatchSuggestion } from '@/lib/ai'
 import { AiBadge, Card, FitBadge } from './ui'
+import { jobHref } from '@/lib/nav'
 
 export function MatchSuggestions() {
   const [items, setItems] = useState<MatchSuggestion[] | null>(null)
@@ -51,7 +52,7 @@ export function MatchSuggestions() {
               <p className="mt-1.5 text-sm text-slate-700">{m.reason}</p>
               <div className="mt-2 flex items-center justify-between">
                 <AiBadge source={m.source} />
-                <Link href={`/isler/${m.jobId}`} className="btn-secondary !py-1 text-xs">
+                <Link href={jobHref(m.jobId)} className="btn-secondary !py-1 text-xs">
                   {m.kind === 'talebime-ilan' ? 'Teklif gönder →' : 'Bu işi yapabilirim →'}
                 </Link>
               </div>

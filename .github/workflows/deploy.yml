@@ -1,0 +1,43 @@
+# main'e her push'ta (ya da Actions sekmesinden elle) siteyi Vercel'de canlıya alır.
+# Gerekli repo secret'ları (Settings → Secrets and variables → Actions):
+#   VERCEL_TOKEN       vercel.com/account/tokens
+#   VERCEL_ORG_ID      apps/web/.vercel/project.json içindeki orgId
+#   VERCEL_PROJECT_ID  apps/web/.vercel/project.json içindeki projectId
+name: Canlıya al (Vercel)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vercel CLI kur
+        run: npm install --global vercel@latest
+
+      - name: Proje ayarlarını çek
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Derle
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Canlıya al
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
