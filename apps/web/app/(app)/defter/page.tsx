@@ -21,10 +21,10 @@ export default async function LedgerPage() {
   const rules: [string, string][] = [
     ['1 TL = 1 kredi', 'Kredi TL’ye sabit; döviz yok, nakde çevrilmez.'],
     ['Onayla aktarım', 'Kredi yalnızca iş sahibi teslimi onaylayınca el değiştirir.'],
-    ['Hibrit ödeme', `Satıcı kredi kabul oranını seçer (%${RULES.minCreditRatio}–%${RULES.maxCreditRatio}); kalanı TL ödenir.`],
+    ['%100 kredi', 'Hizmet bedelinin tamamı krediyle ödenir; nakit yalnızca satıcının KDV payı ve komisyon.'],
     ['Eksi limit', `Yeni üyeye limit yok; limit = min(son ${RULES.limitWindowDays} günde verilen hizmetin %${RULES.limitRatio * 100}’u, ${kredi(RULES.negativeLimitCap)}).`],
     ['Artı bakiye tavanı', `${kredi(RULES.positiveCap)}; ${kredi(RULES.spendSuggestThreshold)} üstünde yapay zekâ harcama önerisi getirir.`],
-    ['Komisyon', `Kredili kısmın %${RULES.commissionRate * 100}’i, nakit (alıcı %2,5 + satıcı %2,5). 1 puanı teminat havuzuna gider.`],
+    ['Komisyon', `İş tutarının %${RULES.commissionRate * 100}’i, nakit (alıcı %2,5 + satıcı %2,5). 1 puanı teminat havuzuna gider.`],
     ['Teminat havuzu', 'Temerrüt havuzdan karşılanır; batan üyenin borcu diğer üyelere yıkılmaz.'],
   ]
 

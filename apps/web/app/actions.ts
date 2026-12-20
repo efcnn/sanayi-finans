@@ -39,11 +39,6 @@ const posNum = (v: unknown): number | null => {
   const n = Number(v)
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null
 }
-const ratio = (v: unknown): number => {
-  const n = Number(v)
-  if (!Number.isFinite(n)) return 100
-  return Math.min(RULES.maxCreditRatio, Math.max(RULES.minCreditRatio, Math.round(n)))
-}
 const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
 const text = (v: unknown, max = 500): string | null => {
   const s = typeof v === 'string' ? v.trim() : ''
@@ -161,7 +156,7 @@ export async function createListingAction(input: Record<string, unknown>): Promi
       end_date: input.end_date,
       daily_capacity: posInt(input.daily_capacity),
       unit_price: posNum(input.unit_price),
-      credit_ratio: ratio(input.credit_ratio),
+      credit_ratio: 100,
       description: text(input.description),
     })
     .select('id')
@@ -264,7 +259,7 @@ export async function applyToJobAction(jobId: string, input: Record<string, unkn
     provider_id: wid,
     listing_id: listingId,
     initiated_by: 'saglayici',
-    credit_ratio: ratio(input.credit_ratio),
+    credit_ratio: 100,
     message: text(input.message, 300),
   })
   if (error) return fail(error.message)
@@ -341,7 +336,7 @@ export async function approveDeliveryAction(jobId: string): Promise<ActionResult
   const s = await loadState()
   const acc = accountOf(wid, s.ledger, s.jobs)
   if (acc.available < st.credit) {
-    return fail(`Kullanılabilir krediniz (${kredi(acc.available)}) bu işin kredili kısmına (${kredi(st.credit)}) yetmiyor. Limitiniz geçmiş hizmetlerinizle büyür.`)
+    return fail(`Kullanılabilir krediniz (${kredi(acc.available)}) bu işin tutarına (${kredi(st.credit)}) yetmiyor. Limitiniz geçmiş hizmetlerinizle büyür.`)
   }
 
   const { data: updated, error } = await db()

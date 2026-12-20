@@ -35,8 +35,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
   const matches = isOwner && open ? matchesForJob(s, job) : []
   const fit = !isOwner ? workshopFitForJob(s, wid, job) : null
 
-  const previewRatio = job.credit_ratio ?? myOffer?.credit_ratio ?? pendingOffers[0]?.credit_ratio ?? matches[0]?.listing.credit_ratio ?? 100
-  const st = settlement(job.total_amount, previewRatio)
+  const st = settlement(job.total_amount, 100)
   const buyerAcc = accountOf(job.workshop_id, s.ledger, s.jobs)
   const ledger = s.ledger.filter((e) => e.job_id === job.id)
   const stepIdx = JOB_STATUS_STEPS.indexOf(job.status as (typeof JOB_STATUS_STEPS)[number])
@@ -91,7 +90,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                 ['Teslim', fmtDate(job.deadline)],
                 ['Birim fiyat', job.unit_price ? `${tl(job.unit_price)}/adet` : '—'],
                 ['Toplam (KDV hariç)', tl(job.total_amount)],
-                ...(job.provider_id ? ([['Üstlenen', wsName(s, job.provider_id)], ['Kredi oranı', `%${job.credit_ratio} kredi + %${100 - (job.credit_ratio ?? 100)} TL`]] as [string, string][]) : []),
+                ...(job.provider_id ? ([['Üstlenen', wsName(s, job.provider_id)]] as [string, string][]) : []),
               ]}
             />
             {job.description && <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{job.description}</p>}
@@ -110,7 +109,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                         <div className="min-w-0 text-sm">
                           <div className="font-medium">{wsName(s, o.provider_id)}</div>
                           <div className="text-xs text-slate-500">
-                            {o.initiated_by === 'talep' ? 'Siz teklif gönderdiniz' : 'Atölye başvurdu'} · %{o.credit_ratio} kredi
+                            {o.initiated_by === 'talep' ? 'Siz teklif gönderdiniz' : 'Atölye başvurdu'}
                             {o.message && ` · “${o.message}”`}
                           </div>
                         </div>
@@ -147,7 +146,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                                 {m.provider?.name} <span className="font-normal text-slate-500">· {m.provider?.district}</span>
                               </div>
                               <div className="text-xs text-slate-600">
-                                {fmtRange(m.listing.start_date, m.listing.end_date)} · {m.listing.daily_capacity ? `günde ${n0(m.listing.daily_capacity)} adet` : 'kapasite belirtilmemiş'} · %{m.listing.credit_ratio} kredi
+                                {fmtRange(m.listing.start_date, m.listing.end_date)} · {m.listing.daily_capacity ? `günde ${n0(m.listing.daily_capacity)} adet` : 'kapasite belirtilmemiş'}
                                 {m.listing.unit_price ? ` · ${tl(m.listing.unit_price)}/adet` : ''}
                               </div>
                             </div>
@@ -194,7 +193,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                   return (
                     <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
                       <p className="text-sm font-medium text-amber-900">
-                        {wsName(s, job.workshop_id)} bu işi size teklif etti (%{incoming.credit_ratio} kredi).
+                        {wsName(s, job.workshop_id)} bu işi size teklif etti.
                       </p>
                       <div className="mt-2 flex gap-2">
                         <ActionButton action={respondOfferAction.bind(null, incoming.id, true)}>Kabul et, üretime al</ActionButton>
@@ -204,7 +203,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
                       </div>
                     </div>
                   )
-                if (myOffer) return <p className="text-sm text-amber-700">Teklifiniz iş sahibine iletildi (%{myOffer.credit_ratio} kredi). Yanıt bekleniyor.</p>
+                if (myOffer) return <p className="text-sm text-amber-700">Teklifiniz iş sahibine iletildi. Yanıt bekleniyor.</p>
                 return (
                   <>
                     {myListings.length === 0 && fit.score > 0 && (
@@ -276,7 +275,7 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
         </div>
 
         <div className="space-y-6">
-          <Card title={job.status === 'onaylandi' ? 'e-Fatura (demo)' : `Fatura önizlemesi ve nakit etkisi · %${previewRatio} kredi`}>
+          <Card title={job.status === 'onaylandi' ? 'e-Fatura (demo)' : 'Fatura önizlemesi ve nakit etkisi'}>
             <InvoicePreview
               st={st}
               seller={job.provider_id ? wsName(s, job.provider_id) : isOwner ? 'Eşleşecek atölye' : wsName(s, wid)}

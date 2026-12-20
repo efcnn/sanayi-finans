@@ -14,7 +14,7 @@ export function approvalRows(job: JobLike, createdAt?: string) {
       kind: 'hizmet',
       credit_amount: st.credit,
       cash_amount: st.tlPart,
-      note: `${job.title} · %${st.ratio} kredi`,
+      note: job.title,
       ...at,
     },
     {

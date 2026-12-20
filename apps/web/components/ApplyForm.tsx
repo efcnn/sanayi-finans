@@ -41,12 +41,6 @@ export function ApplyForm({ jobId, listings, defaultRatio }: { jobId: string; li
         </div>
       )}
       <div>
-        <label className="label">
-          Kredi kabul oranı: <span className="font-semibold text-brand-700">%{v.credit_ratio}</span> kredi, %{100 - v.credit_ratio} TL
-        </label>
-        <input type="range" min={30} max={100} step={5} value={v.credit_ratio} onChange={(e) => setV({ ...v, credit_ratio: Number(e.target.value) })} className="w-full accent-brand-600" />
-      </div>
-      <div>
         <label className="label">Not (isteğe bağlı)</label>
         <input className="field" value={v.message} onChange={(e) => setV({ ...v, message: e.target.value })} placeholder="Örn. Cuma sabah başlarız, numune bizde." />
       </div>

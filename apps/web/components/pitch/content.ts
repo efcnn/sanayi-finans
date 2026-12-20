@@ -103,22 +103,14 @@ export const QAS: QA[] = [
     ],
   },
   {
-    q: 'İşçi maaşı, elektrik krediyle ödenmez.',
-    a: 'Hibrit ödeme: satıcı kredi oranını %30–100 arasında kendisi seçer.',
-    points: [
-      'Kalan kısım TL ödenir; maaş ve elektrik gibi nakit giderler karşılanır.',
-      'Boş saatte maaş zaten ödeniyorsa, boş makineyi doldurmanın ek maliyeti düşük (sektörden doğrulanacak).',
-    ],
-  },
-  {
     q: 'Nasıl para kazanıyorsunuz? Ölçek?',
-    a: 'Eşleştirme ücretsiz; gelir, işin kredili kısmından %5 komisyon (alıcı %2,5 + satıcı %2,5).',
+    a: 'Eşleştirme ücretsiz; gelir, her işin tutarından %5 komisyon (alıcı %2,5 + satıcı %2,5).',
     points: [
-      '30 atölye (pilot): ayda 0,9 milyon TL kredili hacim → yıllık ~432 bin TL net gelir.',
+      '30 atölye (pilot): ayda 0,9 milyon TL iş hacmi → yıllık ~432 bin TL net gelir.',
       '300 atölye: 9 milyon TL/ay → ~4,3 milyon TL/yıl. 1.000 atölye: 30 milyon TL/ay → ~14,4 milyon TL/yıl.',
       'Sonra: üyelik (yüksek limit, öncelikli eşleşme); atölyenin açık rızasıyla işlem verisinden banka ve faktoring skoru.',
     ],
-    note: 'Varsayım: atölye başına ayda 2 iş × 15.000 TL, tamamı kredili; net = %5 − 1 puan teminat. Pilotun amacı gelir değil, kredinin dolaştığını kanıtlamak.',
+    note: 'Varsayım: atölye başına ayda 2 iş × 15.000 TL (her iş %100 kredi); net = %5 − 1 puan teminat. Pilotun amacı gelir değil, kredinin dolaştığını kanıtlamak.',
   },
   {
     q: 'Fason işin bir kısmı faturasız yapılıyor.',

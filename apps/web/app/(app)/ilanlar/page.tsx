@@ -119,7 +119,6 @@ export default async function ListingsPage({ searchParams }: { searchParams: Pro
                       {ws?.name} · {ws?.district} · ★ {ws?.rating.toLocaleString('tr-TR')}
                     </div>
                   </div>
-                  <Badge tone="green">%{l.credit_ratio} kredi</Badge>
                 </div>
                 <div className="tabular mt-3 grid grid-cols-3 gap-2 text-sm">
                   <div>
