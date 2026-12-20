@@ -82,18 +82,22 @@ export const GROWTH: { phase: string; size: string; where: string; goal: string;
   },
 ]
 
-/** Konuşmacı notları: 6 slaytın her biri için süre ve söylenecekler. N tuşuyla açılır. */
+/** Konuşmacı notları: açılış + 6 slaytın her biri için süre ve söylenecekler. N tuşuyla açılır. */
 export const NOTES: { time: string; text: string }[] = [
   {
-    time: '0:00–0:40',
-    text: 'Jüriye bak, hikâyeyle aç: "Görüştüğümüz atölyelerde makineler boş duruyor. Aynı gün yan atölye, gelen siparişleri yetiştiremiyor. Nakit yoksa iş devredilmez: makine boş kalır, müşteri kaçar." Sonra → ile iki rakamı tek tek aç, her birinden sonra yarım saniye dur: "Tekstilde makinelerin üçte biri boş. Geçen yıl sektörde 466 konkordato ve iflas yaşandı." Kaynakları okuma.',
+    time: '0:00–0:10',
+    text: 'Jüriye bak, asansör cümlesini ezberden ve yavaş söyle: "Biz Mekik’iz. Tekstil atölyeleri için, bir yanda boş makine, öbür yanda yetişmeyen sipariş sorununu yapay zekâ eşleştirmeli kredi takasıyla çözerek nakit kullanmadan iki tarafa da iş sağlıyoruz." Kısa dur, → ile Problem’e geç.',
   },
   {
-    time: '0:40–1:00',
-    text: 'Asansör cümlesini ezberden, yavaş söyle: "Tekstil atölyeleri için, bir yanda boş makine, öbür yanda yetişmeyen sipariş sorununu yapay zekâ eşleştirmeli kredi takasıyla çözerek nakit kullanmadan iki tarafa da iş sağlıyoruz." Sonra üç adımı tek nefeste: "Boş makineni yaz, yapay zekâ eşleştirsin, teslimde kredi el değiştirsin." Abartma: "Batma riskini bitirmiyoruz, azaltıyoruz."',
+    time: '0:10–0:45',
+    text: '"Bu fikre bir arkadaşımızın babasıyla konuşarak ulaştık. Kendisinin bir tekstil atölyesi var. Onunla birlikte 15 atölyeyle görüştük: 5’inde makineler boşta bekliyor, 10’u gelen siparişleri yetiştiremiyor. Nakit yoksa iş devredilmiyor: makine boş kalıyor, müşteri kaçıyor." Sonra → ile iki rakamı aç: "Tekstilde makinelerin üçte biri boş. Geçen yıl sektörde 466 konkordato ve iflas yaşandı." Kaynakları okuma.',
   },
   {
-    time: '1:00–1:50',
+    time: '0:45–1:10',
+    text: '"Nasıl mı? Atölyeler birbirine nakit yerine krediyle iş yaptırıyor. İşi yapan kredi kazanıyor, kazandığını ağdaki başka bir atölyede harcıyor." → Üç adım: "Boş makineni yaz, yapay zekâ eşleştirsin, teslimde kredi el değiştirsin." → Kredi kuralları: "Bir kredi bir lira. Nakdi olmayan, geçmiş işleriyle kazandığı limitle ödüyor. Kredi nakde çevrilmiyor, ağın içinde dönüyor. Yeni üyeye limit yok; limit yaptığı işle büyüyor." Abartma: "Batma riskini bitirmiyoruz, azaltıyoruz."',
+  },
+  {
+    time: '1:10–1:50',
     text: 'Her adımı → ile sen ilerlet (6 adım). Sadece sonucu anlat: "B’nin nakdi yok ama eksi limitle ödüyor; A’nın boş hattı 15 bin liralık işe döndü; A kazandığını C’nin boş nakışında harcıyor. Hiç nakit dönmedi."',
   },
   {
@@ -106,7 +110,7 @@ export const NOTES: { time: string; text: string }[] = [
   },
   {
     time: '2:30–3:00',
-    text: 'Takımı tek cümleyle tanıt: "Dördümüz matematik mühendisliğinden, biri işletmeden; beş kişilik bir ekibiz." → ile büyüme haritasını aç: "Görüştüğümüz 8–10 atölyeyle başlayıp 30 atölyelik pilot yapıyoruz; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir." Sonra sus: "Teşekkürler." Jüriye bak, soruyu bekle.',
+    text: 'Takımı tek cümleyle tanıt: "Dördümüz matematik mühendisliğinden, biri işletmeden; beş kişilik bir ekibiz." → ile büyüme haritasını aç: "Görüştüğümüz 8–10 atölyeyle başlayıp 30 atölyelik pilot yapıyoruz; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir." Sonra sus ve asansör cümlesinin sonuyla bitir: "Mekik: nakit kullanmadan iki tarafa da iş. Teşekkürler." Jüriye bak, soruyu bekle.',
   },
 ]
 
