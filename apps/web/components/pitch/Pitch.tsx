@@ -35,6 +35,22 @@ function Reveal({ show, children, delay = 0 }: { show: boolean; children: ReactN
 
 // ---------------------------------------------------------------- ana ekranlar
 
+// Açılış: logo + asansör cümlesi
+function SlideCover() {
+  return (
+    <div className="flex h-full flex-col items-center justify-center px-[140px] text-center">
+      <div className="flex items-center gap-5">
+        <Mark size={88} />
+        <span className="text-[72px] font-semibold tracking-tight text-white">Mekik</span>
+      </div>
+      <p className="mt-14 max-w-[1320px] text-[50px] font-semibold leading-[1.28] text-white">
+        <span className="text-brand-100">{ELEVATOR.user}</span> için, <span className="text-red-300">{ELEVATOR.problem}</span> sorununu{' '}
+        <span className="text-amber-300">{ELEVATOR.solution}</span> ile çözerek <span className="text-emerald-300">{ELEVATOR.result}</span> sağlıyoruz.
+      </p>
+    </div>
+  )
+}
+
 // 1 · Problem: açılış hikâyesi (adım 0), sonra rakamlar tek tek (adım 1–2)
 function SlideProblem({ step }: { step: number }) {
   const stats = [
@@ -72,7 +88,13 @@ function SlideSolution({ step }: { step: number }) {
   const steps = [
     { n: '1', t: 'Boş makineni yaz', d: 'Hangi makine, hangi gün boş: tek mesaj yeter' },
     { n: '2', t: 'Yapay zekâ eşleştirir', d: 'Makine tipi, tarih, adet ve teslim puanına göre' },
-    { n: '3', t: 'Teslimde kredi geçer', d: '1 kredi = 1 TL; nakdi olmayan eksi limitle öder' },
+    { n: '3', t: 'Teslimde kredi geçer', d: 'İşi yapan kredi kazanır, yaptıran krediyle öder' },
+  ]
+  const credit = [
+    { b: '1 kredi = 1 TL', d: 'İş, TL fiyatıyla krediye yazılır' },
+    { b: 'Nakit gerekmez', d: 'Nakdi olmayan, geçmiş işleriyle kazandığı eksi limitle öder' },
+    { b: 'Ağda harcanır', d: 'Kazanılan kredi başka atölyenin boş makinesinde kullanılır; nakde çevrilmez' },
+    { b: 'Limit güvenle büyür', d: 'Yeni üyeye limit yok; son 90 günde verdiği hizmetin %30’u kadar' },
   ]
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
@@ -83,26 +105,37 @@ function SlideSolution({ step }: { step: number }) {
           <span className="text-[32px] font-semibold text-white">Mekik</span>
         </span>
       </div>
-      {/* Asansör cümlesi: [hedef kullanıcı] için, [sorun] sorununu [çözüm] ile çözerek [sonuç] sağlıyoruz. */}
-      <p className="mt-10 max-w-[1360px] text-[48px] font-semibold leading-[1.25] text-white">
-        <span className="text-brand-100">{ELEVATOR.user}</span> için, <span className="text-red-300">{ELEVATOR.problem}</span> sorununu{' '}
-        <span className="text-amber-300">{ELEVATOR.solution}</span> ile çözerek <span className="text-emerald-300">{ELEVATOR.result}</span> sağlıyoruz.
+      <p className="mt-6 max-w-[1360px] text-[46px] font-semibold leading-[1.2] text-white">
+        Atölyeler birbirine <span className="text-amber-300">nakit yerine krediyle</span> iş yaptırır.
+        <br />
+        <span className="text-brand-100">İşi yapan kredi kazanır, ağdaki başka atölyede harcar.</span>
       </p>
-      <div className="mt-16 grid grid-cols-3 gap-8">
+      <div className="mt-9 grid grid-cols-3 gap-8">
         {steps.map((s, i) => (
           <Reveal key={s.n} show={step >= 1} delay={i * 220}>
-            <div className="flex gap-5 rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10">
+            <div className="flex gap-5 rounded-3xl bg-white/[0.07] p-6 ring-1 ring-white/10">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-amber-400 text-[28px] font-bold text-ink">{s.n}</div>
               <div>
-                <div className="text-[32px] font-semibold text-white">{s.t}</div>
+                <div className="text-[29px] font-semibold text-white">{s.t}</div>
                 <div className="mt-2 text-[21px] leading-snug text-brand-100">{s.d}</div>
               </div>
             </div>
           </Reveal>
         ))}
       </div>
-      <Reveal show={step >= 1} delay={800}>
-        <p className="mt-10 text-[28px] leading-snug text-brand-100">
+      <Reveal show={step >= 2}>
+        <div className="mt-6 rounded-3xl bg-white/[0.05] p-6 ring-1 ring-amber-400/40">
+          <div className="text-[18px] font-semibold uppercase tracking-[0.16em] text-amber-300">Kredi nasıl işler?</div>
+          <div className="mt-3 grid grid-cols-4 gap-6">
+            {credit.map((c) => (
+              <div key={c.b}>
+                <div className="text-[24px] font-semibold text-white">{c.b}</div>
+                <div className="mt-1 text-[17px] leading-snug text-brand-100">{c.d}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-4 text-[24px] leading-snug text-brand-100">
           Batma riskini bitirmiyoruz, <span className="font-semibold text-white">azaltıyoruz</span>: nakit beklemeden boş makine işe, iş gelire döner.
         </p>
       </Reveal>
@@ -461,16 +494,17 @@ function SlideTeam({ step }: { step: number }) {
   )
 }
 
-// Hackathon iskeleti: Problem · Çözüm · Demo · Fark · Kanıt · Takım + adım
+// Açılış + hackathon iskeleti: Problem · Çözüm · Demo · Fark · Kanıt · Takım + adım
 const SLIDES: { steps: number; render: (step: number) => ReactNode }[] = [
+  { steps: 1, render: () => <SlideCover /> },
   { steps: 3, render: (s) => <SlideProblem step={s} /> },
-  { steps: 2, render: (s) => <SlideSolution step={s} /> },
+  { steps: 3, render: (s) => <SlideSolution step={s} /> },
   { steps: DEMO_STEPS.length, render: (s) => <SlideDemo step={s} /> },
   { steps: 3, render: (s) => <SlideDiff step={s} /> },
   { steps: 2, render: (s) => <SlideProof step={s} /> },
   { steps: 2, render: (s) => <SlideTeam step={s} /> },
 ]
-const DEMO_INDEX = 2
+const DEMO_INDEX = 3
 
 // ---------------------------------------------------------------- soru-cevap (gizli)
 
