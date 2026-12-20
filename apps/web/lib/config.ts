@@ -21,11 +21,11 @@ export const RULES = {
   kdvRate: 0.2,
   /** Fason tekstilde KDV'nin 7/10'unu alıcı kesip devlete öder */
   tevkifatRatio: 0.7,
-  /** Kredili kısımdan alınan toplam komisyon (alıcı + satıcı) */
+  /** İş tutarından alınan toplam komisyon (alıcı + satıcı) */
   commissionRate: 0.05,
   buyerCommissionRate: 0.025,
   sellerCommissionRate: 0.025,
-  /** Komisyonun teminat havuzuna giden kısmı (kredili tutarın %1'i) */
+  /** Komisyonun teminat havuzuna giden kısmı (iş tutarının %1'i) */
   poolRate: 0.01,
   /** Eksi limit = min(son 90 günde verilen hizmetin %30'u, tavan) */
   limitRatio: 0.3,
@@ -35,8 +35,8 @@ export const RULES = {
   positiveCap: 60_000,
   /** Bu bakiyenin üstünde yapay zekâ harcama önerisi getirir */
   spendSuggestThreshold: 15_000,
-  /** Hibrit ödeme: satıcının kabul ettiği kredi oranı */
-  minCreditRatio: 30,
+  /** Her iş %100 krediyle ödenir (hizmet bedelinin tamamı defterden; nakit yalnızca KDV payı ve komisyon) */
+  minCreditRatio: 100,
   maxCreditRatio: 100,
   /** Kaçınılan finansman maliyeti için banka tarafı varsayımı */
   financeAnnualRate: 0.36,

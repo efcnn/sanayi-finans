@@ -38,7 +38,7 @@ export function InvoicePreview({ st, seller, buyer, title, final }: { st: Settle
             <Row k="Satıcıya ödenecek toplam" v={tl(st.invoicePayable)} strong />
           </div>
           <div className="mt-2 rounded-md bg-slate-50 px-3 py-2 text-xs text-slate-600">
-            Ödeme: <b>{kredi(st.credit)}</b> defterden (%{st.ratio}) + <b>{tl(st.invoicePayable - st.credit)}</b> nakit (hizmetin TL payı ve satıcının KDV payı)
+            Ödeme: <b>{kredi(st.credit)}</b> kredi defterinden + <b>{tl(st.invoicePayable - st.credit)}</b> nakit (satıcının KDV payı)
           </div>
         </div>
       </div>

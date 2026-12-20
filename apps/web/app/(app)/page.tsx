@@ -75,7 +75,7 @@ export default async function PanelPage() {
                     {job.title}
                   </Link>
                   <div className="mt-0.5 text-xs text-slate-600">
-                    {o.initiated_by === 'talep' ? wsName(s, job.workshop_id) : wsName(s, o.provider_id)} · {tl(job.total_amount)} · %{o.credit_ratio} kredi · teslim {fmtDate(job.deadline)}
+                    {o.initiated_by === 'talep' ? wsName(s, job.workshop_id) : wsName(s, o.provider_id)} · {tl(job.total_amount)} · teslim {fmtDate(job.deadline)}
                   </div>
                   {o.message && <p className="mt-1 text-xs italic text-slate-600">“{o.message}”</p>}
                   <div className="mt-2 flex gap-2">
@@ -106,7 +106,7 @@ export default async function PanelPage() {
                     {j.title}
                   </Link>
                   <div className="mt-0.5 text-xs text-slate-600">
-                    {wsName(s, j.provider_id)} · {tl(j.total_amount)} · %{j.credit_ratio} kredi
+                    {wsName(s, j.provider_id)} · {tl(j.total_amount)}
                   </div>
                 </li>
               ))}

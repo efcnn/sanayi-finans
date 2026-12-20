@@ -52,7 +52,6 @@ export function ListingForm({ machines, today }: { machines: Machine[]; today: s
       end_date: p.end_date ?? p.start_date ?? old.end_date,
       daily_capacity: p.daily_capacity ? String(p.daily_capacity) : m?.daily_capacity ? String(m.daily_capacity) : old.daily_capacity,
       unit_price: p.unit_price ? String(p.unit_price) : old.unit_price,
-      credit_ratio: p.credit_ratio ?? old.credit_ratio,
       description: p.description,
     }))
     setFilledBy(p)
@@ -129,13 +128,6 @@ export function ListingForm({ machines, today }: { machines: Machine[]; today: s
               <label className="label">Birim fiyat (TL/adet, isteğe bağlı)</label>
               <input className="field" type="number" min={0} step="0.01" value={v.unit_price} onChange={(e) => setV({ ...v, unit_price: e.target.value })} />
             </div>
-          </div>
-          <div>
-            <label className="label">
-              Kredi kabul oranı: <span className="tabular font-semibold text-brand-700">%{v.credit_ratio}</span> kredi, %{100 - v.credit_ratio} TL
-            </label>
-            <input type="range" min={30} max={100} step={5} value={v.credit_ratio} onChange={(e) => setV({ ...v, credit_ratio: Number(e.target.value) })} className="w-full accent-brand-600" />
-            <p className="text-xs text-slate-500">Hibrit ödeme: maaş ve elektrik gibi nakit giderler için TL payı bırakabilirsiniz.</p>
           </div>
           <div>
             <label className="label">Açıklama</label>

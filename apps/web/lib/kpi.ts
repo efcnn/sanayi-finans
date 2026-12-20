@@ -25,7 +25,7 @@ export function computeKpis(s: State) {
   // 3. Değerlendirilen atıl kapasite (TL): boş makinelerde üretilen işin değeri
   const idleValue = approved.reduce((sum, j) => sum + j.total_amount, 0)
 
-  // 4. Kaçınılan finansman maliyeti: kredili kısmı 90 gün bankadan finanse etmek - ödenen alıcı komisyonu
+  // 4. Kaçınılan finansman maliyeti: iş tutarını 90 gün bankadan finanse etmek - ödenen alıcı komisyonu
   let avoided = 0
   let creditVolume = 0
   for (const j of approved) {

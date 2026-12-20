@@ -42,7 +42,6 @@ export default async function DashboardPage() {
               <th className="pb-2 font-medium">İş</th>
               <th className="pb-2 font-medium">Hizmet veren → alan</th>
               <th className="pb-2 text-right font-medium">Tutar</th>
-              <th className="pb-2 text-right font-medium">Kredi payı</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -58,7 +57,6 @@ export default async function DashboardPage() {
                   {wsName(s, j.provider_id)} → {wsName(s, j.workshop_id)}
                 </td>
                 <td className="tabular py-2 text-right">{tl(j.total_amount)}</td>
-                <td className="tabular py-2 text-right">%{j.credit_ratio}</td>
               </tr>
             ))}
           </tbody>

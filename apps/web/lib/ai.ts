@@ -58,13 +58,13 @@ export async function spendSuggestion(s: State, wsId: string): Promise<SpendSugg
   const acc = accountOf(wsId, s.ledger, s.jobs)
   if (acc.balance < RULES.spendSuggestThreshold) return null
   const now = today()
-  // Öncelik: daha önce satın aldığı hizmet tipi, kendinde olmayan makine tipi, yüksek kredi kabulü, yakın tarih
+  // Öncelik: daha önce satın aldığı hizmet tipi, kendinde olmayan makine tipi, yakın tarih
   const boughtTypes = new Set(s.jobs.filter((j) => j.workshop_id === wsId && j.status === 'onaylandi').map((j) => j.job_type))
   const ownTypes = new Set(s.machines.filter((m) => m.workshop_id === wsId).map((m) => m.type))
   const rank = (l: Listing) => (boughtTypes.has(l.machine_type) ? 2 : 0) + (ownTypes.has(l.machine_type) ? 0 : 1)
   const options: Listing[] = s.listings
     .filter((l) => l.status === 'aktif' && l.workshop_id !== wsId && l.end_date >= now)
-    .sort((a, b) => rank(b) - rank(a) || b.credit_ratio - a.credit_ratio || a.start_date.localeCompare(b.start_date))
+    .sort((a, b) => rank(b) - rank(a) || a.start_date.localeCompare(b.start_date))
     .slice(0, 3)
   if (!options.length) return null
 
@@ -78,7 +78,7 @@ export async function spendSuggestion(s: State, wsId: string): Promise<SpendSugg
     unit_price: l.unit_price,
   }))
   const first = listings[0]
-  const message = `Bakiyende ${kredi(acc.balance)} birikti. ${first.workshop}: ${first.machine_type.toLocaleLowerCase('tr-TR')} kapasitesi ${first.range} boş ve %${first.ratio} kredi kabul ediyor. Kazandığın krediyi orada harcayabilirsin.`
+  const message = `Bakiyende ${kredi(acc.balance)} birikti. ${first.workshop}: ${first.machine_type.toLocaleLowerCase('tr-TR')} kapasitesi ${first.range} boş. Kazandığın krediyi orada harcayabilirsin.`
   const source: 'ai' | 'kural' = 'kural'
 
   return { balance: acc.balance, nearCap: acc.nearCap, message, source, listings }

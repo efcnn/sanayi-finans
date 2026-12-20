@@ -203,7 +203,6 @@ function EventCard({ step }: { step: number }) {
       <div className="mt-3 text-[44px] font-semibold text-white">Düz dikiş · Cuma · günde 800 adet</div>
       <div className="mt-4 flex gap-3">
         <span className={chip}>Yıldız Tekstil</span>
-        <span className={chip}>%100 kredi kabul</span>
       </div>
     </div>,
     <div key="1" className={box}>
@@ -344,7 +343,7 @@ function SlideModel({ step }: { step: number }) {
           <div className="rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10">
             <div className="text-[22px] text-brand-200">Gelir</div>
             <div className="tabular mt-2 text-[64px] font-bold text-white">%5</div>
-            <div className="text-[22px] leading-snug text-brand-100">işin kredili kısmından · alıcı %2,5 + satıcı %2,5</div>
+            <div className="text-[22px] leading-snug text-brand-100">iş tutarından · alıcı %2,5 + satıcı %2,5</div>
           </div>
           <div className="rounded-3xl bg-white/[0.07] p-8 ring-1 ring-white/10">
             <div className="text-[22px] text-brand-200">15.000 TL’lik iş, bankayla</div>

@@ -32,7 +32,7 @@ export function SpendSuggestionCard() {
               {l.machine_type} · {l.range}
             </div>
             <div className="mt-0.5 text-slate-500">
-              {l.capacity ? `günde ${l.capacity.toLocaleString('tr-TR')} adet · ` : ''}%{l.ratio} kredi
+              {l.capacity ? `günde ${l.capacity.toLocaleString('tr-TR')} adet` : 'kapasite belirtilmemiş'}
             </div>
           </Link>
         ))}

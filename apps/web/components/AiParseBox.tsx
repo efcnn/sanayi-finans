@@ -6,7 +6,7 @@ import type { Parsed } from '@/lib/parse'
 import { MicButton } from './MicButton'
 
 const SAMPLES = {
-  ilan: ['Cuma dikim hattım boş, günde 800 adet tişört çıkarırım.', 'Perşembe ve cuma overlok makinelerim boşta, günde 1000 adet, adet başı 9 TL. %70 kredi kabul ederim.'],
+  ilan: ['Cuma dikim hattım boş, günde 800 adet tişört çıkarırım.', 'Perşembe ve cuma overlok makinelerim boşta, günde 1000 adet, adet başı 9 TL.'],
   talep: ['500 adet tişört dikimi lazım, cumaya. Adet başı 30 TL.', '800 adet logo nakışı gerek, haftaya teslim, toplam 11.000 TL.'],
 }
 

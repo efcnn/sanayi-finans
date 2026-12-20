@@ -42,7 +42,7 @@ const MACHINES: [WsKey, string, number | null, number | null, string | null, str
   ['merkez', 'Overlok', 2, 300, null, null],
 ]
 
-// sağlayıcı, alıcı, iş tipi, başlık, adet, birim fiyat, kredi oranı, kaç gün önce onaylandı
+// sağlayıcı, alıcı, iş tipi, başlık, adet, birim fiyat, kredi oranı (her zaman 100), kaç gün önce onaylandı
 const HISTORY: [WsKey, WsKey, string, string, number, number, number, number][] = [
   ['deniz', 'merkez', 'Düz dikiş', '1.000 adet gömlek dikimi', 1000, 24, 100, 78],
   ['deniz', 'gunes', 'Düz dikiş', '1.100 adet hırka dikimi', 1100, 20, 100, 56],
@@ -52,12 +52,12 @@ const HISTORY: [WsKey, WsKey, string, string, number, number, number, number][] 
   ['pak', 'deniz', 'Ütü-paket', '4.000 adet ütü-paket', 4000, 3.5, 100, 26],
   ['nakis', 'deniz', 'Nakış', '1.000 adet logo nakışı', 1000, 16, 100, 12],
   ['yildiz', 'renk', 'Düz dikiş', '800 adet tişört dikimi', 800, 20, 100, 80],
-  ['yildiz', 'ekin', 'Düz dikiş', '600 adet önlük dikimi', 600, 25, 80, 51],
+  ['yildiz', 'ekin', 'Düz dikiş', '480 adet önlük dikimi', 480, 25, 100, 51],
   ['yildiz', 'pak', 'Düz dikiş', '700 adet tişört dikimi', 700, 20, 100, 21],
   ['usta', 'yildiz', 'Overlok', '1.200 adet overlok', 1200, 10, 100, 66],
   ['ekin', 'yildiz', 'Kesim', '2.750 adet kesim', 2750, 4, 100, 41],
   ['nakis', 'yildiz', 'Nakış', '750 adet göğüs nakışı', 750, 14, 100, 16],
-  ['nakis', 'gunes', 'Nakış', '1.000 adet nakış', 1000, 12, 60, 36],
+  ['nakis', 'gunes', 'Nakış', '600 adet nakış', 600, 12, 100, 36],
   ['renk', 'nakis', 'Baskı', '1.500 adet serigrafi baskı', 1500, 6, 100, 29],
   ['pak', 'nakis', 'Ütü-paket', '2.000 adet ütü-paket', 2000, 3, 100, 9],
   ['usta', 'ekin', 'Overlok', '1.000 adet overlok', 1000, 8, 100, 23],
@@ -174,11 +174,11 @@ export async function seedDatabase(dbc: DemoDb) {
   const thursday = nextWeekday(T, 4)
   const listingRows = [
     { k: 'nakis', type: 'Nakış', s: thursday, e: addDays(thursday, 1), cap: 450, price: 14, ratio: 100, d: '6 kafalı nakış makinesi perşembe ve cuma boş. Logo, göğüs nakışı.' },
-    { k: 'ekin', type: 'Kesim', s: addDays(T, 1), e: addDays(T, 5), cap: 2000, price: 4.5, ratio: 80, d: 'Otomatik kesim makinesi hafta içi boş.' },
-    { k: 'usta', type: 'Overlok', s: addDays(T, 2), e: addDays(T, 6), cap: 1200, price: 9, ratio: 70, d: '10 overlok makinesi, sweatshirt ve tişört.' },
+    { k: 'ekin', type: 'Kesim', s: addDays(T, 1), e: addDays(T, 5), cap: 2000, price: 4.5, ratio: 100, d: 'Otomatik kesim makinesi hafta içi boş.' },
+    { k: 'usta', type: 'Overlok', s: addDays(T, 2), e: addDays(T, 6), cap: 1200, price: 9, ratio: 100, d: '10 overlok makinesi, sweatshirt ve tişört.' },
     { k: 'renk', type: 'Baskı', s: addDays(T, 3), e: addDays(T, 8), cap: 1500, price: 6, ratio: 100, d: 'Serigrafi 8 renk, numune hızlı.' },
     { k: 'pak', type: 'Ütü-paket', s: T, e: addDays(T, 4), cap: 2500, price: 3, ratio: 100, d: 'Ütü ve paket bandı bu hafta boş.' },
-    { k: 'merkez', type: 'Düz dikiş', s: addDays(T, 5), e: addDays(T, 10), cap: 400, price: 30, ratio: 50, d: '6 makinelik küçük hat.' },
+    { k: 'merkez', type: 'Düz dikiş', s: addDays(T, 5), e: addDays(T, 10), cap: 400, price: 30, ratio: 100, d: '6 makinelik küçük hat.' },
     { k: 'gunes', type: 'Örme', s: addDays(T, 7), e: addDays(T, 14), cap: 300, price: 20, ratio: 100, d: 'Düz örme makineleri gelecek hafta boş.' },
   ].map((l) => ({
     id: crypto.randomUUID(),
@@ -225,7 +225,7 @@ export async function seedDatabase(dbc: DemoDb) {
     status: 'kabul',
     provider_id: id.usta,
     listing_id: listingOf('usta'),
-    credit_ratio: 70,
+    credit_ratio: 100,
     accepted_at: ts(addDays(T, -1), 14),
   })
   const hirkaJob = open('gunes', 'Ütü-paket', '1.500 adet hırka ütü-paketi', 1500, 4, 1, {
@@ -240,8 +240,8 @@ export async function seedDatabase(dbc: DemoDb) {
   await insert(dbc, 'ledger_entries', ledgerRows)
 
   await insert(dbc, 'offers', [
-    { job_id: kesimJob, provider_id: id.ekin, listing_id: listingOf('ekin'), initiated_by: 'saglayici', credit_ratio: 80, message: 'Çarşamba kesebiliriz, kalıp bizde var.', status: 'bekliyor', created_at: ts(T, 9) },
-    { job_id: bodyJob, provider_id: id.usta, listing_id: listingOf('usta'), initiated_by: 'talep', credit_ratio: 70, message: null, status: 'kabul', created_at: ts(addDays(T, -2), 10) },
+    { job_id: kesimJob, provider_id: id.ekin, listing_id: listingOf('ekin'), initiated_by: 'saglayici', credit_ratio: 100, message: 'Çarşamba kesebiliriz, kalıp bizde var.', status: 'bekliyor', created_at: ts(T, 9) },
+    { job_id: bodyJob, provider_id: id.usta, listing_id: listingOf('usta'), initiated_by: 'talep', credit_ratio: 100, message: null, status: 'kabul', created_at: ts(addDays(T, -2), 10) },
     { job_id: hirkaJob, provider_id: id.pak, listing_id: listingOf('pak'), initiated_by: 'talep', credit_ratio: 100, message: null, status: 'kabul', created_at: ts(addDays(T, -4), 10) },
   ])
 

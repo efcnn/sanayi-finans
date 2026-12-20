@@ -17,7 +17,7 @@ type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, 'id'> : never) : ne
 const SAMPLES = [
   'Cuma dikim hattım boş, günde 800 adet tişört çıkarırım.',
   '500 adet tişört dikimi lazım, cumaya. Adet başı 30 TL.',
-  'Perşembe nakış makinem boşta, günde 400 adet, %80 kredi kabul ederim.',
+  'Perşembe nakış makinem boşta, günde 400 adet, adet başı 14 TL.',
 ]
 
 function time() {
@@ -71,7 +71,7 @@ export function Chat({ workshopName }: { workshopName: string }) {
               end_date: p.end_date ?? p.start_date,
               daily_capacity: p.daily_capacity,
               unit_price: p.unit_price,
-              credit_ratio: p.credit_ratio ?? 100,
+              credit_ratio: 100,
               description: p.description,
             })
           : await createJobAction({
@@ -202,10 +202,6 @@ function ParsedCard({ p, done, pending, onChange, onPublish }: { p: Parsed; done
             <label className="text-[11px] text-slate-500">
               Birim fiyat (TL)
               <input className={inp} disabled={done} type="number" value={p.unit_price ?? ''} onChange={(e) => onChange({ unit_price: num(e.target.value) })} />
-            </label>
-            <label className="text-[11px] text-slate-500">
-              Kredi kabul %
-              <input className={inp} disabled={done} type="number" min={30} max={100} value={p.credit_ratio ?? 100} onChange={(e) => onChange({ credit_ratio: num(e.target.value) })} />
             </label>
           </>
         ) : (
