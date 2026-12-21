@@ -341,6 +341,48 @@ function SlideDemo({ step }: { step: number }) {
   )
 }
 
+// 3b · Çalışan MVP ekran görüntüsü (3 · Demo ile 4 · Fark arasında)
+function SlideMvp() {
+  return (
+    <div className="flex h-full flex-col justify-center px-[90px] py-[44px]">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-5">
+          <Kicker>3 · Canlı MVP · çalışan ürün</Kicker>
+          <span className="rounded-full bg-emerald-400/20 px-4 py-1 text-[18px] font-semibold text-emerald-300 ring-1 ring-emerald-400/40">
+            Şu an canlıda çalışıyor
+          </span>
+        </div>
+        <a
+          href={asset('/')}
+          target="_blank"
+          rel="noopener"
+          className="flex items-center gap-2 rounded-xl bg-amber-400 px-5 py-2.5 text-[20px] font-bold text-ink shadow-md transition hover:bg-amber-300"
+        >
+          Uygulamayı aç <span aria-hidden>↗</span>
+        </a>
+      </div>
+
+      <div className="mt-5 overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ring-2 ring-white/25">
+        <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-100 px-4 py-2.5">
+          <div className="flex gap-1.5">
+            <span className="h-3 w-3 rounded-full bg-red-400" />
+            <span className="h-3 w-3 rounded-full bg-amber-400" />
+            <span className="h-3 w-3 rounded-full bg-emerald-400" />
+          </div>
+          <div className="ml-2 rounded-md bg-white px-4 py-1 text-[14px] font-medium text-slate-500 ring-1 ring-slate-200">
+            rubella-mekik.vercel.app
+          </div>
+          <div className="ml-auto text-[14px] font-medium text-slate-500">
+            Asistan · Boş kapasite · Yapay zekâ eşleşme · Kredi defteri · Dashboard
+          </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset('/mvp-panel.png')} alt="Mekik çalışan MVP arayüzü" className="block max-h-[680px] w-full object-cover object-top" />
+      </div>
+    </div>
+  )
+}
+
 // 4 · Fark: alternatiflerle karşılaştırma (adım 1), sonra gelir modeli (adım 2)
 function SlideDiff({ step }: { step: number }) {
   const others = [
@@ -412,26 +454,71 @@ function SlideProof({ step }: { step: number }) {
   )
 }
 
-// 6 · Takım + adım: takım (adım 0), büyüme yol haritası (adım 1)
-function SlideTeam({ step }: { step: number }) {
+// 6 · Gelecek planı (büyüme yol haritası)
+function SlideGrowth() {
   return (
     <div className="flex h-full flex-col justify-center px-[120px]">
       <div className="flex items-center gap-5">
-        <Kicker>6 · Takım + adım</Kicker>
+        <Kicker>6 · Gelecek planı</Kicker>
         <span className="flex items-center gap-3">
           <Mark size={40} />
           <span className="text-[32px] font-semibold text-white">Mekik</span>
         </span>
       </div>
-      <div className="mt-7 grid gap-5" style={{ gridTemplateColumns: `repeat(${Math.min(TEAM.length, 5)}, minmax(0, 1fr))` }}>
+      <h2 className="mt-6 text-[48px] font-semibold leading-tight text-white">
+        Görüştüğümüz 8–10 atölyeyle başlıyoruz, <span className="text-amber-300">ağı zincir zincir büyütüyoruz.</span>
+      </h2>
+
+      <div className="mt-10 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-4">
+        {GROWTH.map((g, i) => (
+          <Fragment key={g.phase}>
+            {i > 0 && <div className="flex items-center text-[38px] text-amber-300">→</div>}
+            <div className={`flex flex-col rounded-3xl p-7 ${i === 0 ? 'bg-emerald-400/15 ring-2 ring-emerald-400' : 'bg-white/[0.07] ring-1 ring-white/10'}`}>
+              <div className="flex items-baseline justify-between">
+                <span className="text-[19px] font-semibold uppercase tracking-wider text-amber-300">
+                  {i + 1} · {g.phase}
+                  {i === 0 && <span className="ml-2 text-emerald-300">sonraki adım</span>}
+                </span>
+              </div>
+              <div className="tabular mt-2 text-[44px] font-bold leading-tight text-white">{g.size}</div>
+              <div className="mt-2 text-[19px] leading-snug text-brand-100">{g.where}</div>
+              <div className="mt-3 text-[19px] leading-snug text-white">Hedef: {g.goal}</div>
+              <div className="mt-auto flex justify-between gap-3 border-t border-white/10 pt-4 text-[19px]">
+                <span className="text-brand-200">{g.volume}</span>
+                <span className="tabular font-semibold text-emerald-300">{g.revenue}</span>
+              </div>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      <p className="mt-6 text-[17px] text-brand-200/80">
+        Büyüme motoru: her atölye kendi tedarik zincirini ağa getirir; kredi yalnızca ağ içinde harcanır. Varsayım: atölye başına ayda 2 iş × 15.000 TL, net gelir %4 (%5 komisyon − 1 puan teminat).
+      </p>
+    </div>
+  )
+}
+
+// 7 · Takım (en son slayt)
+function SlideTeam() {
+  return (
+    <div className="flex h-full flex-col justify-center px-[120px]">
+      <div className="flex items-center gap-5">
+        <Kicker>7 · Ekibimiz</Kicker>
+        <span className="flex items-center gap-3">
+          <Mark size={40} />
+          <span className="text-[32px] font-semibold text-white">Mekik</span>
+        </span>
+      </div>
+
+      <div className="mt-10 grid gap-6" style={{ gridTemplateColumns: `repeat(${Math.min(TEAM.length, 5)}, minmax(0, 1fr))` }}>
         {TEAM.map((m) => {
           const words = m.name.trim().split(/\s+/)
           const initials = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toLocaleUpperCase('tr-TR')
           return (
-            <div key={m.name} className="rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
+            <div key={m.name} className="flex flex-col items-center rounded-3xl bg-white/[0.07] p-7 text-center ring-1 ring-white/10">
               {m.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <div className="h-16 w-16 overflow-hidden rounded-full ring-2 ring-amber-400">
+                <div className="h-28 w-28 overflow-hidden rounded-full ring-2 ring-amber-400">
                   <img
                     src={asset(m.photo)}
                     alt={m.name}
@@ -440,50 +527,19 @@ function SlideTeam({ step }: { step: number }) {
                   />
                 </div>
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-[22px] font-bold text-ink">{initials}</div>
+                <div className="flex h-28 w-28 items-center justify-center rounded-full bg-amber-400 text-[30px] font-bold text-ink">{initials}</div>
               )}
-              <div className="mt-3 text-[23px] font-semibold leading-tight text-white">{m.name}</div>
-              <div className="mt-1 text-[17px] leading-snug text-brand-100">{m.role}</div>
+              <div className="mt-5 text-[25px] font-semibold leading-tight text-white">{m.name}</div>
+              <div className="mt-2 text-[18px] leading-snug text-brand-100">{m.role}</div>
             </div>
           )
         })}
       </div>
 
-      <Reveal show={step >= 1}>
-        <div className="mt-9 flex items-baseline gap-4">
-          <div className="text-[22px] font-semibold uppercase tracking-[0.16em] text-brand-200">Büyüme</div>
-          <div className="text-[24px] text-white">Görüştüğümüz 8–10 atölyeyle başlıyoruz, ağı zincir zincir büyütüyoruz.</div>
-        </div>
-        <div className="mt-4 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-stretch gap-3">
-          {GROWTH.map((g, i) => (
-            <Fragment key={g.phase}>
-              {i > 0 && <div className="flex items-center text-[34px] text-amber-300">→</div>}
-              <div className={`flex flex-col rounded-3xl p-6 ${i === 0 ? 'bg-emerald-400/15 ring-2 ring-emerald-400' : 'bg-white/[0.07] ring-1 ring-white/10'}`}>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-[18px] font-semibold uppercase tracking-wider text-amber-300">
-                    {i + 1} · {g.phase}
-                    {i === 0 && <span className="ml-2 text-emerald-300">sonraki adım</span>}
-                  </span>
-                </div>
-                <div className="tabular mt-1 text-[40px] font-bold leading-tight text-white">{g.size}</div>
-                <div className="mt-1 text-[18px] leading-snug text-brand-100">{g.where}</div>
-                <div className="mt-2 text-[18px] leading-snug text-white">Hedef: {g.goal}</div>
-                <div className="mt-auto flex justify-between gap-3 border-t border-white/10 pt-3 text-[18px]">
-                  <span className="text-brand-200">{g.volume}</span>
-                  <span className="tabular font-semibold text-emerald-300">{g.revenue}</span>
-                </div>
-              </div>
-            </Fragment>
-          ))}
-        </div>
-        <p className="mt-4 text-[16px] text-brand-200/80">
-          Büyüme motoru: her atölye kendi tedarik zincirini ağa getirir; kredi yalnızca ağ içinde harcanır. Varsayım: atölye başına ayda 2 iş × 15.000 TL, net gelir %4 (%5 komisyon − 1 puan teminat).
-        </p>
-      </Reveal>
-      <div className="mt-7 flex items-center justify-between gap-8">
-        <div className="text-[36px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
+      <div className="mt-14 flex items-center justify-between gap-8">
+        <div className="text-[40px] font-semibold text-amber-300">Teşekkürler · Sorular?</div>
         <a
-          href={asset("/")}
+          href={asset('/')}
           target="_blank"
           rel="noopener"
           className="flex items-center gap-3 rounded-2xl bg-amber-400 px-8 py-4 text-[26px] font-bold text-ink shadow-[0_10px_30px_rgba(251,191,36,.35)] transition hover:bg-amber-300"
@@ -495,15 +551,17 @@ function SlideTeam({ step }: { step: number }) {
   )
 }
 
-// Açılış + hackathon iskeleti: Problem · Çözüm · Demo · Fark · Kanıt · Takım + adım
+// Açılış + hackathon iskeleti: Problem · Çözüm · Demo · Canlı MVP · Fark · Kanıt · Gelecek planı · Ekibimiz
 const SLIDES: { steps: number; render: (step: number) => ReactNode }[] = [
   { steps: 1, render: () => <SlideCover /> },
   { steps: 3, render: (s) => <SlideProblem step={s} /> },
   { steps: 3, render: (s) => <SlideSolution step={s} /> },
   { steps: DEMO_STEPS.length, render: (s) => <SlideDemo step={s} /> },
+  { steps: 1, render: () => <SlideMvp /> },
   { steps: 3, render: (s) => <SlideDiff step={s} /> },
   { steps: 2, render: (s) => <SlideProof step={s} /> },
-  { steps: 2, render: (s) => <SlideTeam step={s} /> },
+  { steps: 1, render: () => <SlideGrowth /> },
+  { steps: 1, render: () => <SlideTeam /> },
 ]
 const DEMO_INDEX = 3
 
@@ -632,8 +690,42 @@ export function Pitch() {
   const mm = Math.floor(elapsed / 60)
   const ss = String(elapsed % 60).padStart(2, '0')
 
+  const isInteractive = (target: EventTarget | null) =>
+    target instanceof Element && Boolean(target.closest('a, button, input, textarea, select'))
+
+  const handleClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (isInteractive(e.target)) return
+      if (window.getSelection()?.toString()) return
+      if (qa !== null) {
+        if (qa >= 0 && qa < QAS.length - 1) setQa(qa + 1)
+        return
+      }
+      next()
+    },
+    [next, qa],
+  )
+
+  const handleContextMenu = useCallback(
+    (e: React.MouseEvent) => {
+      if (isInteractive(e.target)) return
+      e.preventDefault()
+      if (qa !== null) {
+        if (qa >= 0) setQa(-1)
+        else setQa(null)
+        return
+      }
+      prev()
+    },
+    [prev, qa],
+  )
+
   return (
-    <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#0b2f2b]">
+    <div
+      onClick={handleClick}
+      onContextMenu={handleContextMenu}
+      className="fixed inset-0 flex cursor-pointer select-none items-center justify-center overflow-hidden bg-[#0b2f2b]"
+    >
       <style>{`
         @keyframes enter { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: none } }
         @keyframes coinMove {
@@ -691,7 +783,7 @@ export function Pitch() {
 
         {help && (
           <div className="absolute left-8 top-6 rounded-xl bg-black/50 px-5 py-3 text-[17px] leading-relaxed text-white">
-            → / boşluk: ileri · ←: geri · F: tam ekran · S: soru-cevap · N: konuşmacı notu · T: süre · R: süreyi sıfırla · D: canlı uygulama · H: bu yardım
+            Sol tık / → / boşluk: ileri · Sağ tık / ←: geri · F: tam ekran · S: soru-cevap · N: konuşmacı notu · T: süre · R: süreyi sıfırla · D: canlı uygulama · H: bu yardım
           </div>
         )}
       </div>

@@ -97,11 +97,15 @@ export const NOTES: { time: string; text: string }[] = [
     text: '"Nasıl mı? Atölyeler birbirine nakit yerine krediyle iş yaptırıyor. İşi yapan kredi kazanıyor, kazandığını ağdaki başka bir atölyede harcıyor." → Üç adım: "Boş makineni yaz, yapay zekâ eşleştirsin, teslimde kredi el değiştirsin." → Kredi kuralları: "Bir kredi bir lira. Nakdi olmayan, geçmiş işleriyle kazandığı limitle ödüyor. Kredi nakde çevrilmiyor, ağın içinde dönüyor. Yeni üyeye limit yok; limit yaptığı işle büyüyor." Abartma: "Batma riskini bitirmiyoruz, azaltıyoruz."',
   },
   {
-    time: '1:10–1:50',
-    text: 'Her adımı → ile sen ilerlet (6 adım). Sadece sonucu anlat: "B’nin nakdi yok ama eksi limitle ödüyor; A’nın boş hattı 15 bin liralık işe döndü; A kazandığını C’nin boş nakışında harcıyor. Hiç nakit dönmedi."',
+    time: '1:10–1:40',
+    text: 'Her adımı sol tık / → ile sen ilerlet (6 adım). Sadece sonucu anlat: "B’nin nakdi yok ama eksi limitle ödüyor; A’nın boş hattı 15 bin liralık işe döndü; A kazandığını C’nin boş nakışında harcıyor. Hiç nakit dönmedi."',
   },
   {
-    time: '1:50–2:15',
+    time: '1:40–1:52',
+    text: '"Bu da şu an Vercel’de canlı çalışan ürünümüzün arayüzü: asistan, boş kapasite ilanları, yüzde 98 yapay zekâ eşleşmesi ve kredi defteri uçtan uca hazır."',
+  },
+  {
+    time: '1:52–2:15',
     text: 'Jüri cümlesi: "Diğerleri atölyeleri buluşturuyor ama ödeme yine nakit. Mekik’te iş, nakit olmadan el değiştiriyor." → Alternatifler: "Klasik fasonda işi devretmek nakit ister; barter her sektöre dağılır; ilan uygulamalarında ödeme yine nakit." → "Gelirimiz her işten yüzde 5 komisyon; eşleştirme ücretsiz."',
   },
   {
@@ -109,8 +113,12 @@ export const NOTES: { time: string; text: string }[] = [
     text: '"İki kanıtlanmış modeli birleştiriyoruz." → "Sardex, İtalya’da 2009’dan beri nakitsiz kredi defteri işletiyor: 1 Sardex = 1 Euro, bugün 12 bölgede. Xometry, ABD’de boş kapasiteyi yapay zekâyla eşleştiren, halka açık milyar dolarlık bir şirket. Biz ikisini birleştiriyoruz: para çıkmadan iş dönüyor, biz aradan küçük bir komisyon alıyoruz."',
   },
   {
-    time: '2:30–3:00',
-    text: 'Takımı tek cümleyle tanıt: "Dördümüz matematik mühendisliğinden, biri işletmeden; beş kişilik bir ekibiz." → ile büyüme haritasını aç: "Görüştüğümüz 8–10 atölyeyle başlayıp 30 atölyelik pilot yapıyoruz; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir." Sonra sus ve asansör cümlesinin sonuyla bitir: "Mekik: nakit kullanmadan iki tarafa da iş. Teşekkürler." Jüriye bak, soruyu bekle.',
+    time: '2:30–2:48',
+    text: '"Görüştüğümüz 8–10 atölyeyle başlayıp 30 atölyelik pilot yapıyoruz; hedef kredinin dolaştığını görmek. Sonra aynı tekstil kümesinde 300 atölye, ardından Türkiye’de 1.000 atölye. Her atölye kendi tedarik zincirini getiriyor; 1.000 atölyede yıllık yaklaşık 14 milyon TL net gelir."',
+  },
+  {
+    time: '2:48–3:00',
+    text: 'Takımı tanıt ve kapat: "Dördümüz matematik mühendisliğinden, biri işletmeden; beş kişilik bir ekibiz. Mekik: nakit kullanmadan iki tarafa da iş. Teşekkürler." Jüriye bak, soruyu bekle.',
   },
 ]
 
